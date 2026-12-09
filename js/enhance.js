@@ -150,11 +150,12 @@
 
   /* ---------------------------------------------------------------------
    * Hero mesh — "research becomes product".
-   * A subtle 3D wireframe surface (the research). Points of light (the
-   * observations) wander over it, converge on one spot, the surface swells
-   * there and a glass interface panel (the product) rises from the peak and
-   * stays floating. Plays once (~7 s) when the hero is first visible; runs
-   * only while visible; final state drawn statically under reduced motion.
+   * A subtle 3D wireframe surface (the research). Signals appear across it
+   * and travel along the grid lines node by node toward one point, lighting
+   * the vertices they pass. Each arrival brightens the point, lifts the
+   * surface a little more and strengthens the vertical line rising from it:
+   * evidence accumulating into a decision. Runs only while visible; a calm
+   * static frame is drawn under prefers-reduced-motion.
    * ------------------------------------------------------------------- */
   function initHeroMesh() {
     const hero = document.querySelector(".hero");
@@ -167,22 +168,18 @@
     if (!ctx) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const COLS = 30, ROWS = 30;
-    const FX = 0.22, FZ = -0.62;            // where the product emerges (grid space)
-    const T_FINAL = 7600;                    // ms to settle
-    let w = 0, h = 0, raf = 0, running = false, last = 0, elapsed = reduce ? T_FINAL + 1 : 0;
+    const N = 30;                                   // grid is N x N
+    const FR = 9, FC = 18;                          // focal node (row, col)
+    const toX = (c) => (c / (N - 1)) * 2.4 - 1.2;
+    const toZ = (r) => (r / (N - 1)) * 2.4 - 1.2;
+    const FX = toX(FC), FZ = toZ(FR);
 
-    // Seeded points so the composition is the same on every visit
-    let seed = 7;
-    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const DOTS = Array.from({ length: 16 }, () => ({
-      x: rand() * 2 - 1, z: rand() * 2 - 1,
-      a: rand() * Math.PI * 2, sp: 0.00012 + rand() * 0.00014, r: 0.12 + rand() * 0.18,
-    }));
+    let w = 0, h = 0, raf = 0, running = false;
+    let lift = 0.05, liftTarget = 0.05, flash = 0, arrivals = 0, lastSpawn = 0;
+    const lit = new Map();                          // "r,c" -> time lit
+    const signals = [];
 
     const clamp01 = (v) => Math.max(0, Math.min(1, v));
-    const ease = (v) => { v = clamp01(v); return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
-    const phase = (t, a, b) => ease((t - a) / (b - a));
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -193,7 +190,56 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function draw(now, t) {
+    function spawn(now) {
+      let r, c;
+      do {
+        r = Math.floor(Math.random() * N);
+        c = Math.floor(Math.random() * N);
+      } while (Math.abs(r - FR) + Math.abs(c - FC) < 8);
+      signals.push({ r, c, nr: r, nc: c, p: 1, speed: 0.0028 + Math.random() * 0.0022, born: now });
+    }
+
+    function step(s, now) {
+      s.r = s.nr; s.c = s.nc;
+      lit.set(s.r + "," + s.c, now);
+      if (s.r === FR && s.c === FC) return true;
+      const dr = Math.sign(FR - s.r), dc = Math.sign(FC - s.c);
+      // mostly head toward the focus, sometimes wander sideways
+      const options = [];
+      if (dr) options.push([dr, 0], [dr, 0]);
+      if (dc) options.push([0, dc], [0, dc]);
+      if (Math.random() < 0.25) options.push(dr ? [0, Math.random() < 0.5 ? -1 : 1] : [Math.random() < 0.5 ? -1 : 1, 0]);
+      const [a, b] = options[Math.floor(Math.random() * options.length)];
+      s.nr = Math.max(0, Math.min(N - 1, s.r + a));
+      s.nc = Math.max(0, Math.min(N - 1, s.c + b));
+      s.p = 0;
+      return false;
+    }
+
+    function update(now, dt) {
+      if (now - lastSpawn > 420 && signals.length < 12) { spawn(now); lastSpawn = now; }
+      for (let i = signals.length - 1; i >= 0; i--) {
+        const s = signals[i];
+        s.p += s.speed * dt;
+        if (s.p >= 1) {
+          if (step(s, now)) {
+            signals.splice(i, 1);
+            arrivals++;
+            flash = 1;
+            liftTarget = Math.min(0.34, 0.05 + arrivals * 0.012);
+          }
+        }
+      }
+      // occasional ambient sparks: research never fully stops
+      if (Math.random() < dt * 0.004) {
+        lit.set(Math.floor(Math.random() * N) + "," + Math.floor(Math.random() * N), now - 300);
+      }
+      lift += (liftTarget - lift) * Math.min(1, dt * 0.002);
+      flash = Math.max(0, flash - dt * 0.0016);
+      for (const [k, tl] of lit) if (now - tl > 1800) lit.delete(k);
+    }
+
+    function draw(now) {
       ctx.clearRect(0, 0, w, h);
       const cx = w * 0.62, cy = h * 0.3;
       const scale = Math.max(w, h) * 0.7;
@@ -207,10 +253,8 @@
         const Y2 = y * cp + Z * sp;
         const Z2 = -y * sp + Z * cp;
         const s = scale / (cam + Z2);
-        return [cx + X * s, cy - Y2 * s, Z2, s];
+        return [cx + X * s, cy - Y2 * s, Z2];
       };
-
-      const lift = 0.36 * phase(t, 3200, 5600);
       const surface = (x, z) => {
         const d2 = (x - FX) * (x - FX) + (z - FZ) * (z - FZ);
         return 0.11 * Math.sin(x * 2.6 + now * 0.00035) +
@@ -219,144 +263,119 @@
                lift * Math.exp(-d2 / 0.07);
       };
 
-      // Mesh
       const pts = [];
-      for (let r = 0; r < ROWS; r++) {
+      for (let r = 0; r < N; r++) {
         const row = [];
-        const z = (r / (ROWS - 1)) * 2.4 - 1.2;
-        for (let c = 0; c < COLS; c++) {
-          const x = (c / (COLS - 1)) * 2.4 - 1.2;
-          const y = surface(x, z);
+        for (let c = 0; c < N; c++) {
+          const x = toX(c), z = toZ(r), y = surface(x, z);
           const p = project(x, y, z);
           p.push(y);
           row.push(p);
         }
         pts.push(row);
       }
+      const fade = (p) => clamp01(1 - (p[2] + 1.4) / 2.8);
+
+      // grid
       ctx.lineWidth = 1;
       const seg = (a, b) => {
-        const depth = (a[2] + b[2]) / 2;
-        const up = (a[4] + b[4]) / 2;
-        let alpha = 0.16 * (1 - (depth + 1.4) / 2.8) + Math.max(0, up - 0.12) * 0.35;
+        const up = (a[3] + b[3]) / 2;
+        const alpha = Math.min(0.42, 0.16 * (fade(a) + fade(b)) / 2 + Math.max(0, up - 0.12) * 0.35);
         if (alpha <= 0.004) return;
         const g = Math.min(245, Math.round(225 + Math.max(0, up) * 120));
-        ctx.strokeStyle = `rgba(190, ${g}, 215, ${Math.min(alpha, 0.42).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(190, ${g}, 215, ${alpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.moveTo(a[0], a[1]);
         ctx.lineTo(b[0], b[1]);
         ctx.stroke();
       };
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          if (c < COLS - 1) seg(pts[r][c], pts[r][c + 1]);
-          if (r < ROWS - 1) seg(pts[r][c], pts[r + 1][c]);
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          if (c < N - 1) seg(pts[r][c], pts[r][c + 1]);
+          if (r < N - 1) seg(pts[r][c], pts[r + 1][c]);
         }
       }
 
-      // Observations: wander, then converge on the focal point and settle into an orbit
-      const conv = phase(t, 1600, 4800);
-      const peak = project(FX, surface(FX, FZ), FZ);
-      DOTS.forEach((d, i) => {
-        const wx = d.x + Math.cos(now * d.sp + d.a) * 0.12;
-        const wz = d.z + Math.sin(now * d.sp * 1.3 + d.a) * 0.12;
-        const ang = d.a + now * 0.0004;
-        const ox = FX + Math.cos(ang) * d.r * 0.35;
-        const oz = FZ + Math.sin(ang) * d.r * 0.35;
-        const x = wx + (ox - wx) * conv;
-        const z = wz + (oz - wz) * conv;
-        const p = project(x, surface(x, z) + 0.02, z);
-        const a = (0.55 + 0.35 * Math.sin(now * 0.002 + i)) * (1 - (p[2] + 1.4) / 3.2);
-        const rad = 1.6 + 1.2 * conv;
+      // lit vertices (fading)
+      ctx.shadowColor = "rgba(143, 217, 182, 0.9)";
+      for (const [k, tl] of lit) {
+        const [r, c] = k.split(",").map(Number);
+        const age = (now - tl) / 1800;
+        const p = pts[r][c];
+        const a = (1 - age) * (1 - age) * fade(p) * 0.9;
+        if (a <= 0.01) continue;
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = `rgba(160, 230, 196, ${a.toFixed(3)})`;
         ctx.beginPath();
-        ctx.fillStyle = `rgba(143, 217, 182, ${clamp01(a).toFixed(3)})`;
-        ctx.shadowColor = "rgba(143, 217, 182, 0.8)";
-        ctx.shadowBlur = 8;
-        ctx.arc(p[0], p[1], rad, 0, Math.PI * 2);
-        ctx.fill();
-      });
-      ctx.shadowBlur = 0;
-
-      // Product: a glass interface panel rising from the peak
-      const rise = phase(t, 4800, 6800);
-      if (rise <= 0) return;
-      const k = Math.max(0.7, Math.min(1.25, w / 820));
-      const pw = 190 * k, ph = 124 * k;
-      const bob = Math.sin(now * 0.0012) * 3 * clamp01((t - 6800) / 800);
-      const gap = 26 * k + 64 * k * rise;
-      const px = peak[0] - pw / 2;
-      const py = peak[1] - gap - ph + bob;
-
-      // beam from the peak to the panel
-      const beam = ctx.createLinearGradient(0, peak[1], 0, py + ph);
-      beam.addColorStop(0, `rgba(143, 217, 182, ${0.55 * rise})`);
-      beam.addColorStop(1, "rgba(143, 217, 182, 0)");
-      ctx.strokeStyle = beam;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(peak[0], peak[1]);
-      ctx.lineTo(peak[0], py + ph);
-      ctx.stroke();
-
-      const rr = 14 * k;
-      const rect = () => {
-        ctx.beginPath();
-        ctx.moveTo(px + rr, py);
-        ctx.arcTo(px + pw, py, px + pw, py + ph, rr);
-        ctx.arcTo(px + pw, py + ph, px, py + ph, rr);
-        ctx.arcTo(px, py + ph, px, py, rr);
-        ctx.arcTo(px, py, px + pw, py, rr);
-        ctx.closePath();
-      };
-      const fill = phase(t, 5900, 7200);
-      ctx.save();
-      ctx.globalAlpha = clamp01(rise * 1.4);
-      ctx.shadowColor = "rgba(110, 200, 160, 0.45)";
-      ctx.shadowBlur = 40 * fill;
-      rect();
-      ctx.fillStyle = `rgba(24, 33, 29, ${0.55 + 0.3 * fill})`;
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      // outline draws itself
-      const perim = 2 * (pw + ph);
-      ctx.setLineDash([perim * rise, perim]);
-      ctx.strokeStyle = "rgba(200, 240, 220, 0.55)";
-      ctx.lineWidth = 1;
-      rect();
-      ctx.stroke();
-      ctx.setLineDash([]);
-      // interface content
-      const ui = phase(t, 6300, 7600);
-      if (ui > 0) {
-        const pad = 16 * k;
-        ctx.globalAlpha = ui;
-        ctx.fillStyle = "rgba(232, 246, 239, 0.12)";
-        ctx.fillRect(px + pad, py + pad, pw - pad * 2, 34 * k);              // image block
-        ctx.fillStyle = "rgba(232, 246, 239, 0.55)";
-        ctx.fillRect(px + pad, py + pad + 46 * k, (pw - pad * 2) * 0.62, 6 * k); // title
-        ctx.fillStyle = "rgba(232, 246, 239, 0.22)";
-        ctx.fillRect(px + pad, py + pad + 58 * k, (pw - pad * 2) * 0.82, 4 * k); // text
-        // primary button
-        const bw = 58 * k, bh = 16 * k, bx = px + pw - pad - bw, by = py + ph - pad - bh;
-        ctx.beginPath();
-        ctx.fillStyle = "rgba(143, 217, 182, 0.85)";
-        ctx.arc(bx + bh / 2, by + bh / 2, bh / 2, Math.PI / 2, Math.PI * 1.5);
-        ctx.arc(bx + bw - bh / 2, by + bh / 2, bh / 2, Math.PI * 1.5, Math.PI / 2);
-        ctx.closePath();
+        ctx.arc(p[0], p[1], 1.4 + 1.2 * (1 - age), 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.restore();
+
+      // travelling signals: a bright head and a short glowing edge
+      for (const s of signals) {
+        const a = pts[s.r][s.c], b = pts[s.nr][s.nc];
+        const k = clamp01(s.p);
+        const x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k;
+        const f = fade(a);
+        const grad = ctx.createLinearGradient(a[0], a[1], x, y);
+        grad.addColorStop(0, "rgba(143, 217, 182, 0)");
+        grad.addColorStop(1, `rgba(170, 238, 205, ${(0.7 * f).toFixed(3)})`);
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(a[0], a[1]);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = `rgba(200, 248, 225, ${(0.95 * f).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 2.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.lineWidth = 1;
+
+      // the focal point and its rising line
+      const fp = pts[FR][FC];
+      const energy = clamp01(lift / 0.34);
+      const lineH = (60 + 110 * energy) * Math.max(0.7, Math.min(1.2, w / 820));
+      const top = fp[1] - lineH;
+      const beam = ctx.createLinearGradient(0, fp[1], 0, top);
+      beam.addColorStop(0, `rgba(160, 232, 198, ${(0.45 + 0.4 * flash).toFixed(3)})`);
+      beam.addColorStop(1, "rgba(160, 232, 198, 0)");
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(fp[0], fp[1]);
+      ctx.lineTo(fp[0], top);
+      ctx.stroke();
+      // halo + core
+      const halo = ctx.createRadialGradient(fp[0], fp[1], 0, fp[0], fp[1], 26 + 18 * flash);
+      halo.addColorStop(0, `rgba(143, 217, 182, ${(0.22 + 0.35 * flash).toFixed(3)})`);
+      halo.addColorStop(1, "rgba(143, 217, 182, 0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(fp[0], fp[1], 26 + 18 * flash, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = "rgba(215, 250, 232, 0.95)";
+      ctx.beginPath();
+      ctx.arc(fp[0], fp[1], 2.6 + 1.4 * flash, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
     }
 
+    let last = 0;
     function loop(now) {
       const dt = last ? Math.min(now - last, 64) : 16;
       last = now;
-      elapsed += dt;
-      draw(now, elapsed);
+      update(now, dt);
+      draw(now);
       if (running) raf = requestAnimationFrame(loop);
     }
 
     function start() {
-      if (reduce) { draw(0, T_FINAL + 1); return; }
+      if (reduce) return;
       if (running) return;
       running = true;
       last = 0;
@@ -369,9 +388,18 @@
     }
 
     resize();
-    draw(performance.now(), elapsed);
+    if (reduce) {
+      // calm still: a raised point, a few lit vertices along a path, the line
+      lift = 0.26;
+      const now = 0;
+      [[16, 10], [15, 11], [14, 12], [13, 13], [12, 14], [11, 15], [10, 16], [9, 17], [4, 22], [5, 21], [6, 20], [7, 19]]
+        .forEach(([r, c], i) => lit.set(r + "," + c, now - 120 * i));
+      draw(now);
+    } else {
+      draw(performance.now());
+    }
     if ("ResizeObserver" in window) {
-      new ResizeObserver(() => { resize(); if (!running) draw(performance.now(), elapsed); }).observe(canvas);
+      new ResizeObserver(() => { resize(); if (!running) draw(reduce ? 0 : performance.now()); }).observe(canvas);
     }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
