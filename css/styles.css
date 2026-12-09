@@ -2880,3 +2880,23 @@ body #site-header::after { content: ""; position: absolute; left: 0; right: 0; t
 .laurel__leaf { height: 64px; }
 .laurel__txt strong { font-size: 0.92rem; }
 @media (max-width: 420px) { .laurel__leaf { height: 52px; } .laurel__txt strong { font-size: 0.8rem; } .hero__laurels { gap: 0.5rem; justify-content: flex-start; } }
+
+/* Laureles arriba a la derecha (desktop) */
+.hero__container { position: relative; }
+@media (min-width: 961px) {
+  .hero__laurels { position: absolute; top: 0; right: var(--space-3); width: auto; margin: 0; flex-direction: column; align-items: flex-end; gap: 1.1rem; }
+}
+@media (max-width: 960px) {
+  .hero__laurels { margin-top: var(--space-4); }
+}
+@media (min-width: 961px) {
+  .hero__laurels { flex-direction: row; align-items: center; gap: 1.4rem; top: -1.1rem; }
+}
+@media (max-width: 960px) {
+  .hero__container { display: flex; flex-direction: column; }
+  .hero__laurels { order: -1; margin: 0 0 var(--space-4); }
+}
+@media (min-width: 961px) and (max-width: 1099px) {
+  .hero__container { display: flex; flex-direction: column; }
+  .hero__laurels { position: static; order: -1; margin: 0 0 var(--space-4); justify-content: flex-start; }
+}
