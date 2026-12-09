@@ -2932,3 +2932,10 @@ body #site-header::after { content: ""; position: absolute; left: 0; right: 0; t
     linear-gradient(180deg, #121915 0%, #151d19 100%);
 }
 #investigaciones.section--alt { background: linear-gradient(180deg, #151d19 0%, #161e1a 260px); }
+
+/* Foto en Sobre mí (como en el CV de davidchia.es) */
+.cv-id { display: flex; align-items: center; gap: var(--space-4); margin-top: 0.75rem; }
+.cv-id__photo { flex: none; width: 5rem; height: 5rem; border-radius: 50%; object-fit: cover; object-position: 50% 30%; background: rgba(232, 246, 239, 0.06); }
+@media (min-width: 640px) { .cv-id__photo { width: 6rem; height: 6rem; } }
+@media (max-width: 480px) { .cv-id { gap: var(--space-3); } }
+@media (max-width: 600px) { .cv-id { flex-direction: column; align-items: flex-start; gap: var(--space-3); } }
