@@ -2589,3 +2589,10 @@ h4 { color: var(--color-text-muted); }
   }
   .project-card--row .project-card__body { padding: var(--space-4) var(--space-3); }
 }
+
+@media (max-width: 560px) {
+  .eyebrow:has(.eyebrow__text) { align-items: flex-start; }
+  .eyebrow:has(.eyebrow__text)::before { margin-top: 0.45em; }
+  .eyebrow__text { display: flex; flex-direction: column; gap: 0.2rem; }
+  .eyebrow__sep { display: none; }
+}
