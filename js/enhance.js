@@ -173,6 +173,10 @@
     list.style.setProperty("--step-ms", STEP + "ms");
     function tick() {
       i = (i + 1) % (items.length + 1);           // extra beat: all done, then restart
+      if (i === 0) {                               // reset fills so step 1 animates again
+        items.forEach((el) => el.classList.remove("is-active", "is-done"));
+        void list.offsetWidth;
+      }
       items.forEach((el, k) => {
         el.classList.toggle("is-active", k === i);
         el.classList.toggle("is-done", k < i);

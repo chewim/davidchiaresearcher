@@ -2992,3 +2992,10 @@ body #site-header::after { content: ""; position: absolute; left: 0; right: 0; t
   .hero__steps.is-animated > .is-active::after { height: calc(100% + var(--space-4) - 1.3rem); transition: height var(--step-ms, 2400ms) linear; }
 }
 .hero__steps.is-animated > .is-done .step__t { color: rgba(242, 240, 232, 0.68); } .hero__steps.is-animated > .is-done .step__n { color: rgba(240, 210, 122, 0.55); } .hero__steps.is-animated > .is-done .step__n::before { background: rgba(240, 210, 122, 0.55); }
+/* fix: el conector del 03 y la capa del fondo */
+.hero__steps { position: relative; z-index: 2; }
+.hero__steps.is-animated > div:last-child .step__n::after {
+  background: linear-gradient(90deg, rgba(240, 210, 122, 0.8), rgba(240, 210, 122, 0)) left center / 0% 100% no-repeat, linear-gradient(90deg, rgba(242, 240, 232, 0.08), rgba(242, 240, 232, 0));
+}
+.hero__steps.is-animated > div.is-done:last-child .step__n::after,
+.hero__steps.is-animated > div.is-active:last-child .step__n::after { background-size: 100% 100%, auto; }
