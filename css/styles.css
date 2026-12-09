@@ -2923,3 +2923,12 @@ body #site-header::after { content: ""; position: absolute; left: 0; right: 0; t
 
 /* Sin líneas divisorias entre secciones: solo cambio de color */
 .hero, .recognition, .section--alt, .parallax-wall, .case-hero, #site-footer { border-top: 0; border-bottom: 0; }
+
+/* Hero → Recognition → Research: una sola superficie con transiciones suaves */
+.hero { background: linear-gradient(180deg, #0f1512 0%, #0f1512 72%, #121915 100%); }
+.recognition {
+  background:
+    radial-gradient(ellipse 42% 70% at 50% 55%, rgba(143, 217, 182, 0.045), rgba(143, 217, 182, 0) 70%),
+    linear-gradient(180deg, #121915 0%, #151d19 100%);
+}
+#investigaciones.section--alt { background: linear-gradient(180deg, #151d19 0%, #161e1a 260px); }
