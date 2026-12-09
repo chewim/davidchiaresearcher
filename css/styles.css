@@ -1911,3 +1911,127 @@ body.nav-open .floating-actions,
     transform: translateY(0);
   }
 }
+
+/* ==========================================================================
+   Case hero with cover — dark spatial variant (Triportation)
+   Night-navy surface, lavender text, rounded cinematic cover, pill tags.
+   ========================================================================== */
+.case-hero--cover {
+  --cover-bg: #181821;
+  --cover-text: rgba(233, 233, 255, 0.92);
+  --cover-muted: rgba(207, 207, 255, 0.62);
+  --cover-line: rgba(233, 233, 255, 0.14);
+  background: var(--cover-bg);
+  color: var(--cover-text);
+  border-bottom: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.case-hero--cover::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: 70%;
+  height: 80%;
+  background: radial-gradient(closest-side, rgba(150, 150, 255, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+.case-hero--cover .container { position: relative; }
+
+.case-hero--cover .breadcrumb,
+.case-hero--cover .breadcrumb a { color: var(--cover-muted); }
+.case-hero--cover .breadcrumb a:hover { color: var(--cover-text); }
+
+.case-hero--cover .case-hero__client { color: var(--cover-muted); }
+
+.case-hero--cover h1 {
+  color: var(--cover-text);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .case-hero--cover h1 .reveal-line-inner {
+    background: radial-gradient(120% 900% at 0% 0%, #ffffff 0%, rgba(207, 207, 255, 0.55) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.case-hero--cover .case-hero__desc { color: var(--cover-muted); }
+
+.case-cover {
+  position: relative;
+  margin: var(--space-4) 0 0;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 40px 120px -40px rgba(120, 120, 255, 0.35), 0 0 0 1px var(--cover-line);
+}
+
+.case-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1672 / 941;
+  object-fit: cover;
+}
+
+.case-cover::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 38%;
+  background: linear-gradient(to top, rgba(24, 24, 33, 0.72), transparent);
+  pointer-events: none;
+}
+
+.case-cover__tags {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-cover__tags li {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(24, 24, 33, 0.55);
+  border: 1px solid rgba(233, 233, 255, 0.28);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.case-cover__caption {
+  margin-top: var(--space-2);
+  font-size: 0.8125rem;
+  color: var(--cover-muted);
+}
+
+.case-hero--cover .case-meta { border-top: 1px solid var(--cover-line); }
+.case-hero--cover .case-meta dt { color: var(--cover-muted); }
+.case-hero--cover .case-meta dd { color: var(--cover-text); font-weight: 500; }
+
+@media (max-width: 720px) {
+  .case-cover { border-radius: 18px; margin-top: var(--space-4); }
+  .case-cover__tags { left: var(--space-2); bottom: var(--space-2); }
+  .case-cover__tags li { font-size: 0.6875rem; padding: 0.3rem 0.65rem; }
+}
+.case-cover + .case-cover__caption + .case-hero__desc { margin-top: var(--space-4); }
+@media (max-width: 560px) {
+  .case-cover__tags, .case-cover::after { display: none; }
+}
