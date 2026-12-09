@@ -149,9 +149,12 @@
   }
 
   /* ---------------------------------------------------------------------
-   * Hero mesh: a subtle 3D wireframe surface (architectural grid with a
-   * slow swell) drawn on a canvas behind the hero. Runs only while visible;
-   * static frame under prefers-reduced-motion. Purely decorative.
+   * Hero mesh — "research becomes product".
+   * A subtle 3D wireframe surface (the research). Points of light (the
+   * observations) wander over it, converge on one spot, the surface swells
+   * there and a glass interface panel (the product) rises from the peak and
+   * stays floating. Plays once (~7 s) when the hero is first visible; runs
+   * only while visible; final state drawn statically under reduced motion.
    * ------------------------------------------------------------------- */
   function initHeroMesh() {
     const hero = document.querySelector(".hero");
@@ -164,9 +167,22 @@
     if (!ctx) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const COLS = 30;
-    const ROWS = 30;
-    let w = 0, h = 0, raf = 0, running = false;
+    const COLS = 30, ROWS = 30;
+    const FX = 0.22, FZ = -0.62;            // where the product emerges (grid space)
+    const T_FINAL = 7600;                    // ms to settle
+    let w = 0, h = 0, raf = 0, running = false, last = 0, elapsed = reduce ? T_FINAL + 1 : 0;
+
+    // Seeded points so the composition is the same on every visit
+    let seed = 7;
+    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const DOTS = Array.from({ length: 16 }, () => ({
+      x: rand() * 2 - 1, z: rand() * 2 - 1,
+      a: rand() * Math.PI * 2, sp: 0.00012 + rand() * 0.00014, r: 0.12 + rand() * 0.18,
+    }));
+
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const ease = (v) => { v = clamp01(v); return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
+    const phase = (t, a, b) => ease((t - a) / (b - a));
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -177,48 +193,54 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function surface(x, z, t) {
-      return 0.11 * Math.sin(x * 2.6 + t * 0.00035) +
-             0.08 * Math.cos(z * 3.1 - t * 0.00027) +
-             0.05 * Math.sin((x + z) * 4.2 + t * 0.0002);
-    }
-
-    function draw(t) {
+    function draw(now, t) {
       ctx.clearRect(0, 0, w, h);
-      const cx = w * 0.62;
-      const cy = h * 0.3;
+      const cx = w * 0.62, cy = h * 0.3;
       const scale = Math.max(w, h) * 0.7;
-      const cam = 2.4;
-      const pitch = 0.62;
-      const yaw = 0.62 + Math.sin(t * 0.00004) * 0.06;
+      const cam = 2.4, pitch = 0.62;
+      const yaw = 0.62 + Math.sin(now * 0.00004) * 0.06;
       const cp = Math.cos(pitch), sp = Math.sin(pitch);
       const cyw = Math.cos(yaw), syw = Math.sin(yaw);
+      const project = (x, y, z) => {
+        const X = x * cyw - z * syw;
+        const Z = x * syw + z * cyw;
+        const Y2 = y * cp + Z * sp;
+        const Z2 = -y * sp + Z * cp;
+        const s = scale / (cam + Z2);
+        return [cx + X * s, cy - Y2 * s, Z2, s];
+      };
 
+      const lift = 0.36 * phase(t, 3200, 5600);
+      const surface = (x, z) => {
+        const d2 = (x - FX) * (x - FX) + (z - FZ) * (z - FZ);
+        return 0.11 * Math.sin(x * 2.6 + now * 0.00035) +
+               0.08 * Math.cos(z * 3.1 - now * 0.00027) +
+               0.05 * Math.sin((x + z) * 4.2 + now * 0.0002) +
+               lift * Math.exp(-d2 / 0.07);
+      };
+
+      // Mesh
       const pts = [];
       for (let r = 0; r < ROWS; r++) {
         const row = [];
         const z = (r / (ROWS - 1)) * 2.4 - 1.2;
         for (let c = 0; c < COLS; c++) {
           const x = (c / (COLS - 1)) * 2.4 - 1.2;
-          const y = surface(x, z, t);
-          const X = x * cyw - z * syw;
-          const Z = x * syw + z * cyw;
-          const Y2 = y * cp + Z * sp;
-          const Z2 = -y * sp + Z * cp;
-          const s = scale / (cam + Z2);
-          row.push([cx + X * s, cy - Y2 * s, Z2, y]);
+          const y = surface(x, z);
+          const p = project(x, y, z);
+          p.push(y);
+          row.push(p);
         }
         pts.push(row);
       }
-
       ctx.lineWidth = 1;
       const seg = (a, b) => {
         const depth = (a[2] + b[2]) / 2;
-        const lift = (a[3] + b[3]) / 2;
-        let alpha = 0.16 * (1 - (depth + 1.4) / 2.8);
+        const up = (a[4] + b[4]) / 2;
+        let alpha = 0.16 * (1 - (depth + 1.4) / 2.8) + Math.max(0, up - 0.12) * 0.35;
         if (alpha <= 0.004) return;
-        const g = Math.round(225 + Math.max(0, lift) * 120);
-        ctx.strokeStyle = `rgba(190, ${Math.min(g, 245)}, 215, ${alpha.toFixed(3)})`;
+        const g = Math.min(245, Math.round(225 + Math.max(0, up) * 120));
+        ctx.strokeStyle = `rgba(190, ${g}, 215, ${Math.min(alpha, 0.42).toFixed(3)})`;
         ctx.beginPath();
         ctx.moveTo(a[0], a[1]);
         ctx.lineTo(b[0], b[1]);
@@ -230,17 +252,114 @@
           if (r < ROWS - 1) seg(pts[r][c], pts[r + 1][c]);
         }
       }
+
+      // Observations: wander, then converge on the focal point and settle into an orbit
+      const conv = phase(t, 1600, 4800);
+      const peak = project(FX, surface(FX, FZ), FZ);
+      DOTS.forEach((d, i) => {
+        const wx = d.x + Math.cos(now * d.sp + d.a) * 0.12;
+        const wz = d.z + Math.sin(now * d.sp * 1.3 + d.a) * 0.12;
+        const ang = d.a + now * 0.0004;
+        const ox = FX + Math.cos(ang) * d.r * 0.35;
+        const oz = FZ + Math.sin(ang) * d.r * 0.35;
+        const x = wx + (ox - wx) * conv;
+        const z = wz + (oz - wz) * conv;
+        const p = project(x, surface(x, z) + 0.02, z);
+        const a = (0.55 + 0.35 * Math.sin(now * 0.002 + i)) * (1 - (p[2] + 1.4) / 3.2);
+        const rad = 1.6 + 1.2 * conv;
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(143, 217, 182, ${clamp01(a).toFixed(3)})`;
+        ctx.shadowColor = "rgba(143, 217, 182, 0.8)";
+        ctx.shadowBlur = 8;
+        ctx.arc(p[0], p[1], rad, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.shadowBlur = 0;
+
+      // Product: a glass interface panel rising from the peak
+      const rise = phase(t, 4800, 6800);
+      if (rise <= 0) return;
+      const k = Math.max(0.7, Math.min(1.25, w / 820));
+      const pw = 190 * k, ph = 124 * k;
+      const bob = Math.sin(now * 0.0012) * 3 * clamp01((t - 6800) / 800);
+      const gap = 26 * k + 64 * k * rise;
+      const px = peak[0] - pw / 2;
+      const py = peak[1] - gap - ph + bob;
+
+      // beam from the peak to the panel
+      const beam = ctx.createLinearGradient(0, peak[1], 0, py + ph);
+      beam.addColorStop(0, `rgba(143, 217, 182, ${0.55 * rise})`);
+      beam.addColorStop(1, "rgba(143, 217, 182, 0)");
+      ctx.strokeStyle = beam;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(peak[0], peak[1]);
+      ctx.lineTo(peak[0], py + ph);
+      ctx.stroke();
+
+      const rr = 14 * k;
+      const rect = () => {
+        ctx.beginPath();
+        ctx.moveTo(px + rr, py);
+        ctx.arcTo(px + pw, py, px + pw, py + ph, rr);
+        ctx.arcTo(px + pw, py + ph, px, py + ph, rr);
+        ctx.arcTo(px, py + ph, px, py, rr);
+        ctx.arcTo(px, py, px + pw, py, rr);
+        ctx.closePath();
+      };
+      const fill = phase(t, 5900, 7200);
+      ctx.save();
+      ctx.globalAlpha = clamp01(rise * 1.4);
+      ctx.shadowColor = "rgba(110, 200, 160, 0.45)";
+      ctx.shadowBlur = 40 * fill;
+      rect();
+      ctx.fillStyle = `rgba(24, 33, 29, ${0.55 + 0.3 * fill})`;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      // outline draws itself
+      const perim = 2 * (pw + ph);
+      ctx.setLineDash([perim * rise, perim]);
+      ctx.strokeStyle = "rgba(200, 240, 220, 0.55)";
+      ctx.lineWidth = 1;
+      rect();
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // interface content
+      const ui = phase(t, 6300, 7600);
+      if (ui > 0) {
+        const pad = 16 * k;
+        ctx.globalAlpha = ui;
+        ctx.fillStyle = "rgba(232, 246, 239, 0.12)";
+        ctx.fillRect(px + pad, py + pad, pw - pad * 2, 34 * k);              // image block
+        ctx.fillStyle = "rgba(232, 246, 239, 0.55)";
+        ctx.fillRect(px + pad, py + pad + 46 * k, (pw - pad * 2) * 0.62, 6 * k); // title
+        ctx.fillStyle = "rgba(232, 246, 239, 0.22)";
+        ctx.fillRect(px + pad, py + pad + 58 * k, (pw - pad * 2) * 0.82, 4 * k); // text
+        // primary button
+        const bw = 58 * k, bh = 16 * k, bx = px + pw - pad - bw, by = py + ph - pad - bh;
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(143, 217, 182, 0.85)";
+        ctx.arc(bx + bh / 2, by + bh / 2, bh / 2, Math.PI / 2, Math.PI * 1.5);
+        ctx.arc(bx + bw - bh / 2, by + bh / 2, bh / 2, Math.PI * 1.5, Math.PI / 2);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
     }
 
-    function loop(t) {
-      draw(t);
+    function loop(now) {
+      const dt = last ? Math.min(now - last, 64) : 16;
+      last = now;
+      elapsed += dt;
+      draw(now, elapsed);
       if (running) raf = requestAnimationFrame(loop);
     }
 
     function start() {
-      if (reduce) { draw(0); return; }
+      if (reduce) { draw(0, T_FINAL + 1); return; }
       if (running) return;
       running = true;
+      last = 0;
       raf = requestAnimationFrame(loop);
     }
 
@@ -250,13 +369,13 @@
     }
 
     resize();
-    draw(0);
+    draw(performance.now(), elapsed);
     if ("ResizeObserver" in window) {
-      new ResizeObserver(() => { resize(); if (!running) draw(0); }).observe(canvas);
+      new ResizeObserver(() => { resize(); if (!running) draw(performance.now(), elapsed); }).observe(canvas);
     }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
-        entries.forEach((e) => (e.isIntersecting ? start() : stop()));
+        entries.forEach((en) => (en.isIntersecting ? start() : stop()));
       }).observe(hero);
     } else {
       start();
