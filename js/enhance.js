@@ -464,6 +464,41 @@
     }));
   }
 
+  /* ---------------------------------------------------------------------
+   * Parallax wall: a tilted wall of product screens; its three columns
+   * drift upward at different speeds while the section crosses the
+   * viewport. Static under prefers-reduced-motion.
+   * ------------------------------------------------------------------- */
+  function initParallaxWall() {
+    const wall = document.querySelector(".parallax-wall");
+    if (!wall) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cols = Array.from(wall.querySelectorAll(".parallax-wall__col"));
+    const RANGE = 420;
+    let ticking = false, visible = false;
+    const update = () => {
+      ticking = false;
+      const r = wall.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
+      cols.forEach((c) => {
+        const s = parseFloat(c.dataset.speed || "1");
+        c.style.transform = `translate3d(0, ${((0.5 - p) * RANGE * s * 2).toFixed(1)}px, 0)`;
+      });
+    };
+    const onScroll = () => {
+      if (!visible || ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) update(); }, { rootMargin: "200px 0px" }).observe(wall);
+    } else { visible = true; }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+
   function initReveal() {
     function run() {
       const titles = document.querySelectorAll(".reveal-title");
@@ -727,6 +762,7 @@
   initMediaFrames();
   initHeroMesh();
   initGalleries();
+  initParallaxWall();
   initReveal();
   initScrollspy();
   initFloatingActions();

@@ -2775,3 +2775,59 @@ h4 { color: var(--color-text-muted); }
 .fig-pair--r11 .shot__media { aspect-ratio: 1 / 1; }
 .fig-pair .shot figcaption { font-size: 0.875rem; }
 @media (max-width: 480px) { .fig-pair { gap: var(--space-2); } }
+
+/* ==========================================================================
+   Parallax wall — tilted wall of product screens between Research and Products
+   ========================================================================== */
+.parallax-wall {
+  position: relative;
+  height: clamp(560px, 92vh, 980px);
+  overflow: hidden;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+.parallax-wall::before,
+.parallax-wall::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 22%;
+  z-index: 2;
+  pointer-events: none;
+}
+.parallax-wall::before { top: 0; background: linear-gradient(var(--color-bg), transparent); }
+.parallax-wall::after { bottom: 0; background: linear-gradient(transparent, var(--color-bg)); }
+.parallax-wall__rot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1480px, 128vw);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  transform: translate(-50%, -50%) rotate(18deg);
+}
+.parallax-wall__col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  will-change: transform;
+}
+.parallax-wall__col:nth-child(2) { margin-top: -18%; }
+.parallax-wall__col img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.6);
+}
+@media (max-width: 720px) {
+  .parallax-wall { height: 520px; }
+  .parallax-wall__rot { width: 165vw; gap: 14px; }
+  .parallax-wall__col { gap: 14px; }
+  .parallax-wall__col img { border-radius: 12px; }
+}
