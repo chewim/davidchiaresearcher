@@ -133,6 +133,27 @@
       .forEach((el) => el.classList.add("is-visible"));
   }
 
+  /* ---------------------------------------------------------------------
+   * Media frames: wraps every case figure and card image in a 16:9 frame
+   * with a blurred "ghost" copy behind it, so all images share one shape
+   * without cropping. Pure enhancement: without JS images render as before.
+   * ------------------------------------------------------------------- */
+  function initMediaFrames() {
+    document.querySelectorAll(".case-figure img, .project-card__image").forEach((img) => {
+      if (img.closest(".media-frame")) return;
+      const frame = document.createElement("span");
+      frame.className = "media-frame";
+      const ghost = document.createElement("span");
+      ghost.className = "media-frame__ghost";
+      ghost.setAttribute("aria-hidden", "true");
+      const src = img.getAttribute("src");
+      ghost.style.backgroundImage = `url("${src}")`;
+      img.parentNode.insertBefore(frame, img);
+      frame.appendChild(ghost);
+      frame.appendChild(img);
+    });
+  }
+
   function initReveal() {
     function run() {
       const titles = document.querySelectorAll(".reveal-title");
@@ -393,6 +414,7 @@
     update();
   }
 
+  initMediaFrames();
   initReveal();
   initScrollspy();
   initFloatingActions();
