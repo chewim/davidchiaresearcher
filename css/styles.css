@@ -2035,3 +2035,117 @@ body.nav-open .floating-actions,
 @media (max-width: 560px) {
   .case-cover__tags, .case-cover::after { display: none; }
 }
+
+/* ==========================================================================
+   Dark spatial navbar — only on pages that use .case-hero--cover
+   Continues the cover's night-navy surface; nav links sit in a glass pill.
+   ========================================================================== */
+body:has(.case-hero--cover) {
+  --sp-bg: #181821;
+  --sp-text: rgba(233, 233, 255, 0.92);
+  --sp-muted: rgba(207, 207, 255, 0.62);
+  --sp-line: rgba(233, 233, 255, 0.1);
+  --sp-glass: rgba(233, 233, 255, 0.04);
+}
+
+body:has(.case-hero--cover) #site-header {
+  background: var(--sp-bg);
+  border-bottom: 1px solid var(--sp-line);
+}
+
+body:has(.case-hero--cover) #site-header.is-scrolled {
+  background: rgba(24, 24, 33, 0.94);
+}
+
+body:has(.case-hero--cover) .logo,
+body:has(.case-hero--cover) .logo span { color: var(--sp-text); }
+
+body:has(.case-hero--cover) .nav__list {
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: var(--sp-glass);
+  border: 1px solid var(--sp-line);
+}
+
+body:has(.case-hero--cover) .nav__link {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border: none;
+  border-radius: 999px;
+  color: var(--sp-muted);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+body:has(.case-hero--cover) .nav__link:hover {
+  color: var(--sp-text);
+  background: rgba(233, 233, 255, 0.06);
+}
+
+body:has(.case-hero--cover) .nav__link[aria-current="page"] {
+  color: var(--sp-text);
+  background: rgba(233, 233, 255, 0.1);
+}
+
+body:has(.case-hero--cover) .nav__cta {
+  border-radius: 999px;
+  border: 1px solid rgba(233, 233, 255, 0.22);
+  background: rgba(233, 233, 255, 0.92);
+  color: var(--sp-bg);
+  box-shadow: 0 0 0 0 transparent;
+  padding: 0.75rem 1.4rem;
+}
+
+body:has(.case-hero--cover) .nav__cta:hover {
+  transform: none;
+  background: #ffffff;
+  box-shadow: 0 0 24px -4px rgba(170, 170, 255, 0.55);
+}
+
+body:has(.case-hero--cover) .lang-switch,
+body:has(.case-hero--cover) .lang-switch a { color: var(--sp-muted); }
+body:has(.case-hero--cover) .lang-switch a:hover,
+body:has(.case-hero--cover) .lang-switch a[aria-current="page"] { color: var(--sp-text); }
+
+body:has(.case-hero--cover) .nav__toggle {
+  background: var(--sp-glass);
+  border: 1px solid var(--sp-line);
+  border-radius: 999px;
+}
+
+body:has(.case-hero--cover) .nav__toggle-icon,
+body:has(.case-hero--cover) .nav__toggle-icon::before,
+body:has(.case-hero--cover) .nav__toggle-icon::after { background: var(--sp-text); }
+
+body:has(.case-hero--cover) .nav__toggle[aria-expanded="true"] .nav__toggle-icon { background: transparent; }
+
+@media (max-width: 720px) {
+  body:has(.case-hero--cover) .nav {
+    background: var(--sp-bg);
+    border-bottom: 1px solid var(--sp-line);
+  }
+  body:has(.case-hero--cover) .nav__list {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    gap: 0;
+  }
+  body:has(.case-hero--cover) .nav__link {
+    display: block;
+    border-radius: 0;
+    padding: 0.85rem 0.25rem;
+    border-bottom: 1px solid var(--sp-line);
+  }
+  body:has(.case-hero--cover) .nav__link[aria-current="page"] { background: none; }
+}
+
+body:has(.case-hero--cover) .floating-cta {
+  border-radius: 999px;
+  border: 1px solid rgba(233, 233, 255, 0.18);
+  background: #181821;
+  color: rgba(233, 233, 255, 0.92);
+  box-shadow: 0 10px 30px -10px rgba(24, 24, 33, 0.6);
+}
+body:has(.case-hero--cover) .floating-cta::before { border-radius: 50%; background: #05eaaa; }
+body:has(.case-hero--cover) .floating-cta:hover { transform: translateY(-2px); box-shadow: 0 0 24px -4px rgba(170, 170, 255, 0.5); }
