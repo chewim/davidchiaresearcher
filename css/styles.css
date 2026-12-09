@@ -2904,3 +2904,19 @@ body #site-header::after { content: ""; position: absolute; left: 0; right: 0; t
   .hero__laurels { flex-direction: column; align-items: center; gap: 0.9rem; top: -1.4rem; right: calc(var(--space-3) + 72px); }
 }
 .laurel { background: radial-gradient(closest-side, rgba(17, 23, 20, 0.9), rgba(17, 23, 20, 0)); padding: 0.3rem 0.6rem; }
+
+/* Recognition section (after hero) */
+.recognition { padding: var(--space-6) 0; border-bottom: 1px solid var(--color-line); text-align: center; }
+.recognition .container { display: flex; flex-direction: column; align-items: center; }
+.recognition__eyebrow { justify-content: center; }
+.recognition__row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin-top: var(--space-4); }
+.laurel--lg { background: none; padding: 0; gap: 0.5rem; }
+.laurel--lg .laurel__leaf { height: 104px; }
+.laurel--lg .laurel__txt { width: 200px; }
+.laurel--lg .laurel__kind { font-size: 0.66rem; }
+.laurel--lg .laurel__txt strong { font-size: 1.15rem; white-space: normal; margin: 0.35rem 0 0.3rem; line-height: 1.2; }
+.laurel--lg .laurel__sub { font-size: 0.64rem; white-space: normal; line-height: 1.5; }
+@media (max-width: 600px) {
+  .recognition__row { flex-direction: column; gap: var(--space-4); }
+  .laurel--lg .laurel__leaf { height: 92px; }
+}
