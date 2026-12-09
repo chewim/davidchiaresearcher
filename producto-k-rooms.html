@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=21" />
+  <link rel="stylesheet" href="css/styles.css?v=22" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="product">
@@ -133,10 +133,16 @@
             <li><strong>The map they already used:</strong> dropdowns by floor were abstract and slow; the top-down plan is understood in a second because it was already on paper.</li>
             <li><strong>Capacity where the urgency is:</strong> opening a room or adding a mattress moved from a back office to the room card.</li>
           </ul>
-          <figure class="case-figure">
-            <img src="assets/krooms-mapa-antes-despues.jpg?v=2" alt="Before and after: room assignment with dropdowns by floor, and with the top-down map of the house" loading="lazy" />
-            <figcaption>Before: dropdowns by floor. After: the top-down map of the house.</figcaption>
-          </figure>
+          <div class="fig-pair fig-pair--r11">
+            <figure class="shot">
+              <button type="button" class="shot__media js-zoom" aria-label="Enlarge: Before"><img src="assets/figs/kr-mapa-antes.jpg" alt="Room assignment with dropdown lists grouped by floor" loading="lazy" /></button>
+              <figcaption><span class="shot__tag">Before</span><span>Dropdowns by floor: every assignment was a blind click.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__media js-zoom" aria-label="Enlarge: After"><img src="assets/figs/kr-mapa-despues.jpg" alt="Room assignment on the top-down map of the house, with the chosen room highlighted" loading="lazy" /></button>
+              <figcaption><span class="shot__tag">After</span><span>The top-down map they already used on paper.</span></figcaption>
+            </figure>
+          </div>
         </section>
         <section class="case-section">
           <h2><span class="case-section__num">04</span> What I chose not to build</h2>

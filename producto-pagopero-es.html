@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=21" />
+  <link rel="stylesheet" href="css/styles.css?v=22" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="product">
@@ -117,10 +117,16 @@
         <section class="case-section">
           <h2><span class="case-section__num">02</span> La decisión</h2>
           <p>Pagopero no gestiona pagos. Gestiona la lista que ahora mismo está perdida en WhatsApp. El mensaje es la puerta de entrada y la lista es la fuente actualizada, así que un único enlace de grupo lo resuelve todo: se comparte una vez, y recordar a alguien es reenviar ese mismo enlace, sin señalar a nadie.</p>
-          <figure class="case-figure">
-            <img src="assets/pagopero-crear-compartir.jpg?v=2" alt="Cuatro pantallas: qué has pagado, quién debe, compartir el mensaje y el mensaje llegando a un grupo de WhatsApp" loading="lazy" />
-            <figcaption>Qué has pagado, quién debe, compartir el mensaje y que llegue al grupo. Nadie descarga nada.</figcaption>
-          </figure>
+          <div class="fig-pair fig-pair--r45">
+            <figure class="shot">
+              <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Compartir"><img src="assets/figs/pp-compartir.jpg" alt="Pantalla de compartir con el mensaje preparado, el número de Bizum y el enlace a la lista" loading="lazy" /></button>
+              <figcaption><span class="shot__tag">Compartir</span><span>Un mensaje con el importe, el número de Bizum y el enlace.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Llega al grupo"><img src="assets/figs/pp-whatsapp.jpg" alt="El mensaje de Pagopero llegando a un chat de grupo de WhatsApp" loading="lazy" /></button>
+              <figcaption><span class="shot__tag">Llega al grupo</span><span>Nadie descarga nada: el enlace abre la lista.</span></figcaption>
+            </figure>
+          </div>
         </section>
         <section class="case-section">
           <h2><span class="case-section__num">03</span> Qué cambiaron los tests de usabilidad</h2>
@@ -141,10 +147,16 @@
         <section class="case-section">
           <h2><span class="case-section__num">05</span> Resultado</h2>
           <p>Pagopero está en vivo desde el 28 de octubre de 2026. La activación, la tasa de pago, el tiempo hasta el pago y el uso recurrente se miden con analítica propia respetuosa con la privacidad, y con Mixpanel solo con consentimiento.</p>
-          <figure class="case-figure">
-            <img src="assets/pagopero-lista-saldada.jpg?v=2" alt="La lista compartida con quién ha pagado y la pantalla de todo saldado con el importe recuperado" loading="lazy" />
-            <figcaption>La lista tal como la ve quien paga, y el momento en que todo queda saldado.</figcaption>
-          </figure>
+          <div class="fig-pair fig-pair--r45">
+            <figure class="shot">
+              <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Quien paga"><img src="assets/figs/pp-lista.jpg" alt="La lista compartida con el número de Bizum, el importe recuperado y quién ha pagado" loading="lazy" /></button>
+              <figcaption><span class="shot__tag">Quien paga</span><span>Su parte, el número de Bizum y quién ha pagado ya.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Todo saldado"><img src="assets/figs/pp-saldada.jpg" alt="La pantalla de todo saldado con el importe recuperado y todos marcados" loading="lazy" /></button>
+              <figcaption><span class="shot__tag">Todo saldado</span><span>El importe recuperado, bien a la vista.</span></figcaption>
+            </figure>
+          </div>
           <p class="callout"><strong>Lo que aprendí:</strong> una restricción que no puedes quitar es un brief de diseño. Aceptar que la app nunca vería el dinero hizo el producto más simple, más fiable y más rápido de lanzar.</p>
         </section>
       </div>

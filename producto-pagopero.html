@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=21" />
+  <link rel="stylesheet" href="css/styles.css?v=22" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="product">
@@ -117,10 +117,16 @@
         <section class="case-section">
           <h2><span class="case-section__num">02</span> The decision</h2>
           <p>Pagopero doesn't handle payments. It handles the list that is currently lost in WhatsApp. The message is the way in and the list is the up-to-date source, so one group link does everything: it's shared once, and reminding someone is simply forwarding the same link, without singling anyone out.</p>
-          <figure class="case-figure">
-            <img src="assets/pagopero-crear-compartir.jpg?v=2" alt="Four screens: what you paid, who owes, share the message, and the message arriving in a WhatsApp group" loading="lazy" />
-            <figcaption>What you paid, who owes, share the message, and it reaches the group. Nobody downloads anything.</figcaption>
-          </figure>
+          <div class="fig-pair fig-pair--r45">
+            <figure class="shot">
+              <button type="button" class="shot__media js-zoom" aria-label="Enlarge: Share"><img src="assets/figs/pp-compartir.jpg" alt="Share screen with the ready-made message, the Bizum number and the list link" loading="lazy" /></button>
+              <figcaption><span class="shot__tag">Share</span><span>One message with the amount, the Bizum number and the link.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__media js-zoom" aria-label="Enlarge: It reaches the group"><img src="assets/figs/pp-whatsapp.jpg" alt="The Pagopero message arriving in a WhatsApp group chat" loading="lazy" /></button>
+              <figcaption><span class="shot__tag">It reaches the group</span><span>Nobody downloads anything: the link opens the list.</span></figcaption>
+            </figure>
+          </div>
         </section>
         <section class="case-section">
           <h2><span class="case-section__num">03</span> What usability tests changed</h2>
@@ -141,10 +147,16 @@
         <section class="case-section">
           <h2><span class="case-section__num">05</span> Outcome</h2>
           <p>Pagopero has been live since 28 October 2026. Activation, payment rate, time to pay and repeat use are measured with privacy-friendly analytics of its own, and with Mixpanel only with consent.</p>
-          <figure class="case-figure">
-            <img src="assets/pagopero-lista-saldada.jpg?v=2" alt="The shared list with who has paid, and the all-settled screen with the amount recovered" loading="lazy" />
-            <figcaption>The list as whoever pays sees it, and the moment it's all settled.</figcaption>
-          </figure>
+          <div class="fig-pair fig-pair--r45">
+            <figure class="shot">
+              <button type="button" class="shot__media js-zoom" aria-label="Enlarge: Whoever pays"><img src="assets/figs/pp-lista.jpg" alt="The shared list with the Bizum number, the amount recovered and who has paid" loading="lazy" /></button>
+              <figcaption><span class="shot__tag">Whoever pays</span><span>Their share, the Bizum number and who has already paid.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__media js-zoom" aria-label="Enlarge: All settled"><img src="assets/figs/pp-saldada.jpg" alt="The all-settled screen with the amount recovered and everyone ticked off" loading="lazy" /></button>
+              <figcaption><span class="shot__tag">All settled</span><span>The amount recovered, in plain sight.</span></figcaption>
+            </figure>
+          </div>
           <p class="callout"><strong>What I learned:</strong> a constraint you can't remove is a design brief. Accepting that the app would never see the money made the product simpler, more trustworthy and faster to ship.</p>
         </section>
       </div>
