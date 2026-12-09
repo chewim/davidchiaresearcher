@@ -157,6 +157,39 @@
    * evidence accumulating into a decision. Runs only while visible; a calm
    * static frame is drawn under prefers-reduced-motion.
    * ------------------------------------------------------------------- */
+  // 01 · 02 · 03 — marks each step in turn, the connector filling toward the next
+  function initSteps() {
+    const list = document.querySelector(".hero__steps");
+    if (!list) return;
+    const items = Array.from(list.children);
+    if (!items.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      items.forEach((el) => el.classList.add("is-done"));
+      return;
+    }
+    const STEP = 2400;
+    let i = -1, timer = 0, visible = false;
+    list.classList.add("is-animated");
+    list.style.setProperty("--step-ms", STEP + "ms");
+    function tick() {
+      i = (i + 1) % (items.length + 1);           // extra beat: all done, then restart
+      items.forEach((el, k) => {
+        el.classList.toggle("is-active", k === i);
+        el.classList.toggle("is-done", k < i);
+      });
+      timer = setTimeout(tick, i === items.length ? STEP * 0.8 : STEP);
+    }
+    function start() { if (!timer) { tick(); } }
+    function stop() { clearTimeout(timer); timer = 0; }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        visible && !document.hidden ? start() : stop();
+      }, { threshold: 0.4 }).observe(list);
+      document.addEventListener("visibilitychange", () => { document.hidden ? stop() : visible && start(); });
+    } else start();
+  }
+
   function initHeroMesh() {
     const hero = document.querySelector(".hero");
     if (!hero || hero.querySelector(".hero__mesh")) return;
@@ -772,6 +805,7 @@
 
   initMediaFrames();
   initHeroMesh();
+  initSteps();
   initGalleries();
   initParallaxWall();
   initReveal();
