@@ -29,7 +29,7 @@
       downloadCta: "Descargar CV",
       footerNav: "Navegación del pie de página",
       langLabel: "Idioma",
-      role: "AI Product Designer & Product Owner · XR & 3D",
+      role: "Product Designer & Product Owner · XR, Spatial UX & 3D · AI Product Builder",
     },
     en: {
       nav: {
@@ -45,7 +45,7 @@
       downloadCta: "Download CV",
       footerNav: "Footer navigation",
       langLabel: "Language",
-      role: "AI Product Designer & Product Owner · XR & 3D",
+      role: "Product Designer & Product Owner · XR, Spatial UX & 3D · AI Product Builder",
     },
   };
   const t = STRINGS[LANG];
