@@ -51,7 +51,6 @@
   const t = STRINGS[LANG];
 
   const NAV_ITEMS = [
-    { key: "inicio", hash: "inicio", match: ["home"] },
     { key: "investigaciones", hash: "investigaciones", match: ["home", "case"] },
     { key: "productos", hash: "productos", match: ["product"] },
     { key: "sobreMi", page: CV_PAGE, match: ["cv"] },
