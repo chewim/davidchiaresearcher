@@ -411,6 +411,59 @@
     document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
   }
 
+  /* ---------------------------------------------------------------------
+   * Product galleries: prev/next buttons scroll the strip by one shot;
+   * .js-zoom opens the image in a lightbox (click or Esc closes it).
+   * ------------------------------------------------------------------- */
+  function initGalleries() {
+    document.querySelectorAll(".gallery").forEach((g) => {
+      const strip = g.querySelector(".gallery__strip");
+      const btns = g.querySelectorAll(".gallery__btn");
+      if (!strip) return;
+      const update = () => {
+        const max = strip.scrollWidth - strip.clientWidth - 2;
+        btns.forEach((b) => {
+          b.disabled = b.dataset.dir === "-1" ? strip.scrollLeft <= 2 : strip.scrollLeft >= max;
+        });
+      };
+      btns.forEach((b) => b.addEventListener("click", () => {
+        const shot = strip.querySelector(".shot");
+        const step = shot ? shot.getBoundingClientRect().width + 16 : strip.clientWidth * 0.8;
+        strip.scrollBy({ left: step * Number(b.dataset.dir), behavior: "smooth" });
+      }));
+      strip.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+    });
+
+    let box = null, opener = null;
+    const close = () => {
+      if (!box) return;
+      box.remove();
+      box = null;
+      document.removeEventListener("keydown", onKey);
+      if (opener) opener.focus({ preventScroll: true });
+    };
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    document.querySelectorAll(".js-zoom").forEach((btn) => btn.addEventListener("click", () => {
+      const img = btn.querySelector("img");
+      if (!img || box) return;
+      opener = btn;
+      box = document.createElement("div");
+      box.className = "lightbox";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", img.alt);
+      const label = document.documentElement.lang === "es" ? "Cerrar imagen" : "Close image";
+      box.innerHTML = `<img src="${img.currentSrc || img.src}" alt=""><button type="button" aria-label="${label}">✕</button>`;
+      box.querySelector("img").alt = img.alt;
+      box.addEventListener("click", close);
+      document.body.appendChild(box);
+      document.addEventListener("keydown", onKey);
+      box.querySelector("button").focus({ preventScroll: true });
+    }));
+  }
+
   function initReveal() {
     function run() {
       const titles = document.querySelectorAll(".reveal-title");
@@ -673,6 +726,7 @@
 
   initMediaFrames();
   initHeroMesh();
+  initGalleries();
   initReveal();
   initScrollspy();
   initFloatingActions();

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20" />
+  <link rel="stylesheet" href="css/styles.css?v=21" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="product">
@@ -25,13 +25,44 @@
         </p>
         <span class="case-hero__client reveal reveal--sm page-intro__eyebrow">Producto diseñado y construido con IA · Konvent · K Rooms</span>
         <h1 class="reveal-title page-intro__title">K Rooms: una única fuente de verdad para una casa de 40 habitaciones</h1>
-        <figure class="case-cover reveal">
-          <img src="assets/krooms-portada.jpg" width="1600" height="900" fetchpriority="high" alt="Un voluntario consulta el mapa de la casa de K Rooms en el móvil en la mesa de un café, junto a una libreta" />
-          <ul class="case-cover__tags" aria-label="Tags">
-            <li>Web app responsive</li><li>Firebase</li><li>MVP en 15 días</li>
-          </ul>
+      </div>
+    <section class="gallery reveal" aria-label="Galería: K Rooms">
+      <div class="gallery__strip">
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Gestionando el día desde el móvil"><img src="assets/gallery/kr-uso-real.jpg" alt="Una persona consulta en el móvil el Mapa de la casa de K Rooms, en una mesa junto a un cuaderno con la lista de recepción" style="object-position:62% 50%" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">Uso real</span><b>Gestionando el día desde el móvil</b><span>El Mapa de la casa en la mano: quién duerme, quién llega y quién se va.</span></figcaption>
         </figure>
-        <p class="case-cover__caption reveal">Gestionar el día desde el móvil: quién duerme, quién llega y quién se va.</p>
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: El plano del Excel, anotado a mano"><img src="assets/gallery/kr-contexto-papel-antes.jpg" alt="Plano impreso de las habitaciones del Konvent con habitaciones marcadas a mano con rotulador rojo, verde y naranja, y nombres escritos a bolígrafo" style="object-position:40% 50%" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">Antes</span><b>El plano del Excel, anotado a mano</b><span>Así se gestionaban las estancias antes de K Rooms: hoja de cálculo, plano impreso y rotulador.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: El mapa de la casa"><img src="assets/gallery/kr-mapa-hero.jpg" alt="Mapa de la casa en K Rooms: selector de semana, tres indicadores del día (5 alojadas, 3 llegadas, 0 salidas) y plano cenital con las habitaciones por estado de ocupación" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">El día a día</span><b>El mapa de la casa</b><span>La vista cenital que ya usaban en papel, con los tres indicadores del día: quién duerme, quién llega y quién se va.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot__media shot__media--video"><video autoplay muted loop playsinline preload="metadata" poster="assets/gallery/kr-kflow-poster.jpg" aria-label="Animación del paso de distribución: se elige a una persona, se toca la habitación en el mapa y se asigna"><source src="assets/video/krooms-flujo.mp4" type="video/mp4"></video></div>
+          <figcaption><span class="shot__tag">Residència</span><b>Asignar en tres toques</b><span>Se elige a la persona, se toca la habitación en el mapa y se asigna.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Tres tipos, una misma raíz"><img src="assets/gallery/kr-tipologias-estada.jpg" alt="Pantalla Nova estada con tres tarjetas para elegir el tipo de estancia: Visita, Residència y Macro (no disponible), y la lista de estancias existentes" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">Nueva estancia</span><b>Tres tipos, una misma raíz</b><span>Visita y Residència ya funcionan; Macro llegará en la siguiente fase.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: ¿Quién viene?"><img src="assets/gallery/kr-formvisita.jpg" alt="Formulario de Visita en cuatro pasos (Persona, Dates, Mapa, Detalls) con la pregunta Qui s'allotja? y contadores de adultos, niños y bebés" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">Visita</span><b>¿Quién viene?</b><span>Adultos, niños y bebés se registran en el mismo flujo, cada uno con o sin cama.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: La lista inteligente"><img src="assets/gallery/kr-parse.jpg" alt="Lista inteligente: un cuadro de texto con cinco nombres pegados, algunos con fechas, y debajo la lista de participantes convertidos en registros" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">Residència</span><b>La lista inteligente</b><span>Se pegan los nombres y las fechas, y cada línea se convierte en un participante.</span></figcaption>
+        </figure>
+      </div>
+      <div class="container gallery__nav">
+        <button type="button" class="gallery__btn" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="gallery__btn" data-dir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </section>
+      <div class="container">
         <p class="case-hero__desc reveal page-intro__desc">Konvent, un centro cultural de Cal Rosal gestionado por voluntarios, organizaba sus estancias con una hoja de cálculo, un plano impreso y etiquetas en cada puerta. Observar cómo trabajaba de verdad el equipo llevó a una decisión: un único lugar donde vive la información y se actualiza al instante.</p>
 
         <div class="case-project reveal page-intro__meta">
@@ -143,9 +174,9 @@
 
     <div class="container">
       <nav class="case-nav" aria-label="Otros productos">
-        <a href="index-es.html#productos">
-          <span class="case-nav__label">Volver a</span>
-          <span class="case-nav__title">← Todos los productos</span>
+        <a href="producto-pujobaixo-es.html">
+          <span class="case-nav__label">Anterior</span>
+          <span class="case-nav__title">← Pujobaixo</span>
         </a>
         <a class="case-nav__next" href="producto-pagopero-es.html">
           <span class="case-nav__label">Siguiente</span>
@@ -158,6 +189,6 @@
   <footer id="site-footer"></footer>
 
   <script src="js/components.js?v=20261209f"></script>
-  <script src="js/enhance.js?v=23"></script>
+  <script src="js/enhance.js?v=24"></script>
 </body>
 </html>

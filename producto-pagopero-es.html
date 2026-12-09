@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20" />
+  <link rel="stylesheet" href="css/styles.css?v=21" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="product">
@@ -25,13 +25,44 @@
         </p>
         <span class="case-hero__client reveal reveal--sm page-intro__eyebrow">Producto diseñado y construido con IA · Producto propio · Pagopero</span>
         <h1 class="reveal-title page-intro__title">Pagopero: se acabó perseguir a nadie por un Bizum</h1>
-        <figure class="case-cover reveal">
-          <img src="assets/pagopero-uso-real.jpg" width="1600" height="900" fetchpriority="high" alt="Una mano sujeta un móvil en un bar, con una lista de pagos de Pagopero abierta desde un enlace de WhatsApp" />
-          <ul class="case-cover__tags" aria-label="Tags">
-            <li>Web app móvil</li><li>Branding</li><li>En vivo</li>
-          </ul>
+      </div>
+    <section class="gallery reveal" aria-label="Galería: Pagopero">
+      <div class="gallery__strip">
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: En la barra, en el momento de cobrar"><img src="assets/gallery/pp-uso-real.jpg" alt="Una mano sostiene un móvil en la barra de un bar con la lista de Pagopero abierta desde WhatsApp: Recuperado 8,40 € de 33,60 €" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">En la vida real</span><b>En la barra, en el momento de cobrar</b><span>La lista abierta desde el enlace que llegó por WhatsApp.</span></figcaption>
         </figure>
-        <p class="case-cover__caption reveal">En el bar, justo en el momento de cobrar: la lista, abierta desde el enlace que llegó por WhatsApp.</p>
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Entra en pagopero.com"><img src="assets/gallery/pp-portada.jpg" alt="Portada de pagopero.com en el móvil: Hoy pago yo… pero no invito., Registro opcional, No tocamos tu dinero y Bugger corriendo con una moneda" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">Quien adelanta</span><b>Entra en pagopero.com</b><span>La marca habla primero, y deja claro que no hace falta registrarse y que no toca tu dinero.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Guarda sus listas, si quiere"><img src="assets/gallery/pp-guardar.jpg" alt="Hoja Guarda tus listas: Sin cuenta, no podrás recuperar tus listas si borras los datos del navegador o pierdes la sesión. Continuar con Google y Ahora no" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">Quien adelanta</span><b>Guarda sus listas, si quiere</b><span>Con Google, sin contraseña ni SMS. «Ahora no» siempre está a mano: la cuenta es una mejora, no una obligación.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Sus listas, a salvo"><img src="assets/gallery/pp-cuenta-creada.jpg" alt="Pantalla Tus listas están guardadas, con Bugger sujetando un candado: Tendrás tus listas siempre a mano y no se te pasará nadie" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">Quien adelanta</span><b>Sus listas, a salvo</b><span>Al volver de Google, Bugger con el candado lo confirma: «Tendrás tus listas siempre a mano y no se te pasará nadie.»</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Todas sus listas, en un sitio"><img src="assets/gallery/pp-mis-gastos.jpg" alt="Mis listas: En total te deben 42,00 €, 2 de 4 listas, con Cena del viernes y Taxi al aeropuerto por cobrar y Cañas del sábado y Compra del piso saldadas" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">Quien adelanta</span><b>Todas sus listas, en un sitio</b><span>«En total te deben» suma lo pendiente, y cada lista saldada lleva su premio. Desde cualquier móvil.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Todo saldado"><img src="assets/gallery/pp-saldado.jpg" alt="Hoja de celebración con la mascota entre monedas: Esta vez pagaste, pero no invitaste. Cuenta saldada" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">Quien adelanta</span><b>Todo saldado</b><span>«Esta vez pagaste, pero no invitaste.» El chiste se ríe de la situación, nunca de una persona.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: La lista, cerrada"><img src="assets/gallery/pp-saldada.jpg" alt="Lista saldada: ¡Todo saldado! Ana, Pablo y Luis han pagado. Recuperado 43,50 €, con el botón Compartir la lista" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">Quien adelanta</span><b>La lista, cerrada</b><span>«¡Todo saldado!» y lo recuperado, a la vista. «Compartir la lista» manda al grupo el mensaje de cierre.</span></figcaption>
+        </figure>
+      </div>
+      <div class="container gallery__nav">
+        <button type="button" class="gallery__btn" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="gallery__btn" data-dir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </section>
+      <div class="container">
         <p class="case-hero__desc reveal page-intro__desc">Cuando alguien paga por adelantado por un grupo, el seguimiento vive en mensajes de WhatsApp que se pierden y se quedan desactualizados. Pagopero lo convierte en una lista compartida siempre al día, sin tocar el dinero.</p>
 
         <div class="case-project reveal page-intro__meta">
@@ -146,6 +177,6 @@
   <footer id="site-footer"></footer>
 
   <script src="js/components.js?v=20261209f"></script>
-  <script src="js/enhance.js?v=23"></script>
+  <script src="js/enhance.js?v=24"></script>
 </body>
 </html>

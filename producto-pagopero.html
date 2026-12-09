@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20" />
+  <link rel="stylesheet" href="css/styles.css?v=21" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="product">
@@ -25,13 +25,44 @@
         </p>
         <span class="case-hero__client reveal reveal--sm page-intro__eyebrow">AI-designed &amp; built product · Own product · Pagopero</span>
         <h1 class="reveal-title page-intro__title">Pagopero: no more chasing anyone for a Bizum</h1>
-        <figure class="case-cover reveal">
-          <img src="assets/pagopero-uso-real.jpg" width="1600" height="900" fetchpriority="high" alt="A hand holding a phone at a bar, with a Pagopero payment list opened from a WhatsApp link" />
-          <ul class="case-cover__tags" aria-label="Tags">
-            <li>Mobile web app</li><li>Branding</li><li>Live</li>
-          </ul>
+      </div>
+    <section class="gallery reveal" aria-label="Gallery: Pagopero">
+      <div class="gallery__strip">
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: At the bar, right when it’s time to collect"><img src="assets/gallery/pp-uso-real.jpg" alt="A hand holds a phone on a bar counter with the Pagopero list opened from WhatsApp: €8.40 of €33.60 recovered" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">In real life</span><b>At the bar, right when it’s time to collect</b><span>The list, opened from the link that arrived on WhatsApp.</span></figcaption>
         </figure>
-        <p class="case-cover__caption reveal">At the bar, right when it's time to collect: the list, opened from the link that arrived on WhatsApp.</p>
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: Go to pagopero.com"><img src="assets/gallery/pp-portada.jpg" alt="pagopero.com home page on mobile: “Hoy pago yo… pero no invito.” (Today I pay… but I’m not treating), optional sign-up, we don’t touch your money, and Bugger running with a coin" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">Whoever pays upfront</span><b>Go to pagopero.com</b><span>The brand speaks first, and makes it clear that you don’t need to sign up and that it never touches your money.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: Saves their lists, if they want"><img src="assets/gallery/pp-guardar.jpg" alt="Save your lists sheet: without an account, you can’t recover your lists if you clear browser data or lose the session. Continue with Google, and Not now" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">Whoever pays upfront</span><b>Saves their lists, if they want</b><span>With Google, no password or SMS. «Ahora no» (“Not now”) is always at hand: the account is an upgrade, not an obligation.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: Their lists, safe"><img src="assets/gallery/pp-cuenta-creada.jpg" alt="Your lists are saved screen, with Bugger holding a padlock: your lists will always be at hand and nobody will slip through" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">Whoever pays upfront</span><b>Their lists, safe</b><span>Back from Google, Bugger holding a padlock confirms it: “Your lists will always be at hand and nobody will slip through.”</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: All their lists, in one place"><img src="assets/gallery/pp-mis-gastos.jpg" alt="My lists: you’re owed €42.00 in total, 2 of 4 lists, with Friday dinner and Airport taxi pending and Saturday drinks and Flat groceries settled" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">Whoever pays upfront</span><b>All their lists, in one place</b><span>«En total te deben» (“In total you’re owed”) adds up what’s pending, and every settled list gets its reward. From any phone.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: All settled"><img src="assets/gallery/pp-saldado.jpg" alt="Celebration sheet with the mascot among coins: This time you paid, but you didn’t treat. Bill settled" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">Whoever pays upfront</span><b>All settled</b><span>“This time you paid, but you didn’t treat.” The joke laughs at the situation, never at a person.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: The list, closed"><img src="assets/gallery/pp-saldada.jpg" alt="Settled list: All settled! Ana, Pablo and Luis have paid. €43.50 recovered, with the Share the list button" loading="lazy" /></button>
+          <figcaption><span class="shot__tag">Whoever pays upfront</span><b>The list, closed</b><span>«¡Todo saldado!» (“All settled!”) and the amount recovered, in plain sight. «Compartir la lista» (“Share the list”) sends the closing message to the group.</span></figcaption>
+        </figure>
+      </div>
+      <div class="container gallery__nav">
+        <button type="button" class="gallery__btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="gallery__btn" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </section>
+      <div class="container">
         <p class="case-hero__desc reveal page-intro__desc">When someone pays upfront for a group, the follow-up lives in WhatsApp messages that get lost and go out of date. Pagopero turns that into one shared list that is always up to date, without touching the money.</p>
 
         <div class="case-project reveal page-intro__meta">
@@ -146,6 +177,6 @@
   <footer id="site-footer"></footer>
 
   <script src="js/components.js?v=20261209f"></script>
-  <script src="js/enhance.js?v=23"></script>
+  <script src="js/enhance.js?v=24"></script>
 </body>
 </html>
