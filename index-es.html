@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=13" />
+  <link rel="stylesheet" href="css/styles.css?v=15" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="home">
@@ -81,95 +81,48 @@
           </p>
         </div>
 
-        <div class="card-grid">
-          <!-- Proyecto 1 -->
-          <a class="project-card" href="caso-triportation-es.html">
+        <div class="card-grid card-grid--rows">
+          <a class="project-card project-card--row" href="caso-triportation-es.html">
             <img class="project-card__image" src="assets/imagetriportation.png" alt="Ilustración en blanco y negro de la app de RV Triportation: una tarjeta de destino de la Sagrada Família con la barra de navegación Destino, Mesa 3D y Expandido" loading="lazy" />
-            <span class="project-card__client">The Wise Dreams · Triportation</span>
-            <h3 class="project-card__title">La barrera no era la edad: hacer más comprensible una experiencia de viaje en RV</h3>
-            <p class="project-card__desc">
-              El equipo asumió que la edad explicaba la dificultad. Los tests de usabilidad y la
-              observación contextual —en una feria y con usuarios universitarios— mostraron lo contrario:
-              sin una referencia conocida, personas de cualquier edad se perdían en sus primeros minutos
-              en RV.
-            </p>
-            <div class="project-card__result">
-              <strong>Decisión de producto</strong>
-              Rediseñamos el flujo alrededor de un único punto de entrada —elegir un destino sobre una
-              mesa 3D—, con el contenido revelado de forma progresiva en vez de todo a la vez.
+            <div class="project-card__body">
+              <span class="project-card__client">The Wise Dreams · Triportation</span>
+              <h3 class="project-card__title">La barrera no era la edad: hacer más comprensible una experiencia de viaje en RV</h3>
+              <p class="project-card__desc">El equipo culpaba a la edad. Los tests de usabilidad en una feria y en una universidad mostraron la barrera real: no había una referencia conocida en los primeros minutos en VR.</p>
+              <div class="project-card__result">
+                <strong>Decisión de producto</strong>
+                Un único punto de entrada (elegir destino en una mesa 3D) y el contenido revelado de forma progresiva.
+              </div>
+              <ul class="tag-list"><li class="tag">Observación contextual</li><li class="tag">Test de usabilidad</li><li class="tag">VR/AR</li></ul>
+              <span class="project-card__cta">Ver investigación</span>
             </div>
-            <div class="project-card__result">
-              <strong>Riesgo evitado</strong>
-              Evitamos lanzar un tutorial pensado para "usuarios mayores" que habría ignorado la barrera
-              real. El rediseño ahora sigue la evidencia, no un supuesto demográfico —pendiente de validar
-              a mayor escala.
-            </div>
-            <ul class="tag-list">
-              <li class="tag">Observación contextual</li>
-              <li class="tag">Test de usabilidad</li>
-              <li class="tag">VR/AR</li>
-            </ul>
-            <span class="project-card__cta">Ver investigación</span>
           </a>
-
-          <!-- Proyecto 2 -->
-          <a class="project-card" href="caso-pujobaixo-es.html">
+          <a class="project-card project-card--row" href="caso-pujobaixo-es.html">
             <img class="project-card__image" src="assets/pujobaixo-card-bw.jpg" alt="Ilustración en blanco y negro de un coche compartido y la ruta entre el Berguedà y Barcelona" loading="lazy" />
-            <span class="project-card__client">Pujobaixo</span>
-            <h3 class="project-card__title">De un experimento en WhatsApp a una red local escalable</h3>
-            <p class="project-card__desc">
-              Compartir coche entre el Berguedà y Barcelona ya ocurría de forma informal. Creamos un
-              grupo de WhatsApp como experimento de campo para observar la oferta, la demanda y las
-              coincidencias en un contexto real —al crecer la actividad, el chat cronológico enterraba
-              las ofertas y dificultaba saber qué trayectos seguían activos.
-            </p>
-            <div class="project-card__result">
-              <strong>Decisión de producto</strong>
-              Centralizamos los trayectos activos en publicaciones buscables de oferta/demanda, separando
-              quién ofrece de quién busca —manteniendo WhatsApp para la coordinación final, el paso
-              flexible en el que la comunidad ya confiaba.
+            <div class="project-card__body">
+              <span class="project-card__client">Pujobaixo</span>
+              <h3 class="project-card__title">De un experimento en WhatsApp a una red local escalable</h3>
+              <p class="project-card__desc">Compartir coche ya ocurría de forma informal. Un grupo de WhatsApp usado como experimento de campo mostró la demanda real, y cómo un chat cronológico entierra las ofertas.</p>
+              <div class="project-card__result">
+                <strong>Decisión de producto</strong>
+                Ofertas y peticiones buscables, manteniendo WhatsApp para el contacto final. En producción en pujobaixo.cat.
+              </div>
+              <ul class="tag-list"><li class="tag">Experimento de campo</li><li class="tag">Prototipo de servicio</li><li class="tag">Observación contextual</li></ul>
+              <span class="project-card__cta">Ver investigación</span>
             </div>
-            <div class="project-card__result">
-              <strong>Valor generado</strong>
-              Redujimos el esfuerzo de encontrar coincidencia sin añadir reservas ni pagos que nadie
-              pedía. Hoy funciona en pujobaixo.cat.
-            </div>
-            <ul class="tag-list">
-              <li class="tag">Experimento de campo</li>
-              <li class="tag">Prototipo de servicio</li>
-              <li class="tag">Observación contextual</li>
-            </ul>
-            <span class="project-card__cta">Ver investigación</span>
           </a>
-
-          <!-- Proyecto 3 -->
-          <a class="project-card" href="caso-agile-monkeys-es.html">
+          <a class="project-card project-card--row" href="caso-agile-monkeys-es.html">
             <img class="project-card__image" src="assets/agilemonkeys.png" alt="Ilustración en blanco y negro de vinilos, una barra de búsqueda y una caja de envío con la etiqueta Envío agrupado transportada por una furgoneta" loading="lazy" />
-            <span class="project-card__client">Agile Monkeys</span>
-            <h3 class="project-card__title">El problema no era descubrir. Era el envío.</h3>
-            <p class="project-card__desc">
-              Agile Monkeys asumía que mejores recomendaciones con IA ayudarían a descubrir más vinilos.
-              Cuatro entrevistas exploratorias con coleccionistas y vendedores mostraron que el freno no
-              era el descubrimiento, sino el coste de envío: llevaba a posponer compras o buscar un único
-              vendedor con todo lo deseado.
-            </p>
-            <div class="project-card__result">
-              <strong>Decisión de producto</strong>
-              Reorientamos el motor hacia la confianza en el vendedor y la agrupación de catálogo,
-              ayudando a combinar varios vinilos deseados en un solo pedido en vez de recomendar más.
+            <div class="project-card__body">
+              <span class="project-card__client">Agile Monkeys</span>
+              <h3 class="project-card__title">El problema no era descubrir. Era el envío.</h3>
+              <p class="project-card__desc">Se esperaba que mejores recomendaciones con IA ayudaran a descubrir más vinilos. Cuatro entrevistas mostraron que el bloqueo real era el coste del envío.</p>
+              <div class="project-card__result">
+                <strong>Decisión de producto</strong>
+                Centrarse en la confianza en el vendedor y en agrupar varios discos en un solo pedido.
+              </div>
+              <ul class="tag-list"><li class="tag">Entrevistas semiestructuradas</li><li class="tag">Validación de concepto</li><li class="tag">Estrategia de producto</li></ul>
+              <span class="project-card__cta">Ver investigación</span>
             </div>
-            <div class="project-card__result">
-              <strong>Riesgo evitado</strong>
-              Evitamos seguir invirtiendo en IA para el descubrimiento, que no era el verdadero freno. Esa
-              misma capacidad de IA se redirigió hacia la confianza en el vendedor y la agrupación de
-              catálogo, el problema que realmente frenaba las compras.
-            </div>
-            <ul class="tag-list">
-              <li class="tag">Entrevistas semiestructuradas</li>
-              <li class="tag">Validación de concepto</li>
-              <li class="tag">Estrategia de producto</li>
-            </ul>
-            <span class="project-card__cta">Ver investigación</span>
           </a>
         </div>
       </div>

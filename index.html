@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=13" />
+  <link rel="stylesheet" href="css/styles.css?v=15" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="home">
@@ -81,93 +81,48 @@
           </p>
         </div>
 
-        <div class="card-grid">
-          <!-- Project 1 -->
-          <a class="project-card" href="caso-triportation.html">
+        <div class="card-grid card-grid--rows">
+          <a class="project-card project-card--row" href="caso-triportation.html">
             <img class="project-card__image" src="assets/imagetriportation.png" alt="Black and white illustration of the Triportation VR app: a destination card for the Sagrada Família with the Destination, 3D Table and Expanded navigation bar" loading="lazy" />
-            <span class="project-card__client">The Wise Dreams · Triportation</span>
-            <h3 class="project-card__title">The barrier wasn't age: making a VR travel experience easier to understand</h3>
-            <p class="project-card__desc">
-              The team assumed age explained the difficulty. Usability testing and contextual observation
-              — at a trade fair and with university users — showed otherwise: without a familiar
-              reference point, people of every age got lost in their first minutes in VR.
-            </p>
-            <div class="project-card__result">
-              <strong>Product decision</strong>
-              Rebuilt the flow around one entry point — choosing a destination on a 3D table — with
-              content revealed progressively instead of all at once.
+            <div class="project-card__body">
+              <span class="project-card__client">The Wise Dreams · Triportation</span>
+              <h3 class="project-card__title">The barrier wasn't age: making a VR travel experience easier to understand</h3>
+              <p class="project-card__desc">The team blamed age. Usability tests at a trade fair and a university showed the real barrier: no familiar reference point in the first minutes in VR.</p>
+              <div class="project-card__result">
+                <strong>Product decision</strong>
+                One entry point (choosing a destination on a 3D table) with content revealed progressively.
+              </div>
+              <ul class="tag-list"><li class="tag">Contextual observation</li><li class="tag">Usability testing</li><li class="tag">VR/AR</li></ul>
+              <span class="project-card__cta">View research</span>
             </div>
-            <div class="project-card__result">
-              <strong>Risk avoided</strong>
-              Avoided shipping an age-targeted tutorial that would have missed the real barrier. The
-              redesign now follows evidence, not a demographic assumption — still to be validated at
-              scale.
-            </div>
-            <ul class="tag-list">
-              <li class="tag">Contextual observation</li>
-              <li class="tag">Usability testing</li>
-              <li class="tag">VR/AR</li>
-            </ul>
-            <span class="project-card__cta">View research</span>
           </a>
-
-          <!-- Project 2 -->
-          <a class="project-card" href="caso-pujobaixo.html">
+          <a class="project-card project-card--row" href="caso-pujobaixo.html">
             <img class="project-card__image" src="assets/pujobaixo-card-bw.jpg" alt="Black and white illustration of a shared car and the route between the Berguedà and Barcelona" loading="lazy" />
-            <span class="project-card__client">Pujobaixo</span>
-            <h3 class="project-card__title">From a WhatsApp experiment to a scalable local network</h3>
-            <p class="project-card__desc">
-              Carpooling between the Berguedà and Barcelona already happened informally. We created a
-              WhatsApp group as a field experiment to observe supply, demand and matches in a real
-              context — as activity grew, the chronological chat buried offers and made it hard to tell
-              which trips were still active.
-            </p>
-            <div class="project-card__result">
-              <strong>Product decision</strong>
-              Centralized active trips into searchable offer/request posts, separating supply from demand
-              — while keeping WhatsApp for the final coordination step the community already trusted.
+            <div class="project-card__body">
+              <span class="project-card__client">Pujobaixo</span>
+              <h3 class="project-card__title">From a WhatsApp experiment to a scalable local network</h3>
+              <p class="project-card__desc">Carpooling already happened informally. A WhatsApp group used as a field experiment showed real demand, and how a chronological chat buries offers.</p>
+              <div class="project-card__result">
+                <strong>Product decision</strong>
+                Searchable offers and requests, keeping WhatsApp for the final contact. Live at pujobaixo.cat.
+              </div>
+              <ul class="tag-list"><li class="tag">Field experiment</li><li class="tag">Service prototype</li><li class="tag">Contextual observation</li></ul>
+              <span class="project-card__cta">View research</span>
             </div>
-            <div class="project-card__result">
-              <strong>Value created</strong>
-              Reduced the effort of finding a match without adding booking or payment complexity nobody
-              asked for. Now live at pujobaixo.cat.
-            </div>
-            <ul class="tag-list">
-              <li class="tag">Field experiment</li>
-              <li class="tag">Service prototype</li>
-              <li class="tag">Contextual observation</li>
-            </ul>
-            <span class="project-card__cta">View research</span>
           </a>
-
-          <!-- Project 3 -->
-          <a class="project-card" href="caso-agile-monkeys.html">
+          <a class="project-card project-card--row" href="caso-agile-monkeys.html">
             <img class="project-card__image" src="assets/agilemonkeys.png" alt="Black and white illustration of vinyl records, a search bar and a delivery box labeled Envío agrupado (bundled shipping) being carried by a van" loading="lazy" />
-            <span class="project-card__client">Agile Monkeys</span>
-            <h3 class="project-card__title">The problem wasn't discovery. It was shipping.</h3>
-            <p class="project-card__desc">
-              Agile Monkeys assumed better AI recommendations would help vinyl buyers discover more
-              records. Four exploratory interviews with collectors and sellers showed discovery wasn't the
-              blocker — shipping cost was, pushing buyers to postpone purchases or hunt for one seller
-              with everything they wanted.
-            </p>
-            <div class="project-card__result">
-              <strong>Product decision</strong>
-              Reframed the engine around seller trust and catalogue bundling, helping buyers combine
-              several wanted records into one order instead of recommending more of them.
+            <div class="project-card__body">
+              <span class="project-card__client">Agile Monkeys</span>
+              <h3 class="project-card__title">The problem wasn't discovery. It was shipping.</h3>
+              <p class="project-card__desc">Better AI recommendations were meant to help vinyl buyers discover more records. Four interviews showed the real blocker was shipping cost.</p>
+              <div class="project-card__result">
+                <strong>Product decision</strong>
+                Refocus on seller trust and bundling several records into one order.
+              </div>
+              <ul class="tag-list"><li class="tag">Semi-structured interviews</li><li class="tag">Concept validation</li><li class="tag">Product strategy</li></ul>
+              <span class="project-card__cta">View research</span>
             </div>
-            <div class="project-card__result">
-              <strong>Risk avoided</strong>
-              Avoided sinking further AI investment into discovery, which wasn't the real blocker. The
-              same AI-matching capability was redirected toward seller trust and catalogue bundling — the
-              problem actually stopping purchases.
-            </div>
-            <ul class="tag-list">
-              <li class="tag">Semi-structured interviews</li>
-              <li class="tag">Concept validation</li>
-              <li class="tag">Product strategy</li>
-            </ul>
-            <span class="project-card__cta">View research</span>
           </a>
         </div>
       </div>
