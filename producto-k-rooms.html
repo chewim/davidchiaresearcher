@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <title>K Rooms: one source of truth for a house with 40 rooms · David Chia</title>
+  <meta name="description" content="K Rooms, a room occupancy manager for Konvent designed and built by David Chia: from observing a fragmented process to a single source of truth, MVP in 15 days." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=20" />
+  <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body data-page="product">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="case-hero case-hero--cover">
+      <div class="container">
+        <p class="breadcrumb">
+          <a href="index.html#productos">Products</a> <span aria-hidden="true">/</span> <span>K Rooms</span>
+        </p>
+        <span class="case-hero__client reveal reveal--sm page-intro__eyebrow">AI-designed &amp; built product · Konvent · K Rooms</span>
+        <h1 class="reveal-title page-intro__title">K Rooms: one source of truth for a house with 40 rooms</h1>
+        <figure class="case-cover reveal">
+          <img src="assets/krooms-portada.jpg" width="1600" height="900" fetchpriority="high" alt="A volunteer checks the K Rooms house map on a phone at a café table, next to a notebook" />
+          <ul class="case-cover__tags" aria-label="Tags">
+            <li>Responsive web app</li><li>Firebase</li><li>15-day MVP</li>
+          </ul>
+        </figure>
+        <p class="case-cover__caption reveal">Managing the day from a phone: who is sleeping, who is arriving and who is leaving.</p>
+        <p class="case-hero__desc reveal page-intro__desc">Konvent, a volunteer-run cultural centre in Cal Rosal, managed its stays with a spreadsheet, a printed plan and labels on every door. Observing how the team actually worked led to one decision: a single place where the information lives and updates instantly.</p>
+
+        <div class="case-project reveal page-intro__meta">
+          <p class="case-project__lead">A room occupancy manager for Konvent, launched in 15 days and redesigned three times through tests with the people who use it every day.</p>
+          <ul class="case-stats">
+            <li>
+              <span class="case-stats__num">40 <small>rooms</small></span>
+              <span class="case-stats__label">managed from one map, on mobile and desktop</span>
+            </li>
+            <li>
+              <span class="case-stats__num">2,000 <small>residents</small></span>
+              <span class="case-stats__label">a year, plus around 90 events</span>
+            </li>
+            <li>
+              <span class="case-stats__num">15 <small>days</small></span>
+              <span class="case-stats__label">from first sketch to an MVP in real use</span>
+            </li>
+          </ul>
+        </div>
+
+        <dl class="case-meta case-meta--rows reveal">
+          <div>
+            <dt>Role</dt>
+            <dd>Product designer and builder</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd>2026</dd>
+          </div>
+          <div>
+            <dt>Client</dt>
+            <dd>Custom commission for Konvent</dd>
+          </div>
+          <div>
+            <dt>Platform</dt>
+            <dd>Responsive web app</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="case-content" style="max-width: 68ch; margin-inline: auto; padding-block: var(--space-6);">
+        <section class="case-section">
+          <h2><span class="case-section__num">01</span> What research showed</h2>
+          <p>Three tools each held part of the truth, and none of them was reliable: the spreadsheet fell out of date, the paper didn't capture changes, and everyone used their own codes.</p>
+          <figure class="case-figure">
+            <img src="assets/krooms-antes-papel.jpg" alt="The spreadsheet plan, printed and annotated by hand" loading="lazy" />
+            <figcaption>Before K Rooms: spreadsheet, printed plan and marker pen.</figcaption>
+          </figure>
+          <p>The clearest symptom: two people organising two events assigned the same room to two guests. The error was discovered with both of them at the door, suitcase in hand.</p>
+        </section>
+        <section class="case-section">
+          <h2><span class="case-section__num">02</span> The decision</h2>
+          <p>Instead of improving each tool, replace the fragmented model with its opposite: one circuit where whoever manages enters or edits the information once, and every view updates instantly. Four findings shaped the product:</p>
+          <ul>
+            <li><strong>Volunteers, not a dedicated team:</strong> the tool has to remove work and learning, not add them.</li>
+            <li><strong>Three types of stay</strong> (visit, residency, house-wide event) share one root but have different needs.</li>
+            <li><strong>Volume changes the flow:</strong> a form that works for one family is a burden for thirty people.</li>
+            <li><strong>A room's status changes every day:</strong> managing it is operational, not administrative.</li>
+          </ul>
+        </section>
+        <section class="case-section">
+          <h2><span class="case-section__num">03</span> Three redesigns from testing</h2>
+          <p>The first version followed generic patterns and showed as much data as possible, so tests could reveal what was actually used. Three changes came out of that:</p>
+          <ul>
+            <li><strong>Only the data people use:</strong> a weekly summary that duplicated information became three indicators for the day.</li>
+            <li><strong>The map they already used:</strong> dropdowns by floor were abstract and slow; the top-down plan is understood in a second because it was already on paper.</li>
+            <li><strong>Capacity where the urgency is:</strong> opening a room or adding a mattress moved from a back office to the room card.</li>
+          </ul>
+          <figure class="case-figure">
+            <img src="assets/krooms-mapa-antes-despues.jpg" alt="Before and after: room assignment with dropdowns by floor, and with the top-down map of the house" loading="lazy" />
+            <figcaption>Before: dropdowns by floor. After: the top-down map of the house.</figcaption>
+          </figure>
+        </section>
+        <section class="case-section">
+          <h2><span class="case-section__num">04</span> What I chose not to build</h2>
+          <p>What was left out explains the product as much as what was built:</p>
+          <table class="decisions-table">
+            <thead><tr><th>Ruled out</th><th>Why</th><th>Instead</th></tr></thead>
+            <tbody>
+              <tr><td>Native iOS/Android app</td><td>For 3 or 4 coordinators, two apps aren't worth maintaining</td><td>Responsive web app</td></tr>
+              <tr><td>Own backend</td><td>Several people edit at once and need real-time changes</td><td>Firebase as the data layer</td></tr>
+              <tr><td>Push notifications</td><td>The problem was fragmented information, not missing alerts</td><td>The single source itself</td></tr>
+              <tr><td>Calendar integration</td><td>Copying data elsewhere brings back the original problem</td><td>The map as the only operational view</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="case-section">
+          <h2><span class="case-section__num">05</span> Outcome</h2>
+          <p>One shared source of truth, always up to date, for the 3 or 4 people who coordinate the house: built in 15 days, with no licences or subscriptions.</p>
+          <figure class="case-figure">
+            <img src="assets/krooms-lista-inteligente.jpg" alt="Residency form where a pasted list of names and dates becomes one participant per line" loading="lazy" />
+            <figcaption>When the form doesn't scale, open another path: paste the list and each line becomes a participant.</figcaption>
+          </figure>
+          <p class="callout"><strong>What I learned:</strong> close off the possibility of two versions of the same information before adding features, and look at how people already solve the problem: the best map was the one they had drawn on paper.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="case-cta reveal">
+      <div class="container">
+        <span class="eyebrow">Let's keep talking</span>
+        <h2 style="margin-top: 0.75rem;">Does your team manage critical information in five different places?</h2>
+        <p>I'll tell you how I'd find the single source of truth before designing any screen.</p>
+        <a class="btn btn-primary" href="index.html#contacto">Let's talk</a>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="case-nav" aria-label="Other products">
+        <a href="index.html#productos">
+          <span class="case-nav__label">Back to</span>
+          <span class="case-nav__title">← All products</span>
+        </a>
+        <a class="case-nav__next" href="producto-pagopero.html">
+          <span class="case-nav__label">Next</span>
+          <span class="case-nav__title">Pagopero →</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/components.js?v=20261209f"></script>
+  <script src="js/enhance.js?v=23"></script>
+</body>
+</html>

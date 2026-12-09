@@ -1,7 +1,7 @@
 /**
  * Reusable header/footer injected on every page.
  * Each page sets `document.body.dataset.page` to one of:
- * "home" | "cv" | "case", and `document.documentElement.lang` to "es" or "en".
+ * "home" | "cv" | "case" | "product", and `document.documentElement.lang` to "es" or "en".
  * English (default) pages: index.html, caso-*.html, cv.html
  * Spanish pages: index-es.html, caso-*-es.html, cv-es.html
  */
@@ -19,6 +19,7 @@
       nav: {
         inicio: "Inicio",
         investigaciones: "Investigaciones",
+        productos: "Productos",
         sobreMi: "Sobre mí",
         cv: "CV",
         contacto: "Contacto",
@@ -34,6 +35,7 @@
       nav: {
         inicio: "Home",
         investigaciones: "Research",
+        productos: "Products",
         sobreMi: "About",
         cv: "CV",
         contacto: "Contact",
@@ -51,6 +53,7 @@
   const NAV_ITEMS = [
     { key: "inicio", hash: "inicio", match: ["home"] },
     { key: "investigaciones", hash: "investigaciones", match: ["home", "case"] },
+    { key: "productos", hash: "productos", match: ["product"] },
     { key: "sobreMi", page: CV_PAGE, match: ["cv"] },
     { key: "contacto", hash: "contacto", match: ["home"] },
   ];

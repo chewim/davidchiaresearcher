@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <title>K Rooms: una única fuente de verdad para una casa de 40 habitaciones · David Chia</title>
+  <meta name="description" content="K Rooms, un gestor de ocupación de habitaciones para Konvent diseñado y construido por David Chia: de observar un proceso fragmentado a una única fuente de verdad, MVP en 15 días." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=20" />
+  <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body data-page="product">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="case-hero case-hero--cover">
+      <div class="container">
+        <p class="breadcrumb">
+          <a href="index-es.html#productos">Productos</a> <span aria-hidden="true">/</span> <span>K Rooms</span>
+        </p>
+        <span class="case-hero__client reveal reveal--sm page-intro__eyebrow">Producto diseñado y construido con IA · Konvent · K Rooms</span>
+        <h1 class="reveal-title page-intro__title">K Rooms: una única fuente de verdad para una casa de 40 habitaciones</h1>
+        <figure class="case-cover reveal">
+          <img src="assets/krooms-portada.jpg" width="1600" height="900" fetchpriority="high" alt="Un voluntario consulta el mapa de la casa de K Rooms en el móvil en la mesa de un café, junto a una libreta" />
+          <ul class="case-cover__tags" aria-label="Tags">
+            <li>Web app responsive</li><li>Firebase</li><li>MVP en 15 días</li>
+          </ul>
+        </figure>
+        <p class="case-cover__caption reveal">Gestionar el día desde el móvil: quién duerme, quién llega y quién se va.</p>
+        <p class="case-hero__desc reveal page-intro__desc">Konvent, un centro cultural de Cal Rosal gestionado por voluntarios, organizaba sus estancias con una hoja de cálculo, un plano impreso y etiquetas en cada puerta. Observar cómo trabajaba de verdad el equipo llevó a una decisión: un único lugar donde vive la información y se actualiza al instante.</p>
+
+        <div class="case-project reveal page-intro__meta">
+          <p class="case-project__lead">Un gestor de ocupación para Konvent, lanzado en 15 días y rediseñado tres veces a partir de tests con las personas que lo usan cada día.</p>
+          <ul class="case-stats">
+            <li>
+              <span class="case-stats__num">40 <small>habitaciones</small></span>
+              <span class="case-stats__label">gestionadas desde un mapa, en móvil y escritorio</span>
+            </li>
+            <li>
+              <span class="case-stats__num">2.000 <small>residentes</small></span>
+              <span class="case-stats__label">al año, y unos 90 eventos</span>
+            </li>
+            <li>
+              <span class="case-stats__num">15 <small>días</small></span>
+              <span class="case-stats__label">del primer boceto a un MVP en uso real</span>
+            </li>
+          </ul>
+        </div>
+
+        <dl class="case-meta case-meta--rows reveal">
+          <div>
+            <dt>Rol</dt>
+            <dd>Product designer y builder</dd>
+          </div>
+          <div>
+            <dt>Año</dt>
+            <dd>2026</dd>
+          </div>
+          <div>
+            <dt>Cliente</dt>
+            <dd>Encargo a medida para Konvent</dd>
+          </div>
+          <div>
+            <dt>Plataforma</dt>
+            <dd>Web app responsive</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="case-content" style="max-width: 68ch; margin-inline: auto; padding-block: var(--space-6);">
+        <section class="case-section">
+          <h2><span class="case-section__num">01</span> Qué mostró la investigación</h2>
+          <p>Tres herramientas guardaban cada una una parte de la verdad, y ninguna era fiable: el Excel se quedaba desactualizado, el papel no recogía los cambios y cada persona usaba sus propios códigos.</p>
+          <figure class="case-figure">
+            <img src="assets/krooms-antes-papel.jpg" alt="El plano del Excel, impreso y anotado a mano" loading="lazy" />
+            <figcaption>Antes de K Rooms: hoja de cálculo, plano impreso y rotulador.</figcaption>
+          </figure>
+          <p>El síntoma más claro: dos personas que organizaban dos eventos asignaron la misma habitación a dos huéspedes. El error se descubrió con los dos en la puerta, maleta en mano.</p>
+        </section>
+        <section class="case-section">
+          <h2><span class="case-section__num">02</span> La decisión</h2>
+          <p>En lugar de mejorar cada herramienta, sustituir el modelo fragmentado por su contrario: un único circuito en el que quien gestiona introduce o edita la información una sola vez y todas las vistas se actualizan al instante. Cuatro hallazgos dieron forma al producto:</p>
+          <ul>
+            <li><strong>Voluntarios, no un equipo dedicado:</strong> la herramienta tiene que quitar trabajo y aprendizaje, no añadirlos.</li>
+            <li><strong>Tres tipos de estancia</strong> (visita, residencia y evento de toda la casa) comparten raíz pero tienen necesidades distintas.</li>
+            <li><strong>El volumen cambia el flujo:</strong> un formulario que sirve para una familia es una carga para treinta personas.</li>
+            <li><strong>El estado de una habitación cambia cada día:</strong> gestionarlo es operativo, no administrativo.</li>
+          </ul>
+        </section>
+        <section class="case-section">
+          <h2><span class="case-section__num">03</span> Tres rediseños a partir de los tests</h2>
+          <p>La primera versión seguía patrones genéricos y mostraba el máximo de datos, para que los tests revelaran cuáles se usaban de verdad. De ahí salieron tres cambios:</p>
+          <ul>
+            <li><strong>Solo los datos que se usan:</strong> un resumen semanal que duplicaba información pasó a ser tres indicadores del día.</li>
+            <li><strong>El mapa que ya usaban:</strong> los desplegables por planta eran abstractos y lentos; el plano cenital se entiende en un segundo porque ya existía en papel.</li>
+            <li><strong>La capacidad donde está la urgencia:</strong> abrir una habitación o añadir un colchón pasó del backoffice a la ficha de la habitación.</li>
+          </ul>
+          <figure class="case-figure">
+            <img src="assets/krooms-mapa-antes-despues.jpg" alt="Antes y después: asignación con desplegables por planta y con el mapa cenital de la casa" loading="lazy" />
+            <figcaption>Antes: desplegables por planta. Después: el mapa cenital de la casa.</figcaption>
+          </figure>
+        </section>
+        <section class="case-section">
+          <h2><span class="case-section__num">04</span> Lo que decidí no construir</h2>
+          <p>Lo que se dejó fuera explica el producto tanto como lo que se hizo:</p>
+          <table class="decisions-table">
+            <thead><tr><th>Descartado</th><th>Por qué</th><th>En su lugar</th></tr></thead>
+            <tbody>
+              <tr><td>App nativa iOS/Android</td><td>Para 3 o 4 coordinadores no compensa mantener dos apps</td><td>Web app responsive</td></tr>
+              <tr><td>Backend propio</td><td>Varias personas editan a la vez y necesitan ver los cambios en tiempo real</td><td>Firebase como capa de datos</td></tr>
+              <tr><td>Notificaciones push</td><td>El problema era la información fragmentada, no la falta de avisos</td><td>La propia fuente única</td></tr>
+              <tr><td>Integración con calendario</td><td>Copiar los datos a otro sitio devuelve el problema original</td><td>El mapa como única vista operativa</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="case-section">
+          <h2><span class="case-section__num">05</span> Resultado</h2>
+          <p>Una única fuente de verdad compartida y siempre al día para las 3 o 4 personas que coordinan la casa: construida en 15 días, sin licencias ni suscripciones.</p>
+          <figure class="case-figure">
+            <img src="assets/krooms-lista-inteligente.jpg" alt="Formulario de residencia en el que una lista pegada de nombres y fechas se convierte en un participante por línea" loading="lazy" />
+            <figcaption>Cuando el formulario no escala, se abre otro camino: se pega la lista y cada línea se convierte en un participante.</figcaption>
+          </figure>
+          <p class="callout"><strong>Lo que aprendí:</strong> cerrar la posibilidad de dos versiones de la misma información antes de añadir funcionalidades, y mirar cómo resuelve ya el problema la gente: el mejor mapa era el que tenían dibujado en papel.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="case-cta reveal">
+      <div class="container">
+        <span class="eyebrow">¿Seguimos hablando?</span>
+        <h2 style="margin-top: 0.75rem;">¿Tu equipo gestiona información crítica en cinco sitios distintos?</h2>
+        <p>Te cuento cómo encontraría la fuente única de verdad antes de diseñar ninguna pantalla.</p>
+        <a class="btn btn-primary" href="index-es.html#contacto">Hablemos</a>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="case-nav" aria-label="Otros productos">
+        <a href="index-es.html#productos">
+          <span class="case-nav__label">Volver a</span>
+          <span class="case-nav__title">← Todos los productos</span>
+        </a>
+        <a class="case-nav__next" href="producto-pagopero-es.html">
+          <span class="case-nav__label">Siguiente</span>
+          <span class="case-nav__title">Pagopero →</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/components.js?v=20261209f"></script>
+  <script src="js/enhance.js?v=23"></script>
+</body>
+</html>

@@ -585,7 +585,7 @@
    * Reading time badge (case study pages)
    * ------------------------------------------------------------------- */
   function initReadingTime() {
-    if (page !== "case") return;
+    if (page !== "case" && page !== "product") return;
     const content = document.querySelector(".case-content");
     const meta = document.querySelector(".case-meta");
     if (!content || !meta) return;

@@ -2617,3 +2617,36 @@ h4 { color: var(--color-text-muted); }
 /* About page (merged About + CV) */
 .cv-about__text { display: flex; flex-direction: column; gap: var(--space-2); max-width: 66ch; }
 .cv-about__text .lede { color: rgba(232, 246, 239, 0.84); max-width: none; }
+
+/* ==========================================================================
+   Home — "AI-designed & built products": compact 3-up cards
+   ========================================================================== */
+.card-grid--products {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.project-card--compact { padding: 0; gap: 0; }
+.project-card--compact .media-frame {
+  margin: 0;
+  border: none;
+  border-bottom: 1px solid var(--color-line);
+  border-radius: 0;
+}
+.project-card--compact .project-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  flex: 1;
+}
+.project-card--compact .project-card__title { font-size: 1.25rem; font-weight: 500; margin-top: 0; }
+.project-card--compact .project-card__desc { font-size: 0.9375rem; margin-top: 0; }
+.project-card--compact .project-card__result { font-size: 0.875rem; }
+.project-card--compact .tag { font-size: 0.6875rem; }
+@media (hover: hover) {
+  .project-card--compact .media-frame img { transition: transform 0.6s var(--motion-ease-standard); }
+  .project-card--compact:hover .media-frame img { transform: scale(1.03); }
+}
+@media (max-width: 900px) {
+  .card-grid--products { grid-template-columns: 1fr; }
+}

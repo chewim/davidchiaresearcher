@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <title>Pagopero: no more chasing anyone for a Bizum · David Chia</title>
+  <meta name="description" content="Pagopero, a shared payment list designed and built by David Chia: designed around a hard constraint (no public Bizum API) and refined with usability tests. Live at pagopero.com." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=20" />
+  <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body data-page="product">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="case-hero case-hero--cover">
+      <div class="container">
+        <p class="breadcrumb">
+          <a href="index.html#productos">Products</a> <span aria-hidden="true">/</span> <span>Pagopero</span>
+        </p>
+        <span class="case-hero__client reveal reveal--sm page-intro__eyebrow">AI-designed &amp; built product · Own product · Pagopero</span>
+        <h1 class="reveal-title page-intro__title">Pagopero: no more chasing anyone for a Bizum</h1>
+        <figure class="case-cover reveal">
+          <img src="assets/pagopero-uso-real.jpg" width="1600" height="900" fetchpriority="high" alt="A hand holding a phone at a bar, with a Pagopero payment list opened from a WhatsApp link" />
+          <ul class="case-cover__tags" aria-label="Tags">
+            <li>Mobile web app</li><li>Branding</li><li>Live</li>
+          </ul>
+        </figure>
+        <p class="case-cover__caption reveal">At the bar, right when it's time to collect: the list, opened from the link that arrived on WhatsApp.</p>
+        <p class="case-hero__desc reveal page-intro__desc">When someone pays upfront for a group, the follow-up lives in WhatsApp messages that get lost and go out of date. Pagopero turns that into one shared list that is always up to date, without touching the money.</p>
+
+        <div class="case-project reveal page-intro__meta">
+          <p class="case-project__lead">A shared payment list for whoever pays upfront: designed around a hard constraint, refined with usability tests and live since October 2026.</p>
+          <ul class="case-stats">
+            <li>
+              <span class="case-stats__num">3 <small>steps</small></span>
+              <span class="case-stats__label">to create a list and share it</span>
+            </li>
+            <li>
+              <span class="case-stats__num">0 <small>accounts</small></span>
+              <span class="case-stats__label">needed by whoever pays their share</span>
+            </li>
+            <li>
+              <span class="case-stats__num">€0 <small>handled</small></span>
+              <span class="case-stats__label">payment happens by Bizum, outside the app</span>
+            </li>
+          </ul>
+        </div>
+
+        <dl class="case-meta case-meta--rows reveal">
+          <div>
+            <dt>Role</dt>
+            <dd>Branding, design and build</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd>2026</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd><a href="https://pagopero.com" target="_blank" rel="noopener">Live at pagopero.com</a></dd>
+          </div>
+          <div>
+            <dt>Platform</dt>
+            <dd>Mobile web app</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="case-content" style="max-width: 68ch; margin-inline: auto; padding-block: var(--space-6);">
+        <section class="case-section">
+          <h2><span class="case-section__num">01</span> The constraint that shaped everything</h2>
+          <p>Bizum offers no public API for individuals, so the app can't collect or verify payments. Instead of fighting that, the product was designed around human confirmation and around two people with different needs at the same moment:</p>
+          <ul>
+            <li><strong>Whoever paid upfront</strong> wants the bill closed without chasing anyone.</li>
+            <li><strong>Whoever owes</strong> wants to see their share and the Bizum number, and pay outside the app.</li>
+          </ul>
+        </section>
+        <section class="case-section">
+          <h2><span class="case-section__num">02</span> The decision</h2>
+          <p>Pagopero doesn't handle payments. It handles the list that is currently lost in WhatsApp. The message is the way in and the list is the up-to-date source, so one group link does everything: it's shared once, and reminding someone is simply forwarding the same link, without singling anyone out.</p>
+          <figure class="case-figure">
+            <img src="assets/pagopero-crear-compartir.jpg" alt="Four screens: what you paid, who owes, share the message, and the message arriving in a WhatsApp group" loading="lazy" />
+            <figcaption>What you paid, who owes, share the message, and it reaches the group. Nobody downloads anything.</figcaption>
+          </figure>
+        </section>
+        <section class="case-section">
+          <h2><span class="case-section__num">03</span> What usability tests changed</h2>
+          <ul>
+            <li><strong>A message that doesn't demand:</strong> it was cut to the essentials (item, amount, Bizum number, link) and the invitation to use Pagopero was removed, because the list already shows it.</li>
+            <li><strong>Late sign-up, only for whoever collects:</strong> saving lists with Google is an option, never a requirement, and whoever pays never signs up.</li>
+            <li><strong>Humour with care:</strong> the mascot has personality, but it never turns red next to the name of someone who hasn't paid yet.</li>
+          </ul>
+        </section>
+        <section class="case-section">
+          <h2><span class="case-section__num">04</span> What I chose not to build</h2>
+          <ul>
+            <li><strong>Payments inside the app:</strong> without a public API it would add risk and promise something it can't deliver.</li>
+            <li><strong>Phone numbers or emails for participants:</strong> names are enough for the MVP; asking for more adds friction without solving the main problem.</li>
+            <li><strong>Accounts for whoever pays:</strong> opening a link has to be enough.</li>
+          </ul>
+        </section>
+        <section class="case-section">
+          <h2><span class="case-section__num">05</span> Outcome</h2>
+          <p>Pagopero has been live since 28 October 2026. Activation, payment rate, time to pay and repeat use are measured with privacy-friendly analytics of its own, and with Mixpanel only with consent.</p>
+          <figure class="case-figure">
+            <img src="assets/pagopero-lista-saldada.jpg" alt="The shared list with who has paid, and the all-settled screen with the amount recovered" loading="lazy" />
+            <figcaption>The list as whoever pays sees it, and the moment it's all settled.</figcaption>
+          </figure>
+          <p class="callout"><strong>What I learned:</strong> a constraint you can't remove is a design brief. Accepting that the app would never see the money made the product simpler, more trustworthy and faster to ship.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="case-cta reveal">
+      <div class="container">
+        <span class="eyebrow">Let's keep talking</span>
+        <h2 style="margin-top: 0.75rem;">Is there a constraint in your product that everyone is trying to work around?</h2>
+        <p>I'll tell you how I'd turn it into the core of the design instead of a workaround.</p>
+        <a class="btn btn-primary" href="index.html#contacto">Let's talk</a>
+        <a class="btn btn-secondary" href="https://pagopero.com" target="_blank" rel="noopener">See the live product ↗</a>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="case-nav" aria-label="Other products">
+        <a href="producto-k-rooms.html">
+          <span class="case-nav__label">Previous</span>
+          <span class="case-nav__title">← K Rooms</span>
+        </a>
+        <a class="case-nav__next" href="index.html#productos">
+          <span class="case-nav__label">Back to</span>
+          <span class="case-nav__title">All products →</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/components.js?v=20261209f"></script>
+  <script src="js/enhance.js?v=23"></script>
+</body>
+</html>

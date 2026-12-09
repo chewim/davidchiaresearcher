@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <title>Pagopero: se acabó perseguir a nadie por un Bizum · David Chia</title>
+  <meta name="description" content="Pagopero, una lista de pagos compartida diseñada y construida por David Chia: diseñada alrededor de una restricción (sin API pública de Bizum) y afinada con tests de usabilidad. En vivo en pagopero.com." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=20" />
+  <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body data-page="product">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="case-hero case-hero--cover">
+      <div class="container">
+        <p class="breadcrumb">
+          <a href="index-es.html#productos">Productos</a> <span aria-hidden="true">/</span> <span>Pagopero</span>
+        </p>
+        <span class="case-hero__client reveal reveal--sm page-intro__eyebrow">Producto diseñado y construido con IA · Producto propio · Pagopero</span>
+        <h1 class="reveal-title page-intro__title">Pagopero: se acabó perseguir a nadie por un Bizum</h1>
+        <figure class="case-cover reveal">
+          <img src="assets/pagopero-uso-real.jpg" width="1600" height="900" fetchpriority="high" alt="Una mano sujeta un móvil en un bar, con una lista de pagos de Pagopero abierta desde un enlace de WhatsApp" />
+          <ul class="case-cover__tags" aria-label="Tags">
+            <li>Web app móvil</li><li>Branding</li><li>En vivo</li>
+          </ul>
+        </figure>
+        <p class="case-cover__caption reveal">En el bar, justo en el momento de cobrar: la lista, abierta desde el enlace que llegó por WhatsApp.</p>
+        <p class="case-hero__desc reveal page-intro__desc">Cuando alguien paga por adelantado por un grupo, el seguimiento vive en mensajes de WhatsApp que se pierden y se quedan desactualizados. Pagopero lo convierte en una lista compartida siempre al día, sin tocar el dinero.</p>
+
+        <div class="case-project reveal page-intro__meta">
+          <p class="case-project__lead">Una lista de pagos compartida para quien paga por adelantado: diseñada alrededor de una restricción, afinada con tests de usabilidad y en vivo desde octubre de 2026.</p>
+          <ul class="case-stats">
+            <li>
+              <span class="case-stats__num">3 <small>pasos</small></span>
+              <span class="case-stats__label">para crear una lista y compartirla</span>
+            </li>
+            <li>
+              <span class="case-stats__num">0 <small>cuentas</small></span>
+              <span class="case-stats__label">necesita quien paga su parte</span>
+            </li>
+            <li>
+              <span class="case-stats__num">0 € <small>gestionados</small></span>
+              <span class="case-stats__label">el pago se hace por Bizum, fuera de la app</span>
+            </li>
+          </ul>
+        </div>
+
+        <dl class="case-meta case-meta--rows reveal">
+          <div>
+            <dt>Rol</dt>
+            <dd>Branding, diseño y desarrollo</dd>
+          </div>
+          <div>
+            <dt>Año</dt>
+            <dd>2026</dd>
+          </div>
+          <div>
+            <dt>Estado</dt>
+            <dd><a href="https://pagopero.com" target="_blank" rel="noopener">En vivo en pagopero.com</a></dd>
+          </div>
+          <div>
+            <dt>Plataforma</dt>
+            <dd>Web app móvil</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="case-content" style="max-width: 68ch; margin-inline: auto; padding-block: var(--space-6);">
+        <section class="case-section">
+          <h2><span class="case-section__num">01</span> La restricción que lo marcó todo</h2>
+          <p>Bizum no ofrece una API pública para particulares, así que la app no puede cobrar ni verificar pagos. En lugar de pelearse con eso, el producto se diseñó alrededor de la confirmación humana y de dos personas con necesidades distintas en el mismo momento:</p>
+          <ul>
+            <li><strong>Quien ha adelantado el pago</strong> quiere cerrar la cuenta sin perseguir a nadie.</li>
+            <li><strong>Quien debe</strong> quiere ver su parte y el número de Bizum, y pagar fuera de la app.</li>
+          </ul>
+        </section>
+        <section class="case-section">
+          <h2><span class="case-section__num">02</span> La decisión</h2>
+          <p>Pagopero no gestiona pagos. Gestiona la lista que ahora mismo está perdida en WhatsApp. El mensaje es la puerta de entrada y la lista es la fuente actualizada, así que un único enlace de grupo lo resuelve todo: se comparte una vez, y recordar a alguien es reenviar ese mismo enlace, sin señalar a nadie.</p>
+          <figure class="case-figure">
+            <img src="assets/pagopero-crear-compartir.jpg" alt="Cuatro pantallas: qué has pagado, quién debe, compartir el mensaje y el mensaje llegando a un grupo de WhatsApp" loading="lazy" />
+            <figcaption>Qué has pagado, quién debe, compartir el mensaje y que llegue al grupo. Nadie descarga nada.</figcaption>
+          </figure>
+        </section>
+        <section class="case-section">
+          <h2><span class="case-section__num">03</span> Qué cambiaron los tests de usabilidad</h2>
+          <ul>
+            <li><strong>Un mensaje que no exige:</strong> se recortó a lo esencial (concepto, importe, número de Bizum y enlace) y se quitó la invitación a usar Pagopero, porque la lista ya la muestra.</li>
+            <li><strong>Registro tardío y solo para quien cobra:</strong> guardar las listas con Google es una opción, nunca una obligación, y quien paga no se registra nunca.</li>
+            <li><strong>Humor con cuidado:</strong> la mascota tiene personalidad, pero nunca se pone roja junto al nombre de alguien que aún no ha pagado.</li>
+          </ul>
+        </section>
+        <section class="case-section">
+          <h2><span class="case-section__num">04</span> Lo que decidí no construir</h2>
+          <ul>
+            <li><strong>Pagos dentro de la app:</strong> sin API pública añadiría riesgo y prometería algo que no puede cumplir.</li>
+            <li><strong>Teléfonos o emails de los participantes:</strong> para el MVP bastan los nombres; pedir más añade fricción sin resolver el problema principal.</li>
+            <li><strong>Cuentas para quien paga:</strong> abrir un enlace tiene que ser suficiente.</li>
+          </ul>
+        </section>
+        <section class="case-section">
+          <h2><span class="case-section__num">05</span> Resultado</h2>
+          <p>Pagopero está en vivo desde el 28 de octubre de 2026. La activación, la tasa de pago, el tiempo hasta el pago y el uso recurrente se miden con analítica propia respetuosa con la privacidad, y con Mixpanel solo con consentimiento.</p>
+          <figure class="case-figure">
+            <img src="assets/pagopero-lista-saldada.jpg" alt="La lista compartida con quién ha pagado y la pantalla de todo saldado con el importe recuperado" loading="lazy" />
+            <figcaption>La lista tal como la ve quien paga, y el momento en que todo queda saldado.</figcaption>
+          </figure>
+          <p class="callout"><strong>Lo que aprendí:</strong> una restricción que no puedes quitar es un brief de diseño. Aceptar que la app nunca vería el dinero hizo el producto más simple, más fiable y más rápido de lanzar.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="case-cta reveal">
+      <div class="container">
+        <span class="eyebrow">¿Seguimos hablando?</span>
+        <h2 style="margin-top: 0.75rem;">¿Hay una restricción en tu producto que todo el mundo intenta esquivar?</h2>
+        <p>Te cuento cómo la convertiría en el centro del diseño en lugar de en un parche.</p>
+        <a class="btn btn-primary" href="index-es.html#contacto">Hablemos</a>
+        <a class="btn btn-secondary" href="https://pagopero.com" target="_blank" rel="noopener">Ver el producto en vivo ↗</a>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="case-nav" aria-label="Otros productos">
+        <a href="producto-k-rooms-es.html">
+          <span class="case-nav__label">Anterior</span>
+          <span class="case-nav__title">← K Rooms</span>
+        </a>
+        <a class="case-nav__next" href="index-es.html#productos">
+          <span class="case-nav__label">Volver a</span>
+          <span class="case-nav__title">Todos los productos →</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/components.js?v=20261209f"></script>
+  <script src="js/enhance.js?v=23"></script>
+</body>
+</html>
