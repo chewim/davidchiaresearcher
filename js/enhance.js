@@ -307,7 +307,7 @@
       }
 
       // lit vertices (fading)
-      ctx.shadowColor = "rgba(143, 217, 182, 0.9)";
+      ctx.shadowColor = "rgba(240,210,122, 0.9)";
       for (const [k, tl] of lit) {
         const [r, c] = k.split(",").map(Number);
         const age = (now - tl) / 1800;
@@ -328,7 +328,7 @@
         const x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k;
         const f = fade(a);
         const grad = ctx.createLinearGradient(a[0], a[1], x, y);
-        grad.addColorStop(0, "rgba(143, 217, 182, 0)");
+        grad.addColorStop(0, "rgba(240,210,122, 0)");
         grad.addColorStop(1, `rgba(170, 238, 205, ${(0.7 * f).toFixed(3)})`);
         ctx.shadowBlur = 0;
         ctx.strokeStyle = grad;
@@ -338,7 +338,7 @@
         ctx.lineTo(x, y);
         ctx.stroke();
         ctx.shadowBlur = 12;
-        ctx.fillStyle = `rgba(200, 248, 225, ${(0.95 * f).toFixed(3)})`;
+        ctx.fillStyle = `rgba(252,238,196, ${(0.95 * f).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(x, y, 2.1, 0, Math.PI * 2);
         ctx.fill();
@@ -352,8 +352,8 @@
       let top = fp[1] - lineH;
       if (laurelBox && fp[0] > laurelBox.l && fp[0] < laurelBox.r) top = Math.max(top, Math.min(fp[1] - 24, laurelBox.b));
       const beam = ctx.createLinearGradient(0, fp[1], 0, top);
-      beam.addColorStop(0, `rgba(160, 232, 198, ${(0.45 + 0.4 * flash).toFixed(3)})`);
-      beam.addColorStop(1, "rgba(160, 232, 198, 0)");
+      beam.addColorStop(0, `rgba(246,222,150, ${(0.45 + 0.4 * flash).toFixed(3)})`);
+      beam.addColorStop(1, "rgba(246,222,150, 0)");
       ctx.shadowBlur = 0;
       ctx.strokeStyle = beam;
       ctx.beginPath();
@@ -362,14 +362,14 @@
       ctx.stroke();
       // halo + core
       const halo = ctx.createRadialGradient(fp[0], fp[1], 0, fp[0], fp[1], 26 + 18 * flash);
-      halo.addColorStop(0, `rgba(143, 217, 182, ${(0.22 + 0.35 * flash).toFixed(3)})`);
-      halo.addColorStop(1, "rgba(143, 217, 182, 0)");
+      halo.addColorStop(0, `rgba(240,210,122, ${(0.22 + 0.35 * flash).toFixed(3)})`);
+      halo.addColorStop(1, "rgba(240,210,122, 0)");
       ctx.fillStyle = halo;
       ctx.beginPath();
       ctx.arc(fp[0], fp[1], 26 + 18 * flash, 0, Math.PI * 2);
       ctx.fill();
       ctx.shadowBlur = 14;
-      ctx.fillStyle = "rgba(215, 250, 232, 0.95)";
+      ctx.fillStyle = "rgba(250,240,208, 0.95)";
       ctx.beginPath();
       ctx.arc(fp[0], fp[1], 2.6 + 1.4 * flash, 0, Math.PI * 2);
       ctx.fill();
