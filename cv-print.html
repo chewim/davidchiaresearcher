@@ -4,179 +4,70 @@
 <meta charset="UTF-8" />
 <title>CV — David Chia</title>
 <style>
-  @page { size: A4; margin: 14mm 16mm; }
+  @page { size: A4; margin: 15mm 17mm 14mm; }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    color: #171614;
-    font-size: 9.4pt;
-    line-height: 1.36;
-  }
-  header.cv {
-    border-bottom: 2px solid #171614;
-    padding-bottom: 6pt;
-    margin-bottom: 8pt;
-  }
-  header.cv h1 {
-    margin: 0;
-    font-size: 21pt;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-  }
-  header.cv .role {
-    margin-top: 2pt;
-    font-size: 9.8pt;
-    color: #5c594f;
-  }
-  header.cv .contact {
-    margin-top: 4pt;
-    font-size: 8.4pt;
-    color: #5c594f;
-  }
-  header.cv .contact a {
-    color: #171614;
-    text-decoration: underline;
-  }
-  .summary {
-    margin: 0 0 9pt;
-    font-size: 9.4pt;
-    max-width: 92%;
-  }
-  h2.section {
-    font-size: 8.2pt;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: 700;
-    color: #171614;
-    border-bottom: 1px solid #171614;
-    padding-bottom: 2pt;
-    margin: 9pt 0 5pt;
-  }
-  h2.section:first-of-type { margin-top: 0; }
-  .job { margin-bottom: 5.5pt; }
-  .job:last-child { margin-bottom: 0; }
-  .job .top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 6pt;
-  }
-  .job .role-title { font-weight: 700; font-size: 9.6pt; }
-  .job .period { font-size: 8.2pt; color: #5c594f; white-space: nowrap; }
-  .job .org { font-size: 8.6pt; color: #5c594f; margin-top: 0.5pt; }
-  .job ul { margin: 3pt 0 0; padding-left: 12pt; }
-  .job li { font-size: 9pt; margin-bottom: 1pt; }
-  .edu-row, .tools-row {
-    margin: 0;
-    font-size: 8.8pt;
-    padding: 1.8pt 0;
-    border-bottom: 1px solid #ece9e1;
-  }
-  .edu-row:last-child, .tools-row:last-child { border-bottom: none; }
-  .edu-row strong, .tools-row strong { font-weight: 700; }
-  .edu-row span, .tools-row span { color: #5c594f; }
-  .langs p { margin: 0; font-size: 8.8pt; color: #5c594f; }
+  body { margin: 0; font-family: "Inter", sans-serif; color: #1f2430; font-size: 8.9pt; line-height: 1.42; }
+  h1 { font-family: "Inter Display", "Inter", sans-serif; font-weight: 600; font-size: 25pt; letter-spacing: -0.02em; margin: 0; color: #2b3140; line-height: 1.05; }
+  .role { font-family: "Inter Display", "Inter", sans-serif; font-weight: 500; font-size: 10pt; margin: 3pt 0 0; }
+  .contact { margin: 7pt 0 0; font-size: 7.8pt; color: #4a5263; }
+  .contact a { color: inherit; text-decoration: none; }
+  .contact .sep { color: #b7bcc6; margin: 0 4pt; }
+  h2 { font-size: 7.6pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #4a5263; margin: 15pt 0 6pt; padding-bottom: 4pt; border-bottom: 0.6pt solid #dfe2e7; }
+  p.text { margin: 0; }
+  .item { margin-top: 7pt; break-inside: avoid; }
+  .item:first-of-type { margin-top: 0; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+  .top b { font-weight: 600; }
+  .top .org { color: #4a5263; }
+  .top .per { font-size: 7.8pt; color: #4a5263; white-space: nowrap; }
+  .sub { font-size: 7.8pt; color: #4a5263; margin: 1pt 0 0; }
+  ul { margin: 2.5pt 0 0; padding-left: 11pt; }
+  li { margin: 0 0 1.4pt; }
+  li strong { font-weight: 600; }
+  .row { display: flex; justify-content: space-between; padding: 1.5pt 0; }
+  .row b { font-weight: 600; }
+  .row span.o { color: #4a5263; }
+  .row .per { font-size: 7.8pt; color: #4a5263; }
+  .skill { margin: 0 0 2.5pt; }
+  .skill b { font-weight: 600; }
+  .lang { margin: 0 0 2pt; }
+  .lang b { font-weight: 600; }
+  .lang span { color: #4a5263; }
+  .pb { break-before: page; }
 </style>
 </head>
 <body>
-  <header class="cv">
-    <h1>David Chia</h1>
-    <p class="role">UX Researcher · Product Design</p>
-    <p class="contact">
-      Gironella, Barcelona ·
-      <a href="mailto:dcbediciones@gmail.com">dcbediciones@gmail.com</a> ·
-      <a href="tel:+34609856486">+34 609 856 486</a> ·
-      <a href="https://www.linkedin.com/in/chiadesigner/">linkedin.com/in/chiadesigner</a> ·
-      <a href="https://chewim.github.io/davidchiaresearcher/">Portfolio</a>
-    </p>
-  </header>
-
-  <p class="summary">
-    UX Researcher with 3+ years combining qualitative research, product design and product ownership
-    to turn ambiguous problems into evidence-based decisions, across travel, mobility and VR/AR.
-  </p>
-
-  <h2 class="section">Professional experience</h2>
-
-  <div class="job">
-    <div class="top">
-      <span class="role-title">Product Designer — The Wise Dreams</span>
-      <span class="period">Oct 2024 — May 2026</span>
-    </div>
-    <p class="org">Triportation · Virtual reality product for Meta Quest 3</p>
-    <ul>
-      <li>Ran usability and behavioral research on VR navigation, segmenting users by tech familiarity instead of age to find the real adoption barrier.</li>
-      <li>Translated research findings into product design decisions for Meta Quest 3.</li>
-    </ul>
-  </div>
-
-  <div class="job">
-    <div class="top">
-      <span class="role-title">Product Owner — The Wise Dreams</span>
-      <span class="period">Jul 2025 — May 2026</span>
-    </div>
-    <p class="org">Web &amp; VR</p>
-    <ul>
-      <li>Translated research findings into product priorities, aligning business goals, technical feasibility and real user needs across Web and VR projects.</li>
-    </ul>
-  </div>
-
-  <div class="job">
-    <div class="top">
-      <span class="role-title">Product Designer — Agile Monkeys</span>
-      <span class="period">Mar — Apr 2024</span>
-    </div>
-    <p class="org">Freelance · Digital product consultancy</p>
-    <ul>
-      <li>Conducted UX research that challenged the initial hypothesis behind an AI-based recommendation engine and redirected the roadmap toward a more relevant, evidence-backed feature.</li>
-    </ul>
-  </div>
-
-  <div class="job">
-    <div class="top">
-      <span class="role-title">UX/UI Designer — Smartvel</span>
-      <span class="period">Jan — Sept 2023</span>
-    </div>
-    <p class="org">Madrid · Travel B2B</p>
-    <ul>
-      <li>Ran UX audits to identify and fix usability issues on existing B2B travel products.</li>
-    </ul>
-  </div>
-
-  <h2 class="section">Side Projects</h2>
-
-  <div class="job">
-    <div class="top">
-      <span class="role-title">Cappy — 1st prize, ECOhackathon Itainnova, Zaragoza</span>
-    </div>
-    <p class="org">Desk research and interviews on shared parking to reduce car use's ecological impact in urban environments.</p>
-  </div>
-
-  <div class="job">
-    <div class="top">
-      <span class="role-title">Pujobaixo — Exploratory research, carpooling</span>
-    </div>
-    <p class="org">Research into the barriers and motivations of drivers and passengers on a carpooling platform between the Berguedà and Barcelona.</p>
-  </div>
-
-  <h2 class="section">Education</h2>
-  <p class="edu-row"><strong>Behavioral Design Bootcamp</strong> <span>— Dani Solana, Madrid · 2025</span></p>
-  <p class="edu-row"><strong>Product Designer Bootcamp</strong> <span>— Northcamp, Madrid · 2023</span></p>
-  <p class="edu-row"><strong>UX Research</strong> <span>— Coderhouse, Argentina · 2022</span></p>
-  <p class="edu-row"><strong>Web Project Direction and Management</strong> <span>— Elisava, Barcelona · 2016</span></p>
-  <p class="edu-row"><strong>Art and Communication</strong> <span>— Universitat de Barcelona (UB) · 2008–2013</span></p>
-
-  <h2 class="section">Tools</h2>
-  <p class="tools-row"><strong>Research &amp; testing:</strong> <span>Figma, functional prototypes, GA4, Claude</span></p>
-  <p class="tools-row"><strong>Applied AI:</strong> <span>Claude, ChatGPT, Stitch</span></p>
-  <p class="tools-row"><strong>Design &amp; prototyping:</strong> <span>Figma, Framer, Stitch, Illustrator, Photoshop</span></p>
-  <p class="tools-row"><strong>Documentation:</strong> <span>Notion, FigJam</span></p>
-  <p class="tools-row"><strong>Management:</strong> <span>Jira, YouTrack, GitHub</span></p>
-
-  <h2 class="section">Languages</h2>
-  <div class="langs">
-    <p>English (professional) · Spanish (native) · Catalan (native)</p>
-  </div>
+<h1>David Chia</h1>
+<p class="role">Product Designer · XR, Spatial UX &amp; AI</p>
+<p class="contact"><a href="mailto:dcbediciones@gmail.com">dcbediciones@gmail.com</a><span class="sep">·</span><a href="https://www.davidchia.es">davidchia.es</a><span class="sep">·</span><a href="https://www.linkedin.com/in/chiadesigner/">linkedin.com/in/chiadesigner</a><span class="sep">·</span>Barcelona · Remote (Europe)</p>
+<h2>Profile</h2>
+<p class="text">Product Designer with shipped spatial-computing experience. As Product Owner and Product Designer at The Wise Dreams, I launched Triportation, a B2B SaaS VR platform for Meta Quest 3 with a web platform, in 6 months, leading a team of 10 and designing the component system Unity developers implemented as is. I also design and build AI-powered products, from a travel recommendation AI to my own products in production.</p>
+<h2>Experience</h2>
+<div class="item"><div class="top"><span><b>Product Owner and Product Designer</b> <span class="org">— The Wise Dreams</span></span><span class="per">Oct 2024 – Apr 2026</span></div><ul><li>Launched Triportation, a B2B SaaS VR platform for Meta Quest 3, <strong>in 6 months</strong>, turning an abstract idea into a product in use by travel agencies.</li><li>Reorganized the backlog and <strong>led a team of 10</strong> to unblock and deliver a 12-month NextGenerationEU project in half the time, with no references to build on.</li><li>Designed in Figma the product's <strong>component system for XR and 2D</strong>, which Unity developers implemented as is, keeping the UI consistent between the VR experience and the web platform.</li><li>Ran <strong>contextual observation and moderated usability tests</strong> at a trade fair and a university: users lacked a mental model for VR, so instead of a longer tutorial we reduced visible decisions, added a 3D table as spatial reference and reused familiar web and mobile patterns.</li><li>Worked on an <strong>AI recommendation</strong> feature for travel agencies, designing around the model's limitations so they never blocked the user's flow.</li><li>Worked daily with Unity/XR developers to turn user needs, business goals and technical constraints into prioritized decisions and implementation-ready specs.</li></ul></div>
+<div class="item"><div class="top"><span><b>Product Designer</b> <span class="org">— The Agile Monkeys</span></span><span class="per">Mar 2024 – Apr 2024</span></div><ul><li>Led <strong>4 in-depth interviews</strong> to reorient an AI concept toward group buying and lower shipping costs before development began.</li><li>Ran preventive <strong>usability tests</strong> on key flows, reducing the cost of change and avoiding building the wrong solutions.</li></ul></div>
+<div class="item"><div class="top"><span><b>UX/UI Designer</b> <span class="org">— Smartvel</span></span><span class="per">Jan 2023 – Sep 2023</span></div><ul><li>Designed <strong>responsive B2B experiences</strong> for international airlines, collaborating with Product and Engineering to ensure alignment in production.</li><li>Ran usability tests to optimize key flows before they reached development.</li></ul></div>
+<h2>Education</h2>
+<div class="row"><span><b>AI for UXers</b> <span class="o">— Interface School</span></span><span class="per">2026</span></div>
+<div class="row"><span><b>Behavioral Design Bootcamp</b></span><span class="per">2025</span></div>
+<div class="row"><span><b>Product Design Bootcamp</b> <span class="o">— Northcamp</span></span><span class="per">2023</span></div>
+<div class="row"><span><b>UX Research</b> <span class="o">— Coderhouse</span></span><span class="per">2022</span></div>
+<div class="row"><span><b>Web Project Management</b> <span class="o">— Elisava</span></span><span class="per">2016</span></div>
+<div class="row"><span><b>Fine Arts</b> <span class="o">— Universitat de Barcelona</span></span><span class="per">2013</span></div>
+<h2 class="pb">Skills</h2>
+<p class="skill"><b>Spatial UX</b> VR screens and flows for Meta Quest 3 and the 2D web platform, built from one component system.</p>
+<p class="skill"><b>Design systems</b> Tokens and components engineering implements as is: Unity (Triportation), AI-built code (Pujobaixo).</p>
+<p class="skill"><b>AI products</b> Designing around model limits so AI never blocks the flow; working prototypes and production products with Claude, Supabase and GitHub.</p>
+<p class="skill"><b>Research</b> Interviews and usability tests that change decisions before development.</p>
+<p class="skill"><b>Product</b> Prioritization under deadlines, backlog, roadmap, Agile and analytics (GA4, Mixpanel).</p>
+<p class="skill"><b>Visual craft</b> End-to-end product identity (Pagopero), grounded in Fine Arts.</p>
+<p class="skill"><b>Tools</b> Figma · Framer · Claude · ChatGPT · GitHub · Supabase · Firebase · GA4 · Mixpanel · Jira · YouTrack · Notion · Adobe CC</p>
+<h2>Own products: from discovery to production</h2>
+<div class="item"><div class="top"><b>Pujobaixo</b><span class="per">2026 – present</span></div><p class="sub">Two-sided carpooling network for drivers and passengers</p><ul><li>Validated demand with a WhatsApp group as a field experiment before building. The main friction was finding an active, compatible ride: a liquidity problem.</li><li>Designed and launched it end to end: offers and requests, list and calendar views, recurring rides and email match alerts for rides &lt;2 h away. 112 registered users.</li><li>Unified the interface into a component and token system (segmented controls, buttons, loading states) that I use with AI agents to iterate in days: design judgment → system → agent → validation.</li></ul></div>
+<div class="item"><div class="top"><b>K-Rooms</b><span class="per">2026</span></div><p class="sub">Occupancy management for Konvent, a 40-room center with 2,000 residents a year</p><ul><li>MVP launched in 15 days: a single real-time source of truth that replaced spreadsheets, paper and labels after several double bookings.</li><li>Three test-driven redesigns; a single flow for complex stays and onboarding groups of 20-30 people by pasting a list.</li></ul></div>
+<div class="item"><div class="top"><b>Pagopero</b><span class="per">Oct 2026 – present</span></div><p class="sub">Shared payments that never touch the money</p><ul><li>Designed a trust flow without a public Bizum API: payers confirm their payment from a shared link, with no account needed, in 3 steps.</li><li>Usability tests redefined the key flows; I measure activation and payment rate with privacy-friendly analytics. Branding, design and development by me.</li></ul></div>
+<h2>Languages</h2>
+<p class="lang"><b>Spanish</b> <span>— native</span></p>
+<p class="lang"><b>Catalan</b> <span>— native</span></p>
+<p class="lang"><b>English</b> <span>— professional, B2</span></p>
 </body>
 </html>

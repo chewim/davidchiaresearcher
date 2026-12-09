@@ -11,7 +11,7 @@
 
   const HOME_PAGE = LANG === "es" ? "index-es.html" : "index.html";
   const CV_PAGE = LANG === "es" ? "cv-es.html" : "cv.html";
-  const CV_PDF = "David-Chia-CV.pdf";
+  const CV_PDF = (LANG === "es" ? "David-Chia-CV-ES.pdf" : "David-Chia-CV.pdf") + "?v=20261209";
 
   const STRINGS = {
     es: {
@@ -27,7 +27,7 @@
       downloadCta: "Ver CV (PDF)",
       footerNav: "Navegación del pie de página",
       langLabel: "Idioma",
-      role: "UX Researcher",
+      role: "Product Designer · UX Research",
     },
     en: {
       nav: {
@@ -42,7 +42,7 @@
       downloadCta: "View CV (PDF)",
       footerNav: "Footer navigation",
       langLabel: "Language",
-      role: "UX Researcher",
+      role: "Product Designer · UX Research",
     },
   };
   const t = STRINGS[LANG];
