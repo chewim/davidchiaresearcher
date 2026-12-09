@@ -11,7 +11,8 @@
 
   const HOME_PAGE = LANG === "es" ? "index-es.html" : "index.html";
   const CV_PAGE = LANG === "es" ? "cv-es.html" : "cv.html";
-  const CV_PDF = (LANG === "es" ? "David-Chia-CV-ES.pdf" : "David-Chia-CV.pdf") + "?v=20261209b";
+  const CV_FILE = LANG === "es" ? "David-Chia-CV-ES.pdf" : "David-Chia-CV.pdf";
+  const CV_PDF = CV_FILE + "?v=20261209b";
 
   const STRINGS = {
     es: {
@@ -24,7 +25,7 @@
       },
       openMenu: "Abrir menú de navegación",
       mainNav: "Navegación principal",
-      downloadCta: "Ver CV (PDF)",
+      downloadCta: "Descargar CV",
       footerNav: "Navegación del pie de página",
       langLabel: "Idioma",
       role: "Product Designer · UX Research",
@@ -39,7 +40,7 @@
       },
       openMenu: "Open navigation menu",
       mainNav: "Main navigation",
-      downloadCta: "View CV (PDF)",
+      downloadCta: "Download CV",
       footerNav: "Footer navigation",
       langLabel: "Language",
       role: "Product Designer · UX Research",
@@ -103,7 +104,7 @@
         </button>
         <nav class="nav" id="primary-nav" aria-label="${t.mainNav}">
           <ul class="nav__list">${links}</ul>
-          <a class="btn btn-primary nav__cta" href="${CV_PDF}" target="_blank" rel="noopener">${t.downloadCta}</a>
+          <a class="btn btn-primary nav__cta" href="${CV_PDF}" download="${CV_FILE}">${t.downloadCta}</a>
           ${renderLangSwitch()}
         </nav>
       </div>
