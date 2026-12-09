@@ -11,7 +11,7 @@
 
   const HOME_PAGE = LANG === "es" ? "index-es.html" : "index.html";
   const CV_PAGE = LANG === "es" ? "cv-es.html" : "cv.html";
-  const CV_PDF = (LANG === "es" ? "David-Chia-CV-ES.pdf" : "David-Chia-CV.pdf") + "?v=20261209";
+  const CV_PDF = (LANG === "es" ? "David-Chia-CV-ES.pdf" : "David-Chia-CV.pdf") + "?v=20261209b";
 
   const STRINGS = {
     es: {
