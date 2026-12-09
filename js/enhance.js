@@ -541,7 +541,7 @@
   function initScrollspy() {
     if (page !== "home" || !("IntersectionObserver" in window)) return;
 
-    const sections = ["inicio", "investigaciones", "sobre-mi", "contacto"]
+    const sections = ["inicio", "investigaciones", "productos", "contacto"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     if (!sections.length) return;
