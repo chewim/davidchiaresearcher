@@ -2944,3 +2944,22 @@ body #site-header::after { content: ""; position: absolute; left: 0; right: 0; t
 .logo__avatar { width: 2.5rem; height: 2.5rem; border-radius: 50%; object-fit: cover; object-position: 50% 30%; background: rgba(242,240,232, 0.06); transition: transform 0.25s ease; }
 .logo--avatar:hover .logo__avatar { transform: scale(1.06); }
 #site-header.is-scrolled .logo__avatar { width: 2.2rem; height: 2.2rem; }
+
+/* 01 · 02 · 03 — proceso jerarquizado: número + conector, título, descripción */
+.hero__steps { border-top: 0 !important; padding-top: 0; gap: 0 var(--space-4); margin-top: var(--space-6); counter-reset: none; }
+.hero__steps > div { position: relative; }
+.hero__steps .hero__stat-num { display: flex; flex-direction: column; gap: 0.9rem; font-family: inherit; font-size: inherit; letter-spacing: 0; font-weight: inherit; }
+.step__n { display: flex; align-items: center; gap: 0.75rem; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; color: var(--color-accent); }
+.step__n::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 4px rgba(240, 210, 122, 0.12); flex: none; }
+.step__n::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(240, 210, 122, 0.45), rgba(240, 210, 122, 0.06)); }
+.hero__steps > div:last-child .step__n::after { background: linear-gradient(90deg, rgba(240, 210, 122, 0.25), rgba(240, 210, 122, 0)); }
+.step__t { font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; color: var(--color-text); }
+.hero__steps .hero__stat-label { margin: 0.55rem 0 0; padding: 0; font-size: 0.92rem; line-height: 1.55; color: var(--color-text-muted); max-width: 24ch; }
+@media (max-width: 720px) {
+  .hero__steps { grid-template-columns: 1fr; gap: var(--space-4); }
+  .hero__steps > div { padding-left: 1.6rem; }
+  .hero__steps .hero__stat-num { gap: 0.5rem; }
+  .step__n { margin-left: -1.6rem; }
+  .step__n::after { display: none; }
+  .hero__steps > div:not(:last-child)::before { content: ""; position: absolute; left: 3px; top: 1.1rem; bottom: calc(var(--space-4) * -1 + 0.2rem); width: 1px; background: linear-gradient(180deg, rgba(240, 210, 122, 0.4), rgba(240, 210, 122, 0.06)); }
+}
