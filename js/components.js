@@ -99,7 +99,7 @@
 
     mount.innerHTML = `
       <div class="site-header__inner">
-        <a class="logo" href="${HOME_PAGE}">${SITE_NAME}<span>.</span></a>
+        <a class="logo logo--avatar" href="${HOME_PAGE}"><img class="logo__avatar" src="assets/avatar.jpg" alt="" width="40" height="40" /><span class="logo__name">${SITE_NAME}<span>.</span></span></a>
         <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="${t.openMenu}">
           <span class="nav__toggle-icon"></span>
         </button>
