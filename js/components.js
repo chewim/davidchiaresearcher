@@ -51,8 +51,7 @@
   const NAV_ITEMS = [
     { key: "inicio", hash: "inicio", match: ["home"] },
     { key: "investigaciones", hash: "investigaciones", match: ["home", "case"] },
-    { key: "sobreMi", hash: "sobre-mi", match: ["home"] },
-    { key: "cv", page: CV_PAGE, match: ["cv"] },
+    { key: "sobreMi", page: CV_PAGE, match: ["cv"] },
     { key: "contacto", hash: "contacto", match: ["home"] },
   ];
 

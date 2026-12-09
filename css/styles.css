@@ -2597,3 +2597,23 @@ h4 { color: var(--color-text-muted); }
   .eyebrow__sep { display: none; }
 }
 .eyebrow:has(.eyebrow__text) { text-transform: none; letter-spacing: 0.02em; }
+
+/* Hero — 3D wireframe mesh replaces the DC monogram */
+.hero__monogram { display: none; }
+.hero__mesh {
+  position: absolute;
+  inset: 0 0 0 30%;
+  width: 70%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(70% 62% at 62% 36%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(70% 62% at 62% 36%, #000 30%, transparent 100%);
+}
+@media (max-width: 720px) {
+  .hero__mesh { inset: 0; width: 100%; opacity: 0.55; }
+}
+
+/* About page (merged About + CV) */
+.cv-about__text { display: flex; flex-direction: column; gap: var(--space-2); max-width: 66ch; }
+.cv-about__text .lede { color: rgba(232, 246, 239, 0.84); max-width: none; }

@@ -148,6 +148,122 @@
     });
   }
 
+  /* ---------------------------------------------------------------------
+   * Hero mesh: a subtle 3D wireframe surface (architectural grid with a
+   * slow swell) drawn on a canvas behind the hero. Runs only while visible;
+   * static frame under prefers-reduced-motion. Purely decorative.
+   * ------------------------------------------------------------------- */
+  function initHeroMesh() {
+    const hero = document.querySelector(".hero");
+    if (!hero || hero.querySelector(".hero__mesh")) return;
+    const canvas = document.createElement("canvas");
+    canvas.className = "hero__mesh";
+    canvas.setAttribute("aria-hidden", "true");
+    hero.prepend(canvas);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const COLS = 30;
+    const ROWS = 30;
+    let w = 0, h = 0, raf = 0, running = false;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function surface(x, z, t) {
+      return 0.11 * Math.sin(x * 2.6 + t * 0.00035) +
+             0.08 * Math.cos(z * 3.1 - t * 0.00027) +
+             0.05 * Math.sin((x + z) * 4.2 + t * 0.0002);
+    }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+      const cx = w * 0.62;
+      const cy = h * 0.3;
+      const scale = Math.max(w, h) * 0.7;
+      const cam = 2.4;
+      const pitch = 0.62;
+      const yaw = 0.62 + Math.sin(t * 0.00004) * 0.06;
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const cyw = Math.cos(yaw), syw = Math.sin(yaw);
+
+      const pts = [];
+      for (let r = 0; r < ROWS; r++) {
+        const row = [];
+        const z = (r / (ROWS - 1)) * 2.4 - 1.2;
+        for (let c = 0; c < COLS; c++) {
+          const x = (c / (COLS - 1)) * 2.4 - 1.2;
+          const y = surface(x, z, t);
+          const X = x * cyw - z * syw;
+          const Z = x * syw + z * cyw;
+          const Y2 = y * cp + Z * sp;
+          const Z2 = -y * sp + Z * cp;
+          const s = scale / (cam + Z2);
+          row.push([cx + X * s, cy - Y2 * s, Z2, y]);
+        }
+        pts.push(row);
+      }
+
+      ctx.lineWidth = 1;
+      const seg = (a, b) => {
+        const depth = (a[2] + b[2]) / 2;
+        const lift = (a[3] + b[3]) / 2;
+        let alpha = 0.16 * (1 - (depth + 1.4) / 2.8);
+        if (alpha <= 0.004) return;
+        const g = Math.round(225 + Math.max(0, lift) * 120);
+        ctx.strokeStyle = `rgba(190, ${Math.min(g, 245)}, 215, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(a[0], a[1]);
+        ctx.lineTo(b[0], b[1]);
+        ctx.stroke();
+      };
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (c < COLS - 1) seg(pts[r][c], pts[r][c + 1]);
+          if (r < ROWS - 1) seg(pts[r][c], pts[r + 1][c]);
+        }
+      }
+    }
+
+    function loop(t) {
+      draw(t);
+      if (running) raf = requestAnimationFrame(loop);
+    }
+
+    function start() {
+      if (reduce) { draw(0); return; }
+      if (running) return;
+      running = true;
+      raf = requestAnimationFrame(loop);
+    }
+
+    function stop() {
+      running = false;
+      cancelAnimationFrame(raf);
+    }
+
+    resize();
+    draw(0);
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => { resize(); if (!running) draw(0); }).observe(canvas);
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? start() : stop()));
+      }).observe(hero);
+    } else {
+      start();
+    }
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+  }
+
   function initReveal() {
     function run() {
       const titles = document.querySelectorAll(".reveal-title");
@@ -409,6 +525,7 @@
   }
 
   initMediaFrames();
+  initHeroMesh();
   initReveal();
   initScrollspy();
   initFloatingActions();
