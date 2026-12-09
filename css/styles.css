@@ -2596,3 +2596,4 @@ h4 { color: var(--color-text-muted); }
   .eyebrow__text { display: flex; flex-direction: column; gap: 0.2rem; }
   .eyebrow__sep { display: none; }
 }
+.eyebrow:has(.eyebrow__text) { text-transform: none; letter-spacing: 0.02em; }
