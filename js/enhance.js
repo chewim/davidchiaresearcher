@@ -188,6 +188,16 @@
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      measureLaurels();
+    }
+
+    // keep the rising line from crossing the award laurels
+    let laurelBox = null;
+    function measureLaurels() {
+      const el = hero.querySelector(".hero__laurels");
+      if (!el || !el.offsetParent) { laurelBox = null; return; }
+      const cr = canvas.getBoundingClientRect(), lr = el.getBoundingClientRect();
+      laurelBox = { l: lr.left - cr.left - 14, r: lr.right - cr.left + 14, b: lr.bottom - cr.top + 18 };
     }
 
     function spawn(now) {
@@ -339,7 +349,8 @@
       const fp = pts[FR][FC];
       const energy = clamp01(lift / 0.34);
       const lineH = (60 + 110 * energy) * Math.max(0.7, Math.min(1.2, w / 820));
-      const top = fp[1] - lineH;
+      let top = fp[1] - lineH;
+      if (laurelBox && fp[0] > laurelBox.l && fp[0] < laurelBox.r) top = Math.max(top, Math.min(fp[1] - 24, laurelBox.b));
       const beam = ctx.createLinearGradient(0, fp[1], 0, top);
       beam.addColorStop(0, `rgba(160, 232, 198, ${(0.45 + 0.4 * flash).toFixed(3)})`);
       beam.addColorStop(1, "rgba(160, 232, 198, 0)");
