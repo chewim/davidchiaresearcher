@@ -2920,3 +2920,6 @@ body #site-header::after { content: ""; position: absolute; left: 0; right: 0; t
   .recognition__row { flex-direction: column; gap: var(--space-4); }
   .laurel--lg .laurel__leaf { height: 92px; }
 }
+
+/* Sin líneas divisorias entre secciones: solo cambio de color */
+.hero, .recognition, .section--alt, .parallax-wall, .case-hero, #site-footer { border-top: 0; border-bottom: 0; }
