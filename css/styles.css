@@ -3410,12 +3410,17 @@ body[data-page="home"] .site-footer__inner { max-width: none; padding-inline: va
 }
 .contact__head .t-display { max-width: 18ch; text-wrap: balance; }
 
-/* Galería con scroll: piezas escogidas a color, en su proporción real, llenando toda la pantalla */
+/* Galería con scroll: 15 piezas escogidas a color, mismo formato 4:5, cinco columnas; Patas en el centro */
 .parallax-wall { background: var(--c-bg); border: 0; }
 .parallax-wall::before { background: linear-gradient(var(--c-bg), transparent); }
 .parallax-wall::after { background: linear-gradient(transparent, var(--c-bg-alt)); }
 .parallax-wall__col img { border-radius: var(--r-m); border: 1px solid var(--c-line); }
-.parallax-wall--mix .parallax-wall__rot { width: max(1480px, 128vw); }
-.parallax-wall--mix .parallax-wall__col img { aspect-ratio: auto; height: auto; object-fit: initial; }
-@media (max-width: 720px) { .parallax-wall--mix .parallax-wall__rot { width: 190vw; } }
-.parallax-wall--mix .parallax-wall__rot { width: clamp(1480px, 110vw, 2100px); }
+.parallax-wall--five .parallax-wall__rot { grid-template-columns: repeat(5, minmax(0, 1fr)); width: clamp(1640px, 128vw, 2400px); gap: 20px; }
+.parallax-wall--five .parallax-wall__col { gap: 20px; }
+.parallax-wall--five .parallax-wall__col:nth-child(2), .parallax-wall--five .parallax-wall__col:nth-child(4) { margin-top: -14%; }
+.parallax-wall--five .parallax-wall__col:nth-child(3) { margin-top: 0; }
+.parallax-wall--five .parallax-wall__col img { aspect-ratio: 4 / 5; object-fit: cover; }
+@media (max-width: 720px) {
+  .parallax-wall--five .parallax-wall__rot { width: 260vw; gap: 10px; }
+  .parallax-wall--five .parallax-wall__col { gap: 10px; }
+}
