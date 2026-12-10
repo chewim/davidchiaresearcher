@@ -105,7 +105,7 @@
 
     mount.innerHTML = `
       <div class="site-header__inner">
-        <a class="logo logo--avatar brand" href="${ABOUT_PAGE}" aria-label="${t.aboutLabel}"${currentPage === "about" ? ' aria-current="page"' : ""}><img class="logo__avatar" src="assets/avatar.jpg" alt="" width="40" height="40" /><span class="brand__t"><b class="logo__name">${SITE_NAME}</b><span class="brand__st"><i aria-hidden="true"></i><span class="rot">${t.status.map((s, i) => `<span${i === 0 ? ' class="on"' : ""}>${s}</span>`).join("")}</span></span></span></a>
+        <a class="logo brand" href="${HOME_PAGE}"><span class="brand__t"><b class="logo__name">${SITE_NAME}</b><span class="brand__st"><i aria-hidden="true"></i><span class="rot">${t.status.map((s, i) => `<span${i === 0 ? ' class="on"' : ""}>${s}</span>`).join("")}</span></span></span></a>
         <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="${t.openMenu}">
           <span class="nav__toggle-icon"></span>
         </button>
