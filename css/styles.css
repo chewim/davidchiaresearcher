@@ -3408,3 +3408,4 @@ body[data-page="home"] .site-footer__inner { max-width: none; padding-inline: va
   body .nav__link.is-active, body .nav__link[aria-current="page"] { color: var(--c-accent); }
   body .nav__cta { font-family: var(--font-sans); text-transform: none; letter-spacing: 0.01em; font-size: var(--fs-small); border-radius: var(--r-pill); }
 }
+.contact__head .t-display { max-width: 18ch; text-wrap: balance; }
