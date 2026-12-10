@@ -747,6 +747,28 @@
     window.addEventListener("scroll", () => { if (visible && !tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
   }
 
+  /* Inner pages: a "back" link at the top. Goes back in history when the visitor came from this site,
+     otherwise to the matching section of the home. */
+  function initBackLink() {
+    const page = document.body.dataset.page;
+    if (!page || page === "home" || page === "ds") return;
+    const box = document.querySelector("main .container");
+    if (!box) return;
+    const es = lang === "es";
+    const home = es ? "index-es.html" : "index.html";
+    const target = { case: "#investigaciones", product: "#productos" }[page] || "";
+    const a = document.createElement("a");
+    a.className = "backlink";
+    a.href = home + target;
+    a.innerHTML = `<span aria-hidden="true">←</span>${es ? "Volver" : "Back"}`;
+    a.addEventListener("click", (e) => {
+      let sameSite = false;
+      try { sameSite = document.referrer && new URL(document.referrer).origin === location.origin; } catch (_) {}
+      if (sameSite && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+    box.prepend(a);
+  }
+
   function initHeroMesh() {
     const hero = document.querySelector(".hero");
     if (!hero || hero.querySelector(".hero__mesh")) return;
@@ -1223,7 +1245,8 @@
     cta.className = "fab no-print";
     const aboutHref = lang === "es" ? "about-es.html" : "about.html";
     const cvHref = lang === "es" ? "cv-es.html" : "cv.html";
-    cta.innerHTML = `<a class="fab__sec fab__cv" href="${cvHref}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M9.5 12.5h5M9.5 16h5"/></svg>${strings.cv}</a>` +
+    const onAbout = document.body.dataset.page === "about";
+    cta.innerHTML = (onAbout ? `<a class="fab__sec fab__cv" href="${cvHref}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M9.5 12.5h5M9.5 16h5"/></svg>${strings.cv}</a>` : "") +
       `<a class="fab__main" href="https://calendly.com/dcbediciones/new-meeting?background_color=fafaf7&amp;text_color=111111&amp;primary_color=7a5f00" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${strings.book}</a>`;
 
     wrap.appendChild(backToTop);
@@ -1380,6 +1403,7 @@
   initHeroCity();
   initSteps();
   initHow();
+  initBackLink();
   initWallTouch();
   initAwards();
   initGalleries();
