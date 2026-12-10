@@ -3476,3 +3476,9 @@ body .nav__link--about[aria-current="page"] .nav__avatar { box-shadow: 0 0 0 1.5
 .how__steps { gap: clamp(6px, 1.4vh, 16px); }
 @media (max-width: 720px) { .how__track { height: 360svh; } .how__visual { height: 30svh; } }
 @media (max-width: 360px) { .how__visual { height: 25svh; } }
+/* Tarjeta de vidrio más redondeada, en la línea de los botones píldora (radios concéntricos) */
+:root { --r-l: 24px; }
+.glass-card { border-radius: var(--r-l); padding: 12px; }
+.hero__card-img { border-radius: calc(var(--r-l) - 12px); }
+.hero__card-t { padding: 6px 2px 2px 8px; }
+.hero__card-btn { height: 34px; }
