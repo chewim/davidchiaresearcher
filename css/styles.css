@@ -3442,3 +3442,6 @@ body .nav__link--about[aria-current="page"] .nav__avatar { box-shadow: 0 0 0 1.5
   body .nav__link--about { display: flex; align-items: center; gap: 12px; }
   .nav__avatar { width: 30px; height: 30px; margin-left: 0; }
 }
+/* Cápsula inferior: Ver CV (secundario) + Agendar 15 min (principal) */
+.fab__cv svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.fab__cv[aria-current="page"] { color: var(--c-accent); }

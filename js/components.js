@@ -113,7 +113,6 @@
         </button>
         <nav class="nav" id="primary-nav" aria-label="${t.mainNav}">
           <ul class="nav__list">${links}</ul>
-          <a class="btn btn-secondary nav__cta" href="${CV_PAGE}"${document.body.dataset.page === "cv" ? ' aria-current="page"' : ""}>${t.downloadCta}</a>
           ${renderLangSwitch()}
         </nav>
       </div>
