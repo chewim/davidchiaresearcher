@@ -3497,3 +3497,21 @@ body[data-page="home"] main .container { max-width: none; padding-inline: var(--
   .hero__card--about .hero__card-img { display: block; }
 }
 .hero__card--about .hero__card-img { object-position: 50% 22%; background: #dddee2; }
+/* Navbar: mismos botones-segmento, con el estilo anterior (vidrio casi transparente y redondeado) */
+@media (min-width: 721px) {
+  body .nav__link {
+    height: 32px; border-radius: 999px; padding: 0 16px;
+    background: rgba(242, 240, 232, 0.045); border: 1px solid rgba(242, 240, 232, 0.12);
+    color: var(--sp-muted);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
+  body .nav__link::before { height: 6px; border-radius: 50%; }
+  body .nav__link:hover { background: rgba(242, 240, 232, 0.09); border-color: rgba(242, 240, 232, 0.2); color: var(--sp-text); }
+  body .nav__link.is-active, body .nav__link[aria-current="page"] { background: rgba(242, 240, 232, 0.12); border-color: rgba(242, 240, 232, 0.22); color: var(--sp-text); }
+  body .nav__link.is-active::before, body .nav__link[aria-current="page"]::before { width: 6px; }
+  #site-header .nav__cta.btn-secondary {
+    height: 32px; border-radius: 999px; background: transparent; border-color: rgba(242, 240, 232, 0.3);
+  }
+  #site-header .nav__cta.btn-secondary:hover { background: rgba(242, 240, 232, 0.06); border-color: rgba(240, 210, 122, 0.6); }
+}
