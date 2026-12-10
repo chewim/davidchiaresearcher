@@ -3294,3 +3294,37 @@ body #site-header::after { content: ""; position: absolute; left: 0; right: 0; t
 .dc-copy { margin-left: 8px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--color-line, rgba(242,240,232,.12)); background: none; color: rgba(220, 215, 200, 0.7); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; cursor: pointer; }
 .dc-copy:hover { color: var(--color-accent); border-color: rgba(240, 210, 122, 0.4); }
 .dc--about .intro { padding-top: 0; } .dc-hero:has(+ .dc--about) { padding-bottom: var(--space-4); }
+
+/* Navbar como davidchia.es: foto + nombre + estado (Disponible / Remoto / híbrido / Madrid–Barcelona) */
+.brand { gap: 0.7rem; text-decoration: none; min-width: 0; }
+.brand__t { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.brand__t b { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; color: var(--color-text); }
+.brand:hover .brand__t b { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.brand__st { display: inline-flex; align-items: center; gap: 6px; margin-top: 3px; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.02em; color: rgba(240, 210, 122, 0.9); }
+.brand__st i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); flex: none; box-shadow: 0 0 0 3px rgba(240, 210, 122, 0.16); animation: avail-pulse 2.4s ease-in-out infinite; }
+@keyframes avail-pulse { 50% { box-shadow: 0 0 0 5px rgba(240, 210, 122, 0.05); } }
+.rot { display: inline-grid; height: 1.25em; line-height: 1.25em; overflow: hidden; transition: width 0.35s ease; }
+.rot span { grid-area: 1 / 1; justify-self: start; white-space: nowrap; opacity: 0; transform: translateY(50%); transition: opacity 0.35s ease, transform 0.35s ease; }
+.rot span.on { opacity: 1; transform: none; }
+.rot span.out { opacity: 0; transform: translateY(-50%); }
+@media (prefers-reduced-motion: reduce) { .brand__st i { animation: none; } .rot, .rot span { transition: none; } }
+
+/* Ver CV como botón secundario en la navbar */
+#site-header .nav__cta.btn-secondary { background: transparent; color: var(--color-text); border: 1px solid rgba(242, 240, 232, 0.22); }
+#site-header .nav__cta.btn-secondary:hover, #site-header .nav__cta.btn-secondary[aria-current="page"] { border-color: rgba(240, 210, 122, 0.6); color: #fbf3d6; }
+
+/* Cápsula inferior: Sobre mí (foto) + Agendar 15 min */
+.fab { gap: 6px; }
+.fab__sec { color: var(--color-text); background: transparent; }
+.fab__sec:hover { background: rgba(242, 240, 232, 0.07); }
+.fab__sec img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; margin-left: -14px; }
+.floating-book { display: none !important; }
+@media (max-width: 420px) { .fab a { padding: 0 14px; font-size: 0.9rem; } .fab__sec img { margin-left: -8px; } }
+.rot { transition: none; }
+@media (max-width: 600px) {
+  .floating-actions { bottom: calc(var(--space-3) + 72px); }
+  .fab { padding: 5px; gap: 4px; }
+  .fab a { height: 44px; padding: 0 14px; font-size: 0.9rem; gap: 7px; }
+  .fab__sec img { width: 28px; height: 28px; margin-left: -8px; }
+}
+.fab { width: max-content; max-width: calc(100vw - 24px); }
