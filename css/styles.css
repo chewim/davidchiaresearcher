@@ -3223,14 +3223,11 @@ body[data-page="home"] #site-header:not(.is-scrolled)::after { opacity: 0; }
 .how__cap > span { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 6px); opacity: 0; transition: opacity 0.35s ease, transform 0.35s ease; }
 .how__cap > span.is-on { opacity: 1; transform: translate(-50%, 0); }
 .how__cap > span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--c-accent); margin-right: var(--sp-2); vertical-align: 1px; }
-.how__progress { position: absolute; left: 0; right: 0; bottom: clamp(20px, 4vh, 36px); height: 1px; }
-.how__progress::before { content: ""; position: absolute; inset: 0 var(--edge); background: var(--c-line); }
-.how__progress i { position: absolute; left: var(--edge); right: var(--edge); top: 0; height: 1px; background: var(--c-accent); transform-origin: left; transform: scaleX(0); }
 .how.is-static .how__track { height: auto; }
 .how.is-static .how__sticky { position: relative; height: auto; padding: 72px 0; }
 .how.is-static .how__body { grid-template-rows: 1fr; }
 .how.is-static .how__t { color: var(--c-text); }
-.how.is-static .how__progress { display: none; }
+.how.is-static .how__scroll { display: none; }
 
 /* 6.3 Split: intro fija + lista de elementos (Investigaciones y Productos) */
 .split { padding-block: 0; background: var(--c-bg); }
@@ -3329,3 +3326,38 @@ body h2.t-display { font-size: var(--fs-display); line-height: 1; letter-spacing
 .lede { font-size: var(--fs-lead); line-height: 1.45; font-weight: 300; }
 h1 strong, h2 strong, h1 .glow-word { font-weight: 400; }
 body[data-page="home"] .site-footer__inner { max-width: none; padding-inline: var(--edge); }
+
+/* Indicador de scroll de "Cómo trabajo": una línea corta con contador */
+.how__scroll { position: absolute; left: var(--edge); bottom: clamp(20px, 4vh, 36px); display: inline-flex; align-items: center; gap: var(--sp-3); }
+.how__scroll .t-label { color: var(--c-faint); }
+.how__count b { font-weight: 400; color: var(--c-accent); }
+.how__rail { position: relative; width: 72px; height: 1px; background: var(--c-glass-line); overflow: hidden; }
+.how__rail i { position: absolute; inset: 0; background: var(--c-accent); transform-origin: left; transform: scaleX(0); }
+
+/* Reconocimientos: misma retícula que Investigaciones (1–6 / 7–12), lista con aire */
+.awards { background: var(--c-bg); }
+.awards__head { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 18px; align-self: start; }
+.awards__list { grid-column: 7 / -1; list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--c-glass-line); }
+.award {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: var(--sp-5);
+  padding: clamp(32px, 6vh, 56px) 0; border-top: 1px solid var(--c-glass-line);
+}
+.award__year { color: var(--c-faint); padding-top: 6px; }
+.award__main { display: flex; flex-direction: column; gap: var(--sp-3); }
+.award__kind { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--c-accent); }
+.award__kind img { width: 14px; height: auto; opacity: 0.9; }
+.award .t-small { color: var(--c-muted); }
+@media (min-width: 721px) and (max-width: 1100px) {
+  .awards__head { grid-column: 1 / span 5; }
+  .awards__list { grid-column: 6 / -1; }
+}
+@media (max-width: 720px) {
+  .awards__head, .awards__list { grid-column: 1; }
+  .awards__list { margin-top: var(--sp-7); }
+  .award { grid-template-columns: 64px minmax(0, 1fr); column-gap: var(--sp-4); padding: var(--sp-6) 0; }
+  .how__scroll { bottom: 18px; }
+}
+.award__kind { gap: 6px; }
+.award__kind img { width: 11px; height: 22px; object-fit: contain; }
+.award__kind .award__laurel-r { transform: scaleX(-1); }
+.awards__head { padding-top: clamp(32px, 6vh, 56px); }

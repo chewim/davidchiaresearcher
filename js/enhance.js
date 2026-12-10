@@ -566,7 +566,8 @@
     const track = sec.querySelector(".how__track");
     const steps = Array.from(sec.querySelectorAll(".how__step"));
     const caps = Array.from(sec.querySelectorAll(".how__cap > span"));
-    const bar = sec.querySelector(".how__progress i");
+    const bar = sec.querySelector(".how__rail i");
+    const count = sec.querySelector(".how__count b");
     const canvas = sec.querySelector(".how__canvas");
     const ctx = canvas && canvas.getContext("2d");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -669,6 +670,7 @@
         phase = ph;
         steps.forEach((s, k) => { s.classList.toggle("is-active", k === ph); s.classList.toggle("is-done", k < ph); });
         caps.forEach((c, k) => c.classList.toggle("is-on", k === ph));
+        if (count) count.textContent = "0" + (ph + 1);
       }
       if (bar) bar.style.transform = `scaleX(${prog})`;
       draw();

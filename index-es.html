@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=89" />
+  <link rel="stylesheet" href="css/styles.css?v=91" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="home">
@@ -82,27 +82,35 @@
               <div class="how__cap"><span class="is-on">Señales de usuarios reales</span><span>Lo que va primero</span><span>Lo que se construye</span></div>
             </div>
           </div>
-          <div class="container how__progress" aria-hidden="true"><i></i></div>
+          <div class="how__scroll" aria-hidden="true"><span class="t-label">Scroll</span><span class="how__rail"><i></i></span><span class="t-label how__count"><b>01</b> / 03</span></div>
         </div>
       </div>
     </section>
 
     <!-- ============ RECOGNITION ============ -->
-    <section class="recognition" aria-labelledby="recognition-title">
-      <div class="container">
-        <span class="eyebrow recognition__eyebrow" id="recognition-title">Reconocimientos</span>
-        <div class="recognition__row">
-          <div class="laurel laurel--lg reveal">
-            <img class="laurel__leaf" src="assets/laurel.svg?v=2" alt="" />
-            <span class="laurel__txt"><span class="laurel__kind">Ganador</span><strong>ECOhackathon</strong><span class="laurel__sub">ITAINNOVA · Zaragoza 2023</span></span>
-            <img class="laurel__leaf laurel__leaf--r" src="assets/laurel.svg?v=2" alt="" />
-          </div>
-          <div class="laurel laurel--lg reveal">
-            <img class="laurel__leaf" src="assets/laurel.svg?v=2" alt="" />
-            <span class="laurel__txt"><span class="laurel__kind">Nominación</span><strong>Premios Mencey Futurista</strong><span class="laurel__sub">Empresa Tecnológica más Innovadora en Turismo · FITUR 2025</span></span>
-            <img class="laurel__leaf laurel__leaf--r" src="assets/laurel.svg?v=2" alt="" />
-          </div>
+    <section class="section awards" aria-labelledby="recognition-title">
+      <div class="container grid-12">
+        <div class="awards__head">
+          <h2 class="t-display" id="recognition-title">Reconocimientos</h2>
         </div>
+        <ol class="awards__list">
+          <li class="award reveal">
+            <span class="t-label award__year">2023</span>
+            <div class="award__main">
+              <span class="t-label award__kind"><img src="assets/laurel.svg?v=2" alt="" />Ganador<img class="award__laurel-r" src="assets/laurel.svg?v=2" alt="" /></span>
+              <h3 class="t-title">ECOhackathon</h3>
+              <p class="t-small">ITAINNOVA · Zaragoza</p>
+            </div>
+          </li>
+          <li class="award reveal">
+            <span class="t-label award__year">2025</span>
+            <div class="award__main">
+              <span class="t-label award__kind"><img src="assets/laurel.svg?v=2" alt="" />Nominación<img class="award__laurel-r" src="assets/laurel.svg?v=2" alt="" /></span>
+              <h3 class="t-title">Premios Mencey Futurista</h3>
+              <p class="t-small">Empresa Tecnológica más Innovadora en Turismo · FITUR</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -245,6 +253,6 @@
   <footer id="site-footer"></footer>
 
   <script src="js/components.js?v=20261210h"></script>
-  <script src="js/enhance.js?v=51"></script>
+  <script src="js/enhance.js?v=52"></script>
 </body>
 </html>
