@@ -11,6 +11,7 @@
 
   const HOME_PAGE = LANG === "es" ? "index-es.html" : "index.html";
   const CV_PAGE = LANG === "es" ? "cv-es.html" : "cv.html";
+  const ABOUT_PAGE = LANG === "es" ? "about-es.html" : "about.html";
   const CV_FILE = LANG === "es" ? "David-Chia-CV-ES.pdf" : "David-Chia-CV.pdf";
   const CV_PDF = CV_FILE + "?v=20261209b";
 
@@ -26,7 +27,7 @@
       },
       openMenu: "Abrir menú de navegación",
       mainNav: "Navegación principal",
-      downloadCta: "Descargar CV",
+      downloadCta: "Ver CV",
       footerNav: "Navegación del pie de página",
       langLabel: "Idioma",
       role: "Product Designer & Product Owner · XR, Spatial UX & 3D · AI Product Builder",
@@ -42,7 +43,7 @@
       },
       openMenu: "Open navigation menu",
       mainNav: "Main navigation",
-      downloadCta: "Download CV",
+      downloadCta: "View CV",
       footerNav: "Footer navigation",
       langLabel: "Language",
       role: "Product Designer & Product Owner · XR, Spatial UX & 3D · AI Product Builder",
@@ -53,7 +54,7 @@
   const NAV_ITEMS = [
     { key: "investigaciones", hash: "investigaciones", match: ["home", "case"] },
     { key: "productos", hash: "productos", match: ["product"] },
-    { key: "sobreMi", page: CV_PAGE, match: ["cv"] },
+    { key: "sobreMi", page: ABOUT_PAGE, match: ["about"] },
     { key: "contacto", hash: "contacto", match: ["home"] },
   ];
 
@@ -105,7 +106,7 @@
         </button>
         <nav class="nav" id="primary-nav" aria-label="${t.mainNav}">
           <ul class="nav__list">${links}</ul>
-          <a class="btn btn-primary nav__cta" href="${CV_PDF}" download="${CV_FILE}">${t.downloadCta}</a>
+          <a class="btn btn-primary nav__cta" href="${CV_PAGE}"${document.body.dataset.page === "cv" ? ' aria-current="page"' : ""}>${t.downloadCta}</a>
           ${renderLangSwitch()}
         </nav>
       </div>

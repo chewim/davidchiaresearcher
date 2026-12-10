@@ -3261,3 +3261,36 @@ body #site-header::after { content: ""; position: absolute; left: 0; right: 0; t
 .floating-book svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .floating-book.is-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
 @media (max-width: 420px) { .floating-book { height: 44px; padding: 0 16px; font-size: 0.9rem; } }
+
+/* About (copia de davidchia.es/sobre-mi) */
+.dc--about .intro { padding-top: 56px; }
+.dc .focus-head { display: flex; flex-direction: column; gap: 10px; }
+.dc .focus-head__s { margin: 0; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem); line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); max-width: 30ch; }
+.dc .focus-gal { margin-top: 28px; }
+.dc .fcard { flex: 0 0 auto; width: clamp(280px, 30vw, 400px); scroll-snap-align: start; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: var(--paper); border: 1px solid var(--line); }
+.dc .fcard__t { display: flex; flex-direction: column; gap: 12px; padding: 24px 24px 22px; flex: 1; }
+.dc .fcard__n { margin: 0; display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; color: var(--accent); }
+.dc .fcard__n span { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); }
+.dc .fcard h3 { margin: 0; font-size: 1.35rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; }
+.dc .fcard p:not(.fcard__n) { margin: 0; font-size: 0.98rem; line-height: 1.5; color: rgba(242, 240, 232, 0.72); }
+.dc .fcard p b { color: var(--ink); font-weight: 600; }
+.dc .fcard__link { margin-top: auto; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+.dc .fcard__link span { display: inline-block; transition: transform 0.2s ease; }
+.dc .fcard__link:hover span { transform: translateX(3px); }
+.dc .fcard__img { display: block; aspect-ratio: 4/3; overflow: hidden; background: var(--line); }
+.dc .fcard__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 760px) { .dc .fcard { width: 82vw; } }
+
+.dc .role { display: flex; flex-direction: column; gap: 4px; }
+.dc .role h3 { margin: 0; }
+.dc .role p { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; color: var(--ink); font-weight: 500; }
+.dc .role p span { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; }
+.dc .note { display: flex; flex-direction: column; gap: 12px; padding: 20px 22px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); margin-top: 6px; }
+.dc .note p b { color: var(--ink); }
+.dc .note__role { display: flex; flex-direction: column; gap: 4px; }
+.dc .note__role span { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+
+.dc-meta dd a { color: inherit; text-decoration: underline; text-decoration-color: rgba(242, 240, 232, 0.3); text-underline-offset: 3px; }
+.dc-copy { margin-left: 8px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--color-line, rgba(242,240,232,.12)); background: none; color: rgba(220, 215, 200, 0.7); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; cursor: pointer; }
+.dc-copy:hover { color: var(--color-accent); border-color: rgba(240, 210, 122, 0.4); }
+.dc--about .intro { padding-top: 0; } .dc-hero:has(+ .dc--about) { padding-bottom: var(--space-4); }
