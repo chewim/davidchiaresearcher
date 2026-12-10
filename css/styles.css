@@ -3485,3 +3485,15 @@ body[data-page="home"] main .container { max-width: none; padding-inline: var(--
 .hero.hero--pano .reveal:not(.is-visible) { animation: pano-in 0.7s cubic-bezier(.2,.7,.2,1) 0.45s both; }
 .hero.hero--pano .hero__card.reveal:not(.is-visible) { animation-delay: 0.7s; }
 @media (prefers-reduced-motion: reduce) { .hero.hero--pano .reveal:not(.is-visible) { animation: none; opacity: 1; transform: none; } }
+/* Tarjeta "About me" con retrato (en lugar del caso destacado) */
+.hero__card--about { grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr); }
+.hero__card--about .hero__card-img { object-position: 50% 30%; aspect-ratio: auto; }
+@media (max-width: 720px) {
+  .hero__card--about { grid-template-columns: minmax(0, 1fr) 34%; }
+  .hero__card--about .hero__card-img { order: 0; aspect-ratio: auto; height: 100%; min-height: 0; }
+}
+@media (min-width: 721px) and (max-width: 1100px) {
+  .hero__card--about { grid-template-columns: minmax(0, 1fr) 34%; }
+  .hero__card--about .hero__card-img { display: block; }
+}
+.hero__card--about .hero__card-img { object-position: 50% 22%; background: #dddee2; }
