@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2" />
+  <title>Design System · David Chia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=89" />
+  <style>
+    /* estilos solo de esta página de documentación */
+    .ds { padding-block: calc(var(--hdr-h, 64px) + var(--sp-8)) var(--sp-10); }
+    .ds .container { max-width: none; padding-inline: var(--edge); }
+    .ds-sec { padding-block: var(--sp-8); border-top: 1px solid var(--c-line); }
+    .ds-sec__head { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: var(--sp-3); }
+    .ds-sec__body { grid-column: 5 / -1; display: flex; flex-direction: column; gap: var(--sp-6); }
+    .ds-note { max-width: 46ch; }
+    .ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-4); }
+    .ds-sw { display: flex; flex-direction: column; gap: var(--sp-2); }
+    .ds-sw i { display: block; height: 72px; border-radius: var(--r-m); border: 1px solid var(--c-line); }
+    .ds-sw code, .ds-row code { font-family: var(--font-mono); font-size: 11.5px; color: var(--c-faint); }
+    .ds-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--sp-5); align-items: baseline; padding-block: var(--sp-4); border-bottom: 1px solid var(--c-line); }
+    .ds-row:last-child { border-bottom: 0; }
+    .ds-row__k { display: flex; flex-direction: column; gap: var(--sp-1); }
+    .ds-grid-demo { position: relative; height: 140px; border-radius: var(--r-m); border: 1px dashed var(--c-glass-line); padding-inline: var(--edge); }
+    .ds-grid-demo .grid-12 { height: 100%; }
+    .ds-grid-demo span { background: rgba(240, 210, 122, 0.08); border-inline: 1px solid rgba(240, 210, 122, 0.25); display: grid; place-items: end center; padding-bottom: var(--sp-2); font-family: var(--font-mono); font-size: 11px; color: var(--c-faint); }
+    .ds-bars { display: flex; flex-direction: column; gap: var(--sp-2); }
+    .ds-bar { display: grid; grid-template-columns: 80px 60px minmax(0, 1fr); align-items: center; gap: var(--sp-3); }
+    .ds-bar i { display: block; height: 10px; background: var(--c-accent); border-radius: 2px; }
+    .ds-demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); padding: var(--sp-6); border-radius: var(--r-m); background: var(--c-bg-deep); border: 1px solid var(--c-line); }
+    .ds-demo .hero__card { width: min(100%, 470px); }
+    .ds-demo--entry { padding: 0; display: block; overflow: hidden; }
+    .ds-demo--entry .entry { min-height: 0; padding-right: var(--sp-6); }
+    @media (max-width: 720px) {
+      .ds-sec__head, .ds-sec__body { grid-column: 1; }
+      .ds-sec__body { margin-top: var(--sp-5); }
+      .ds-row { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+      .ds-grid-demo .grid-12 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .ds-grid-demo span:nth-child(n+5) { display: none; }
+    }
+  </style>
+</head>
+<body data-page="ds">
+  <header id="site-header"></header>
+
+  <main id="main" class="ds">
+    <div class="container">
+      <span class="eyebrow">Design System</span>
+      <h1 class="t-display" style="margin-top: 18px; max-width: 16ch;">Las decisiones de la web, en un solo sitio</h1>
+      <p class="t-lead" style="margin-top: var(--sp-5); max-width: 46ch;">Tokens, 6 roles de tipografía, una retícula de 12 columnas y los componentes que se reutilizan en la home y en las páginas interiores. Todo vive en <code>css/styles.css</code>, bloque «DESIGN SYSTEM».</p>
+    </div>
+
+    <!-- COLOR -->
+    <section class="ds-sec container grid-12" style="margin-top: var(--sp-9);">
+      <div class="ds-sec__head"><span class="t-label">01</span><h2 class="t-title">Color</h2><p class="t-small ds-note">Negros cálidos para separar secciones sin líneas, un solo acento amarillo suave y vidrio para superficies flotantes.</p></div>
+      <div class="ds-sec__body">
+        <div class="ds-swatches">
+          <div class="ds-sw"><i style="background: var(--c-bg-deep)"></i><span class="t-small">bg-deep · hero</span><code>--c-bg-deep #100e0b</code></div>
+          <div class="ds-sw"><i style="background: var(--c-bg)"></i><span class="t-small">bg · base</span><code>--c-bg #15130f</code></div>
+          <div class="ds-sw"><i style="background: var(--c-bg-alt)"></i><span class="t-small">bg-alt · alterna</span><code>--c-bg-alt #13110d</code></div>
+          <div class="ds-sw"><i style="background: var(--c-text)"></i><span class="t-small">text</span><code>--c-text</code></div>
+          <div class="ds-sw"><i style="background: var(--c-muted)"></i><span class="t-small">muted</span><code>--c-muted</code></div>
+          <div class="ds-sw"><i style="background: var(--c-accent)"></i><span class="t-small">accent</span><code>--c-accent #f0d27a</code></div>
+          <div class="ds-sw"><i style="background: var(--c-butter)"></i><span class="t-small">butter · botón</span><code>--c-butter</code></div>
+          <div class="ds-sw"><i style="background: var(--c-glass); backdrop-filter: var(--blur);"></i><span class="t-small">glass</span><code>--c-glass</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIPOGRAFÍA -->
+    <section class="ds-sec container grid-12">
+      <div class="ds-sec__head"><span class="t-label">02</span><h2 class="t-title">Tipografía</h2><p class="t-small ds-note">Inter para todo el texto y JetBrains Mono solo para etiquetas. Seis roles con escala fluida (ratio ≈ 1,33): se usan por clase, nunca con tamaños sueltos.</p></div>
+      <div class="ds-sec__body">
+        <div>
+          <div class="ds-row"><div class="ds-row__k"><span class="t-label">Display</span><code>.t-display · 36→56 · 300</code></div><p class="t-display">I research to build the right one.</p></div>
+          <div class="ds-row"><div class="ds-row__k"><span class="t-label">Title</span><code>.t-title · 26→40 · 300</code></div><p class="t-title">The barrier wasn't age</p></div>
+          <div class="ds-row"><div class="ds-row__k"><span class="t-label">Lead</span><code>.t-lead · 17→22 · 300</code></div><p class="t-lead">Cases where research helped question hypotheses and guide product decisions.</p></div>
+          <div class="ds-row"><div class="ds-row__k"><span class="t-label">Body</span><code>.t-body · 16 · 400</code></div><p class="t-body">Usability tests at a trade fair and a university showed the real barrier.</p></div>
+          <div class="ds-row"><div class="ds-row__k"><span class="t-label">Small</span><code>.t-small · 15 · 400</code></div><p class="t-small">Descripciones de tarjetas y textos de apoyo.</p></div>
+          <div class="ds-row"><div class="ds-row__k"><span class="t-label">Label</span><code>.t-label · 12 · mono</code></div><p class="t-label">01 · The Wise Dreams · Triportation</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RETÍCULA -->
+    <section class="ds-sec container grid-12">
+      <div class="ds-sec__head"><span class="t-label">03</span><h2 class="t-title">Retícula</h2><p class="t-small ds-note">12 columnas a todo el ancho con margen de página de 20→32 px y separación de 12→24 px. Dos cortes: tablet ≤ 1100 px y móvil ≤ 720 px (una columna).</p></div>
+      <div class="ds-sec__body">
+        <div class="ds-grid-demo"><div class="grid-12"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div></div>
+        <div>
+          <div class="ds-row"><div class="ds-row__k"><span class="t-label">Hero</span></div><p class="t-small">Texto 1–8 · tarjeta 9–12, anclados abajo</p></div>
+          <div class="ds-row"><div class="ds-row__k"><span class="t-label">Cómo trabajo</span></div><p class="t-small">Fases 1–5 · dibujo 6–12, panel fijo</p></div>
+          <div class="ds-row"><div class="ds-row__k"><span class="t-label">Split</span></div><p class="t-small">Intro fija 1–6 · lista 7–12 (invertido en Productos)</p></div>
+          <div class="ds-row"><div class="ds-row__k"><span class="t-label">Contacto</span></div><p class="t-small">Titular 1–7 · datos 9–12</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPACIADO -->
+    <section class="ds-sec container grid-12">
+      <div class="ds-sec__head"><span class="t-label">04</span><h2 class="t-title">Espaciado y forma</h2><p class="t-small ds-note">Base 4. Las secciones respiran con <code>--section-y</code> (64→128 px). Tres radios: 3 px (imágenes pequeñas), 6 px (tarjetas e imágenes), píldora (botones).</p></div>
+      <div class="ds-sec__body">
+        <div class="ds-bars">
+          <div class="ds-bar"><span class="t-label">sp-2</span><code>8</code><i style="width: 8px"></i></div>
+          <div class="ds-bar"><span class="t-label">sp-3</span><code>12</code><i style="width: 12px"></i></div>
+          <div class="ds-bar"><span class="t-label">sp-4</span><code>16</code><i style="width: 16px"></i></div>
+          <div class="ds-bar"><span class="t-label">sp-5</span><code>24</code><i style="width: 24px"></i></div>
+          <div class="ds-bar"><span class="t-label">sp-6</span><code>32</code><i style="width: 32px"></i></div>
+          <div class="ds-bar"><span class="t-label">sp-7</span><code>48</code><i style="width: 48px"></i></div>
+          <div class="ds-bar"><span class="t-label">sp-8</span><code>64</code><i style="width: 64px"></i></div>
+          <div class="ds-bar"><span class="t-label">sp-9</span><code>96</code><i style="width: 96px"></i></div>
+          <div class="ds-bar"><span class="t-label">sp-10</span><code>128</code><i style="width: 128px"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPONENTES -->
+    <section class="ds-sec container grid-12">
+      <div class="ds-sec__head"><span class="t-label">05</span><h2 class="t-title">Componentes</h2><p class="t-small ds-note">Una forma de botón (píldora) con tres pesos, un botón doble para la acción principal de cada elemento, la tarjeta de vidrio y la entrada de lista que comparten Investigaciones y Productos.</p></div>
+      <div class="ds-sec__body">
+        <div class="ds-row"><div class="ds-row__k"><span class="t-label">Eyebrow</span><code>.eyebrow</code></div><div><span class="eyebrow">Selected research</span></div></div>
+        <div class="ds-row"><div class="ds-row__k"><span class="t-label">Botones</span><code>.btn--glass · --outline · --solid</code></div>
+          <div class="ds-demo"><a class="btn btn--glass" href="#">Copy email</a><a class="btn btn--outline" href="#">View CV</a><a class="btn btn--solid" href="#">View project</a></div></div>
+        <div class="ds-row"><div class="ds-row__k"><span class="t-label">Botón doble</span><code>.btn-duo</code></div>
+          <div class="ds-demo"><a class="btn-duo" href="#"><span class="btn-duo__t">Read the case</span><span class="btn-duo__i">→</span></a></div></div>
+        <div class="ds-row"><div class="ds-row__k"><span class="t-label">Tarjeta de vidrio</span><code>.glass-card</code></div>
+          <div class="ds-demo">
+            <aside class="glass-card hero__card hero__card--product" style="grid-column: auto;">
+              <div class="hero__card-t">
+                <span class="t-label hero__card-lab">Featured product</span>
+                <p>Pagopero: note who owes you, share the link and mark who has paid.</p>
+                <a class="btn btn--solid hero__card-btn" href="#">View project</a>
+              </div>
+              <img class="hero__card-img" src="assets/pagopero-valla.jpg" alt="" />
+            </aside>
+          </div></div>
+        <div class="ds-row"><div class="ds-row__k"><span class="t-label">Entrada de lista</span><code>.entry + .media</code></div>
+          <div class="ds-demo ds-demo--entry">
+            <article class="entry">
+              <div class="entry__main">
+                <span class="t-label entry__meta"><b>01</b>Pujobaixo</span>
+                <h3 class="t-title"><a class="entry__link" href="#">From WhatsApp to a local network</a></h3>
+                <span class="btn-duo" aria-hidden="true"><span class="btn-duo__t">Read the case</span><span class="btn-duo__i">→</span></span>
+              </div>
+              <div class="entry__side">
+                <div class="media"><img src="assets/pujobaixo-portada.jpg" alt="" style="object-position: 45% 32%" /></div>
+                <p class="t-small entry__desc">One sentence that sums up the finding.</p>
+              </div>
+            </article>
+          </div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/components.js?v=20261210h"></script>
+  <script src="js/enhance.js?v=51"></script>
+</body>
+</html>

@@ -147,7 +147,7 @@
     }).join("");
 
     mount.innerHTML = `
-      <div class="site-footer__inner reveal">
+      <div class="site-footer__inner">
         <div class="site-footer__row">
           <a class="site-footer__logo" href="${HOME_PAGE}">${SITE_NAME}<span>.</span></a>
           <nav class="footer-nav" aria-label="${t.footerNav}">${navLinks}</nav>
