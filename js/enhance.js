@@ -253,7 +253,7 @@
       items = []; plots = [];
       const span = Math.ceil((w + h * 2) / TW) + 4;
       // focal point on screen (where the product "appears")
-      const fx = w < 720 ? w * 0.86 : w < 1200 ? w * 0.84 : w * 0.74, fy = w < 720 ? 175 : h * 0.4;
+      const fx = w < 720 ? w * 0.86 : w < 1200 ? w * 0.84 : w * 0.74, fy = w < 720 ? 104 : h * 0.4;
       const cells = [];
       for (let j = -span; j < span; j++) for (let i = -span; i < span; i++) {
         const [x, y] = iso(i + 0.5, j + 0.5);
@@ -905,14 +905,17 @@
       window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
     });
 
-    // Bottom capsule to book a call (same as davidchia.es)
-    const cta = document.createElement("div");
-    cta.className = "fab no-print";
-    cta.innerHTML = `<a class="fab__main" href="https://calendly.com/dcbediciones/new-meeting?background_color=fafaf7&amp;text_color=111111&amp;primary_color=7a5f00" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${strings.book}</a>`;
+    // Book a call (Calendly), bottom right where "Let's talk" used to be
+    const cta = document.createElement("a");
+    cta.className = "floating-book";
+    cta.href = "https://calendly.com/dcbediciones/new-meeting?background_color=fafaf7&text_color=111111&primary_color=7a5f00";
+    cta.target = "_blank";
+    cta.rel = "noopener";
+    cta.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${strings.book}`;
 
     wrap.appendChild(backToTop);
+    wrap.appendChild(cta);
     document.body.appendChild(wrap);
-    document.body.appendChild(cta);
 
     let ticking = false;
     function onScroll() {
@@ -946,7 +949,6 @@
       const footerIo = new IntersectionObserver(
         (entries) => {
           wrap.classList.toggle("is-hidden", entries[0].isIntersecting);
-          cta.classList.toggle("is-hidden-foot", entries[0].isIntersecting);
         },
         { threshold: 0.01 }
       );

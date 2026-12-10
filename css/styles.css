@@ -3241,3 +3241,23 @@ body #site-header::after { content: ""; position: absolute; left: 0; right: 0; t
 .case-cta h2 { margin-top: 0; }
 .dc .media:not(.is-narrow) { --edge: max(var(--gut), calc((100vw - var(--col)) / 2)); }
 .dc-cta__acts .btn { margin: 0; }
+
+/* Hero: sin margen superior extra y centrado en la pantalla */
+.hero { display: flex; align-items: center; min-height: calc(100svh - 76px); padding-block: var(--space-4); }
+.hero > .container { width: 100%; }
+.hero__steps { margin-top: var(--space-5); }
+@media (max-width: 720px) { .hero { min-height: 0; padding-block: var(--space-4) var(--space-5); } }
+
+/* Book 15 min: abajo a la derecha, donde estaba Let's talk */
+.floating-book {
+  display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 20px; border-radius: 999px;
+  font-weight: 600; font-size: 0.95rem; text-decoration: none; white-space: nowrap;
+  background: rgba(245, 233, 190, 0.95); color: #15130f;
+  box-shadow: 0 0 0 6px rgba(21, 19, 15, 0.55), 0 14px 34px -12px rgba(0, 0, 0, 0.6);
+  transition: background 0.2s ease, opacity 0.25s ease, transform 0.3s ease;
+}
+.floating-book:hover { background: #fbf3d6; }
+.floating-book:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+.floating-book svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.floating-book.is-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
+@media (max-width: 420px) { .floating-book { height: 44px; padding: 0 16px; font-size: 0.9rem; } }
