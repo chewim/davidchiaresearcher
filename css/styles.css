@@ -3506,3 +3506,14 @@ body .hero.hero--pano .hero__title { font-size: clamp(2.1rem, 3.3vw, 3.3rem); li
 /* Flecha de los botones dobles: icono SVG de trazo grueso (legible en móvil) */
 .btn-duo__i svg { width: 20px; height: 20px; display: block; }
 @media (max-width: 720px) { .btn-duo__i svg { width: 22px; height: 22px; } }
+
+@media (max-width: 720px) {
+  /* Cómo trabajo: la leyenda va arriba del dibujo, lejos del título de la sección */
+  .how__cap { top: 0; bottom: auto; }
+  .how__cap > span { top: 0; bottom: auto; }
+  .how__visual { padding-top: 22px; }
+  /* Hero: la tarjeta del caso entra con animación al hacer scroll, en vez de verse cortada al cargar */
+  .hero.hero--pano .hero__card.reveal:not(.is-visible) { animation: none; opacity: 0; transform: translateY(28px); }
+  .hero.hero--pano .hero__card.reveal { transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
+  .hero.hero--pano .hero__card.reveal.is-visible { opacity: 1; transform: none; }
+}
