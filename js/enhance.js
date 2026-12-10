@@ -15,6 +15,7 @@
           backToTop: "Back to top",
           contact: "Contact",
           talk: "Let's talk",
+          book: "Book 15 min",
           reading: "Reading",
           copied: "Copied",
         }
@@ -22,6 +23,7 @@
           backToTop: "Volver arriba",
           contact: "Contactar",
           talk: "Hablemos",
+          book: "Agendar 15 min",
           reading: "Lectura",
           copied: "Copiado",
         };
@@ -903,18 +905,14 @@
       window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
     });
 
-    const cta = document.createElement("a");
-    cta.className = "floating-cta";
-    cta.href = contactHref;
-    cta.setAttribute("aria-label", strings.contact);
-    cta.innerHTML = `
-      <svg class="floating-cta__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-      <span class="floating-cta__label" aria-hidden="true">${strings.talk}</span>
-    `;
+    // Bottom capsule to book a call (same as davidchia.es)
+    const cta = document.createElement("div");
+    cta.className = "fab no-print";
+    cta.innerHTML = `<a class="fab__main" href="https://calendly.com/dcbediciones/new-meeting?background_color=fafaf7&amp;text_color=111111&amp;primary_color=7a5f00" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${strings.book}</a>`;
 
     wrap.appendChild(backToTop);
-    wrap.appendChild(cta);
     document.body.appendChild(wrap);
+    document.body.appendChild(cta);
 
     let ticking = false;
     function onScroll() {
@@ -934,7 +932,7 @@
       const io = new IntersectionObserver(
         (entries) => {
           const anyVisible = entries.some((e) => e.isIntersecting);
-          cta.style.display = anyVisible ? "none" : "";
+          cta.classList.toggle("is-hidden", anyVisible);
         },
         { threshold: 0.3 }
       );
@@ -948,6 +946,7 @@
       const footerIo = new IntersectionObserver(
         (entries) => {
           wrap.classList.toggle("is-hidden", entries[0].isIntersecting);
+          cta.classList.toggle("is-hidden-foot", entries[0].isIntersecting);
         },
         { threshold: 0.01 }
       );

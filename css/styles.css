@@ -3092,3 +3092,22 @@ body #site-header::after { content: ""; position: absolute; left: 0; right: 0; t
 }
 /* sin círculos punteados en "build" ni tras los laureles */
 .glow-word::before, .glow-word::after, .laurel--lg::before { content: none; display: none; }
+
+/* Cápsula inferior para agendar en Calendly (como en davidchia.es) */
+.floating-cta { display: none !important; }
+.fab {
+  position: fixed; z-index: 60; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%); display: flex; align-items: center; padding: 6px; border-radius: 999px;
+  background: rgba(21, 19, 15, 0.82); border: 1px solid rgba(242, 240, 232, 0.12);
+  backdrop-filter: blur(14px) saturate(120%); -webkit-backdrop-filter: blur(14px) saturate(120%);
+  box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.fab a { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; white-space: nowrap; }
+.fab__main { background: rgba(245, 233, 190, 0.95); color: #15130f; }
+.fab__main:hover { background: #fbf3d6; }
+.fab__main:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.fab svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fab.is-hidden, .fab.is-hidden-foot { opacity: 0; transform: translate(-50%, 24px); pointer-events: none; }
+@media (max-width: 420px) { .fab a { padding: 0 16px; font-size: 0.95rem; } }
+@media (prefers-reduced-motion: reduce) { .fab { transition: none; } }
