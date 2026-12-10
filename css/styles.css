@@ -3328,3 +3328,6 @@ body #site-header::after { content: ""; position: absolute; left: 0; right: 0; t
   .fab__sec img { width: 28px; height: 28px; margin-left: -8px; }
 }
 .fab { width: max-content; max-width: calc(100vw - 24px); }
+/* Estado "Disponible": punto verde como en davidchia.es */
+.brand__st i { background: #2fa866; box-shadow: 0 0 0 3px rgba(47, 168, 102, 0.2); animation-name: avail-pulse-green; }
+@keyframes avail-pulse-green { 50% { box-shadow: 0 0 0 5px rgba(47, 168, 102, 0.06); } }
