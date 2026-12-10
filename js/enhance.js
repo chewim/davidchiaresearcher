@@ -681,6 +681,17 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   }
 
+  /* Research cases: the chain (starting point → finding → decision) plays in when the case is on screen */
+  function initCases() {
+    const sec = document.querySelector(".cases");
+    if (!sec || !("IntersectionObserver" in window)) return;
+    sec.classList.add("is-ready");
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+    }), { threshold: 0.25 });
+    sec.querySelectorAll(".case").forEach((c) => io.observe(c));
+  }
+
   function initHeroMesh() {
     const hero = document.querySelector(".hero");
     if (!hero || hero.querySelector(".hero__mesh")) return;
@@ -1313,6 +1324,7 @@
   initHeroCity();
   initSteps();
   initHow();
+  initCases();
   initGalleries();
   initParallaxWall();
   initReveal();
