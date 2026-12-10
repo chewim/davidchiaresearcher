@@ -1220,8 +1220,7 @@
     const cta = document.createElement("div");
     cta.className = "fab no-print";
     const aboutHref = lang === "es" ? "about-es.html" : "about.html";
-    cta.innerHTML = `<a class="fab__sec" href="${aboutHref}"><img src="assets/avatar.jpg" alt="" width="32" height="32">${strings.about}</a>` +
-      `<a class="fab__main" href="https://calendly.com/dcbediciones/new-meeting?background_color=fafaf7&amp;text_color=111111&amp;primary_color=7a5f00" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${strings.book}</a>`;
+    cta.innerHTML = `<a class="fab__main" href="https://calendly.com/dcbediciones/new-meeting?background_color=fafaf7&amp;text_color=111111&amp;primary_color=7a5f00" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${strings.book}</a>`;
 
     wrap.appendChild(backToTop);
     document.body.appendChild(wrap);

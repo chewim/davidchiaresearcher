@@ -3434,3 +3434,11 @@ body[data-page="home"] .site-footer__inner { max-width: none; padding-inline: va
   box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(240, 210, 122, 0.35);
 }
 @media (prefers-reduced-motion: reduce) { .parallax-wall__col img { transition: none; } }
+/* "Sobre mí" en el menú, con la miniatura de David */
+.nav__avatar { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; margin-left: -8px; }
+body .nav__link--about::before { display: none; }
+body .nav__link--about[aria-current="page"] .nav__avatar { box-shadow: 0 0 0 1.5px var(--c-accent); }
+@media (max-width: 720px) {
+  body .nav__link--about { display: flex; align-items: center; gap: 12px; }
+  .nav__avatar { width: 30px; height: 30px; margin-left: 0; }
+}

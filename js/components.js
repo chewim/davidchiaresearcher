@@ -59,9 +59,10 @@
     { key: "investigaciones", hash: "investigaciones", match: ["home", "case"] },
     { key: "productos", hash: "productos", match: ["product"] },
     { key: "contacto", hash: "contacto", match: ["home"] },
+    { key: "sobreMi", page: ABOUT_PAGE, match: ["about"], avatar: true },
   ];
   // About lives in the brand (photo + name) and the bottom capsule, as on davidchia.es; the footer keeps it too
-  const FOOTER_ITEMS = [NAV_ITEMS[0], NAV_ITEMS[1], { key: "sobreMi", page: ABOUT_PAGE }, NAV_ITEMS[2]];
+  const FOOTER_ITEMS = [NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[3], NAV_ITEMS[2]];
 
   function buildHref(item) {
     if (item.page) return item.page;
@@ -100,7 +101,8 @@
     const links = NAV_ITEMS.map((item) => {
       const isActive = item.match.includes(currentPage);
       const href = buildHref(item);
-      return `<li><a class="nav__link" href="${href}"${isActive ? ' aria-current="page"' : ""}>${t.nav[item.key]}</a></li>`;
+      const pic = item.avatar ? '<img class="nav__avatar" src="assets/avatar.jpg" alt="" width="20" height="20">' : "";
+      return `<li><a class="nav__link${item.avatar ? " nav__link--about" : ""}" href="${href}"${isActive ? ' aria-current="page"' : ""}>${pic}${t.nav[item.key]}</a></li>`;
     }).join("");
 
     mount.innerHTML = `
