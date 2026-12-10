@@ -3578,3 +3578,14 @@ body[data-page="home"] main .container { max-width: none; padding-inline: var(--
   .how__grid { align-items: start; }
   .how__text { padding-top: clamp(24px, 9svh, 96px); }
 }
+/* Tarjeta de producto destacado (Pagopero) */
+.hero__card--product { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); }
+.hero__card--product .hero__card-img { object-position: 52% 45%; }
+@media (min-width: 721px) and (max-width: 1100px) {
+  .hero__card--product { grid-template-columns: minmax(0, 1fr) 38%; }
+  .hero__card--product .hero__card-img { display: block; }
+}
+@media (max-width: 720px) {
+  .hero__card--product .hero__card-img { order: -1; aspect-ratio: 4 / 3; height: auto; }
+}
+@media (max-width: 720px) { .hero__card--product { grid-template-columns: minmax(0, 1fr); } }
