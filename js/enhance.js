@@ -291,14 +291,70 @@
       shapes.forEach((shape) => shape.forEach(([a, b]) => {
         [[0, 0], [1, 0], [0, 1], [1, 1], [2, 1], [1, 2], [2, 2]].forEach(([x, y]) => reserved.add((anchor.i + a + x) + "," + (anchor.j + b + y)));
       }));
-      for (const c of cells) {
-        const k = c.i + "," + c.j;
-        if (reserved.has(k)) continue;
-        const r = rnd();
-        if (r < 0.34) items.push({ t: "box", i: c.i, j: c.j, hgt: 1 + Math.floor(rnd() * rnd() * 4), win: rnd() < 0.05 });
-        else if (r < 0.41) items.push({ t: "house", i: c.i, j: c.j, hgt: 1 });
-        else if (r < 0.48) items.push({ t: "tree", i: c.i, j: c.j });
+      // cells where small cubes can surface from the mesh: away from the building and the text
+      const copyTop = room;
+      spots = cells.filter((c) => !reserved.has(c.i + "," + c.j) && c.d > TW * 4.2 && c.y > top + TW * 0.6 && c.y < copyTop - TW * 0.4);
+      focus = [fx, fy];
+      buildMesh();
+    }
+
+    // The mesh: the isometric grid drawn once to an offscreen canvas, with nodes at the
+    // crossings and a radial fade, so it reads strongest around the building.
+    let meshCv = null, spots = [], focus = [0, 0], ghosts = [], nextGhost = 0;
+    function buildMesh() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      meshCv = meshCv || document.createElement("canvas");
+      meshCv.width = Math.round(w * dpr); meshCv.height = Math.round(h * dpr);
+      const m = meshCv.getContext("2d");
+      m.setTransform(dpr, 0, 0, dpr, 0, 0);
+      m.clearRect(0, 0, w, h);
+      const span = Math.ceil((w + h * 2) / TW) + 4;
+      m.lineWidth = 1; m.strokeStyle = "rgba(242, 240, 232, 0.16)"; m.beginPath();
+      for (let k = -span; k <= span; k++) {
+        const a = iso(k, -span), b = iso(k, span); m.moveTo(a[0], a[1]); m.lineTo(b[0], b[1]);
+        const c = iso(-span, k), d = iso(span, k); m.moveTo(c[0], c[1]); m.lineTo(d[0], d[1]);
       }
+      m.stroke();
+      m.fillStyle = "rgba(242, 240, 232, 0.42)";
+      for (let j = -span; j <= span; j++) for (let i = -span; i <= span; i++) {
+        const [x, y] = iso(i, j);
+        if (x < -2 || x > w + 2 || y < -2 || y > h + 2) continue;
+        m.fillRect(x - 1, y - 1, 2, 2);
+      }
+      // radial fade: full around the building, never below ~30% so the panorama stays wide
+      m.globalCompositeOperation = "destination-in";
+      const R = Math.hypot(Math.max(focus[0], w - focus[0]), Math.max(focus[1], h - focus[1]));
+      const g = m.createRadialGradient(focus[0], focus[1], TW * 1.5, focus[0], focus[1], R);
+      g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(0.45, "rgba(0,0,0,0.55)"); g.addColorStop(1, "rgba(0,0,0,0.28)");
+      m.fillStyle = g; m.fillRect(0, 0, w, h);
+      // a faint warm glow on the plot where the building rises
+      m.globalCompositeOperation = "source-over";
+      const g2 = m.createRadialGradient(focus[0], focus[1], 0, focus[0], focus[1], TW * 4);
+      g2.addColorStop(0, "rgba(240, 210, 122, 0.06)"); g2.addColorStop(1, "rgba(240, 210, 122, 0)");
+      m.fillStyle = g2; m.fillRect(0, 0, w, h);
+    }
+
+    // small cubes that surface from the mesh and sink back, here and there
+    const G_UP = 900, G_HOLD = 1600, G_DOWN = 900, G_LIFE = G_UP + G_HOLD + G_DOWN;
+    function updateGhosts(now) {
+      ghosts = ghosts.filter((g) => now - g.t0 < G_LIFE);
+      const maxG = w < 720 ? 3 : 7;
+      if (now >= nextGhost && ghosts.length < maxG && spots.length) {
+        const s = spots[Math.floor(Math.random() * spots.length)];
+        if (!ghosts.some((g) => Math.abs(g.i - s.i) + Math.abs(g.j - s.j) < 3)) {
+          ghosts.push({ i: s.i, j: s.j, hgt: 1 + Math.floor(Math.random() * 3), t0: now });
+        }
+        nextGhost = now + 350 + Math.random() * 500;
+      }
+    }
+    function drawGhost(g, now) {
+      const t = now - g.t0;
+      const r = t < G_UP ? ease(t / G_UP) : t < G_UP + G_HOLD ? 1 : 1 - ease((t - G_UP - G_HOLD) / G_DOWN);
+      if (r <= 0.01) return;
+      const a = 0.1 + 0.22 * r;
+      const { N, E, S, W } = corners(g.i, g.j, 0.04);
+      poly([N, E, S, W], `rgba(240, 210, 122, ${0.05 * r})`, `rgba(240, 210, 122, ${0.3 * r})`);   // the cell lights up on the mesh
+      drawBox({ i: g.i, j: g.j, win: false }, g.hgt * UH * r, `rgba(242, 240, 232, ${a})`, [`rgba(30, 27, 21, ${0.9 * r})`, `rgba(22, 20, 15, ${0.9 * r})`, `rgba(18, 16, 12, ${0.9 * r})`], null, 0.04);
     }
 
     function resize() {
@@ -408,7 +464,8 @@
     function render(now) {
       ctx.clearRect(0, 0, w, h);
       ctx.lineWidth = 1;
-      drawGround();
+      if (meshCv) ctx.drawImage(meshCv, 0, 0, w, h);
+      if (!reduce) { updateGhosts(now); ghosts.sort((p, q) => (p.i + p.j) - (q.i + q.j)).forEach((g) => drawGhost(g, now)); }
       const shape = shapes[cycle.plot % shapes.length];
       let t = reduce ? cycleLen(shape.length) - HOLD - FADE + 200 : now - cycle.t0;
       if (!reduce && t > cycleLen(shape.length)) { cycle.plot = (cycle.plot + 1) % shapes.length; cycle.t0 = now; t = 0; }
@@ -438,7 +495,7 @@
       }
       ctx.restore();
 
-      const scene = items.slice();
+      const scene = [];
       cur.forEach(([a, b, hh], k) => scene.push({ t: "active", i: anchor.i + a, j: anchor.j + b, hgt: hh, k }));
       scene.sort((p, q) => (p.i + p.j) - (q.i + q.j) || p.i - q.i);
       for (const it of scene) {
