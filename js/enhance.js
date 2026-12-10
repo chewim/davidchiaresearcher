@@ -694,6 +694,34 @@
     sec.querySelectorAll(".case").forEach((c) => io.observe(c));
   }
 
+  /* Recognition: a sticky panel where the laurels light up one after the other as you scroll */
+  function initAwards() {
+    const sec = document.querySelector(".awards");
+    if (!sec) return;
+    const track = sec.querySelector(".awards__track");
+    const items = Array.from(sec.querySelectorAll(".laur"));
+    const bar = sec.querySelector(".how__rail i");
+    const count = sec.querySelector(".how__count b");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      sec.classList.add("is-static"); items.forEach((it) => it.classList.add("is-lit")); return;
+    }
+    let tick = false;
+    function update() {
+      tick = false;
+      const total = Math.max(1, track.offsetHeight - window.innerHeight);
+      const p = Math.max(0, Math.min(1, -track.getBoundingClientRect().top / total));
+      // first laurel lights at 15% of the way, the second at 55%; both stay lit
+      const lit = p >= 0.55 ? 2 : p >= 0.15 ? 1 : 0;
+      items.forEach((it, k) => it.classList.toggle("is-lit", k < lit));
+      items.forEach((it, k) => it.classList.toggle("is-current", k === lit - 1));
+      if (bar) bar.style.transform = `scaleX(${p})`;
+      if (count) count.textContent = "0" + Math.max(1, lit);
+    }
+    window.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
   function initHeroMesh() {
     const hero = document.querySelector(".hero");
     if (!hero || hero.querySelector(".hero__mesh")) return;
@@ -1326,6 +1354,7 @@
   initHeroCity();
   initSteps();
   initHow();
+  initAwards();
   initGalleries();
   initParallaxWall();
   initReveal();
