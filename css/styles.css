@@ -3469,8 +3469,11 @@ body .nav__link--about[aria-current="page"] .nav__avatar { box-shadow: 0 0 0 1.5
 }
 .fcard__badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #2fa866; }
 /* Las máscaras de las líneas de título dejan sitio a descendentes (g, p, y) y tildes de mayúsculas */
-.reveal-title .reveal-line-mask { padding: 0.1em 0 0.2em; margin: -0.1em 0 -0.2em; }
-.reveal-title.is-revealed .reveal-line-mask { overflow: visible; }
+/* El degradado del texto (background-clip: text) solo pinta dentro de la caja de la línea:
+   se amplía la caja por arriba y por abajo (sin mover el layout) para que tildes y descendentes salgan enteros */
+.reveal-title .reveal-line-inner { padding: 0.12em 0 0.24em; margin: -0.12em 0 -0.24em; }
+.reveal-title .reveal-line-mask { overflow: visible; clip-path: inset(-0.3em -0.6em -0.32em -0.6em); }
+.reveal-title.is-revealed .reveal-line-mask { clip-path: none; }
 /* Cómo trabajo: cuatro fases (Entender, Definir, Priorizar, Construir) */
 .how__track { height: 330svh; }
 .how__steps { gap: clamp(6px, 1.4vh, 16px); }
@@ -3482,3 +3485,7 @@ body .nav__link--about[aria-current="page"] .nav__avatar { box-shadow: 0 0 0 1.5
 .hero__card-img { border-radius: calc(var(--r-l) - 12px); }
 .hero__card-t { padding: 6px 2px 2px 8px; }
 .hero__card-btn { height: 34px; }
+
+/* Hero: vuelve la escala anterior del titular (2 líneas, más compacto) */
+body .hero.hero--pano .hero__title { font-size: clamp(2.1rem, 3.3vw, 3.3rem); line-height: 1; }
+@media (max-width: 720px) { body .hero.hero--pano .hero__title { font-size: clamp(2rem, 8.6vw, 2.5rem); } }
