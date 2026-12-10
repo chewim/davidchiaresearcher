@@ -3344,3 +3344,16 @@ body #site-header::after { content: ""; position: absolute; left: 0; right: 0; t
 .hero h1 { font-size: clamp(2.5rem, min(5.2vw, 7.6vh), 4.9rem); }
 @media (max-width: 720px) { .hero { padding-bottom: var(--space-5); } .hero h1 { font-size: clamp(2.1rem, 9vw, 2.8rem); } }
 .hero__inner { max-width: min(54rem, 62vw); } @media (max-width: 720px) { .hero__inner { max-width: none; } }
+/* Ciudad: también por la izquierda, muy tenue, para dar amplitud (sin corte) */
+.hero__city {
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.26) 0%, rgba(0,0,0,0.2) 18%, rgba(0,0,0,0.24) 34%, rgba(0,0,0,0.6) 52%, #000 70%, #000 100%), linear-gradient(180deg, #000 72%, transparent 100%);
+  mask-image: linear-gradient(90deg, rgba(0,0,0,0.26) 0%, rgba(0,0,0,0.2) 18%, rgba(0,0,0,0.24) 34%, rgba(0,0,0,0.6) 52%, #000 70%, #000 100%), linear-gradient(180deg, #000 72%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+@media (max-width: 720px) {
+  .hero__city {
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.55) 32%, rgba(0,0,0,0.18) 58%, rgba(0,0,0,0.1) 85%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.55) 32%, rgba(0,0,0,0.18) 58%, rgba(0,0,0,0.1) 85%, transparent 100%);
+    -webkit-mask-composite: source-over; mask-composite: add;
+  }
+}

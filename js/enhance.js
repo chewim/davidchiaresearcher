@@ -250,31 +250,38 @@
     const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
     const iso = (i, j) => [ox + (i - j) * TW / 2, oy + (i + j) * TW / 4];
 
+    // Buildings that get "built" at the focal plot: [di, dj, height] per block.
+    // A stepped footprint with different heights, not a single box.
+    const SHAPES_L = [
+      [[0, 0, 6], [1, 0, 4], [0, 1, 4], [2, 0, 2], [1, 1, 2], [0, 2, 2], [2, 1, 1], [1, 2, 1]],
+      [[0, 0, 2], [1, 0, 2], [2, 0, 5], [0, 1, 3], [1, 1, 1], [0, 2, 4], [2, 1, 2]],
+    ];
+    const SHAPES_S = [
+      [[0, 0, 3], [1, 0, 2], [0, 1, 2], [1, 1, 1]],
+      [[0, 0, 1], [1, 0, 3], [0, 1, 2], [1, 1, 1]],
+    ];
+    let shapes = SHAPES_L, anchor = null;
+
     function build() {
       seed = 7;
       items = []; plots = [];
+      shapes = w < 720 ? SHAPES_S : SHAPES_L;
       const span = Math.ceil((w + h * 2) / TW) + 4;
       // focal point on screen (where the product "appears")
-      const fx = w < 720 ? w * 0.86 : w < 1200 ? w * 0.84 : w * 0.74, fy = w < 720 ? 104 : h * 0.4;
+      const fx = w < 720 ? w * 0.84 : w < 1200 ? w * 0.84 : w * 0.8, fy = w < 720 ? 50 : h * 0.4;
       const cells = [];
       for (let j = -span; j < span; j++) for (let i = -span; i < span; i++) {
         const [x, y] = iso(i + 0.5, j + 0.5);
         if (x < -TW || x > w + TW || y < -TW * 2 || y > h + TW * 2) continue;
         cells.push({ i, j, x, y, d: Math.hypot(x - fx, (y - fy) * 1.6) });
       }
-      // reserve three empty plots near the focal point for the build cycle
       cells.sort((a, b) => a.d - b.d);
+      anchor = cells.length ? { i: cells[0].i, j: cells[0].j } : { i: 0, j: 0 };
+      // keep the footprint (of every shape) and the cells in front of it clear
       const reserved = new Set();
-      for (const c of cells) {
-        if (plots.length >= 3) break;
-        const k = c.i + "," + c.j;
-        const clash = reserved.has(k) || plots.some((p) => Math.abs(p.i - c.i) + Math.abs(p.j - c.j) < 4);
-        if (!clash) {
-          plots.push({ i: c.i, j: c.j, hgt: [4, 5, 3][plots.length] });
-          // keep the cells in front clear so the new block is never hidden
-          [[0, 0], [1, 0], [0, 1], [1, 1], [2, 1], [1, 2], [2, 2]].forEach(([a, b]) => reserved.add((c.i + a) + "," + (c.j + b)));
-        }
-      }
+      shapes.forEach((shape) => shape.forEach(([a, b]) => {
+        [[0, 0], [1, 0], [0, 1], [1, 1], [2, 1], [1, 2], [2, 2]].forEach(([x, y]) => reserved.add((anchor.i + a + x) + "," + (anchor.j + b + y)));
+      }));
       for (const c of cells) {
         const k = c.i + "," + c.j;
         if (reserved.has(k)) continue;
@@ -308,8 +315,8 @@
       return { N: iso(i + m, j + m), E: iso(i + 1 - m, j + m), S: iso(i + 1 - m, j + 1 - m), W: iso(i + m, j + 1 - m) };
     }
 
-    function drawBox(it, z, stroke, faces, glow) {
-      const { N, E, S, W } = corners(it.i, it.j, 0.1);
+    function drawBox(it, z, stroke, faces, glow, inset) {
+      const { N, E, S, W } = corners(it.i, it.j, inset == null ? 0.1 : inset);
       const Nz = up(N, z), Ez = up(E, z), Sz = up(S, z), Wz = up(W, z);
       if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = 18; }
       poly([W, S, Sz, Wz], faces[1], stroke);
@@ -358,7 +365,8 @@
 
     const ease = (t) => 1 - Math.pow(1 - t, 3);
     const clamp01 = (v) => Math.max(0, Math.min(1, v));
-    const PLAN = 1400, RISE = 1600, HOLD = 2600, FADE = 900, CYCLE = PLAN + RISE + HOLD + FADE;
+    const PLAN = 1800, STAG = 260, RISE = 900, HOLD = 2600, FADE = 900;
+    const cycleLen = (n) => PLAN + STAG * (n - 1) + RISE + HOLD + FADE;
 
     function frame(now) {
       if (!running) return;
@@ -368,58 +376,103 @@
       render(now);
     }
 
+    // outline of the footprint: the grid edges not shared by two cells of the building
+    function perimeter(shape) {
+      const set = new Set(shape.map(([a, b]) => a + "," + b));
+      const has = (a, b) => set.has(a + "," + b);
+      const edges = [];
+      shape.forEach(([a, b]) => {
+        if (!has(a, b - 1)) edges.push([[a, b], [a + 1, b]]);
+        if (!has(a + 1, b)) edges.push([[a + 1, b], [a + 1, b + 1]]);
+        if (!has(a, b + 1)) edges.push([[a + 1, b + 1], [a, b + 1]]);
+        if (!has(a - 1, b)) edges.push([[a, b + 1], [a, b]]);
+      });
+      const cx = shape.reduce((s, [a]) => s + a + 0.5, 0) / shape.length;
+      const cy = shape.reduce((s, [, b]) => s + b + 0.5, 0) / shape.length;
+      const ang = ([[x1, y1], [x2, y2]]) => Math.atan2((y1 + y2) / 2 - cy, (x1 + x2) / 2 - cx);
+      edges.sort((p, q) => ang(p) - ang(q));       // sweep around the plot
+      const corners = new Map();
+      edges.forEach((ed) => ed.forEach(([x, y]) => corners.set(x + "," + y, [x, y])));
+      return { edges, corners: [...corners.values()] };
+    }
+
     function render(now) {
       ctx.clearRect(0, 0, w, h);
       ctx.lineWidth = 1;
       drawGround();
-      let t = reduce ? PLAN + RISE + 200 : now - cycle.t0;
-      if (!reduce && t > CYCLE) { cycle.plot = (cycle.plot + 1) % plots.length; cycle.t0 = now; t = 0; }
-      const plot = plots[cycle.plot];
-      // built plots that are not active stay as normal buildings
+      const shape = shapes[cycle.plot % shapes.length];
+      let t = reduce ? cycleLen(shape.length) - HOLD - FADE + 200 : now - cycle.t0;
+      if (!reduce && t > cycleLen(shape.length)) { cycle.plot = (cycle.plot + 1) % shapes.length; cycle.t0 = now; t = 0; }
+      const cur = shapes[cycle.plot % shapes.length];
+      const total = cycleLen(cur.length);
+      const plan = clamp01(t / PLAN);
+      const fade = clamp01((t - (total - FADE)) / FADE);
+      const lit = 1 - fade;
+      const { edges, corners } = perimeter(cur);
+      const P = (x, y) => iso(anchor.i + x, anchor.j + y);
+
+      // 1 · research = the plan: the perimeter is traced on the ground, then the inner grid
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = `rgba(240, 210, 122, ${(0.15 + 0.6 * plan) * lit})`;
+      const shown = edges.length * plan;
+      edges.forEach(([[x1, y1], [x2, y2]], k) => {
+        const f = clamp01(shown - k);
+        if (f <= 0) return;
+        const a = P(x1, y1), b = P(x1 + (x2 - x1) * f, y1 + (y2 - y1) * f);
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      });
+      if (plan > 0.6) {
+        ctx.setLineDash([2, 5]);
+        ctx.strokeStyle = `rgba(240, 210, 122, ${0.22 * clamp01((plan - 0.6) / 0.4) * lit})`;
+        cur.forEach(([a, b]) => poly([P(a, b), P(a + 1, b), P(a + 1, b + 1), P(a, b + 1)], null, ctx.strokeStyle));
+      }
+      ctx.restore();
+
       const scene = items.slice();
-      plots.forEach((p, k) => { if (k !== cycle.plot) scene.push({ t: "box", i: p.i, j: p.j, hgt: p.hgt, done: true }); });
-      if (plot) scene.push({ t: "active", i: plot.i, j: plot.j, hgt: plot.hgt });
-      scene.sort((a, b) => (a.i + a.j) - (b.i + b.j) || a.i - b.i);
+      cur.forEach(([a, b, hh], k) => scene.push({ t: "active", i: anchor.i + a, j: anchor.j + b, hgt: hh, k }));
+      scene.sort((p, q) => (p.i + p.j) - (q.i + q.j) || p.i - q.i);
       for (const it of scene) {
         if (it.t === "box") drawBox(it, it.hgt * UH, LINE, [F_TOP, F_L, F_R]);
         else if (it.t === "house") drawHouse(it);
         else if (it.t === "tree") drawTree(it);
-        else drawActive(it, t);
+        else drawBlock(it, t, lit);
+      }
+
+      // vertical construction guides at the outer corners, until the blocks are up
+      const riseEnd = PLAN + STAG * (cur.length - 1) + RISE;
+      const gA = clamp01(plan * 1.4) * (1 - clamp01((t - PLAN) / (riseEnd - PLAN)));
+      if (gA > 0) {
+        const maxH = Math.max(...cur.map((c) => c[2])) * UH * 1.25;
+        ctx.save(); ctx.setLineDash([3, 5]);
+        ctx.strokeStyle = `rgba(240, 210, 122, ${0.4 * gA})`;
+        corners.forEach(([x, y]) => {
+          const p = P(x, y);
+          ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0], p[1] - maxH * clamp01(plan * 1.2)); ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      // 3 · dashed ring over the tallest block once the building stands
+      if (t > riseEnd && lit > 0) {
+        const top = cur.reduce((m, c) => (c[2] > m[2] ? c : m), cur[0]);
+        const c = up(P(top[0] + 0.5, top[1] + 0.5), top[2] * UH);
+        ctx.save(); ctx.setLineDash([2, 4]);
+        ctx.strokeStyle = `rgba(240, 210, 122, ${0.45 * lit * clamp01((t - riseEnd) / 400)})`;
+        ctx.beginPath(); ctx.arc(c[0], c[1], TW * 0.6, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
       }
     }
 
-    function drawActive(it, t) {
-      const { N, E, S, W } = corners(it.i, it.j, 0.1);
-      const H = it.hgt * UH;
-      const plan = clamp01(t / PLAN);
-      const rise = ease(clamp01((t - PLAN) / RISE));
-      const fade = clamp01((t - PLAN - RISE - HOLD) / FADE);
-      const lit = (1 - fade);
-      // 1 · the plot gets drawn (research = plan): dashed footprint + vertical guides
-      ctx.save();
-      ctx.setLineDash([3, 4]);
-      ctx.strokeStyle = `rgba(240, 210, 122, ${0.55 * plan * lit + 0.12})`;
-      poly([N, E, S, W], null, ctx.strokeStyle);
-      if (rise < 1) {
-        const gh = H * 1.8 * plan;
-        [W, S, E].forEach((p) => { ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0], p[1] - gh); ctx.stroke(); });
-      }
-      ctx.restore();
-      // 2 · the block is built and lights up
-      if (rise > 0) {
-        const a = 0.25 + 0.75 * lit;
-        const edge = `rgba(255, 226, 150, ${0.12 + 0.78 * lit})`;
-        const faces = [`rgba(70, 58, 28, ${a})`, `rgba(48, 40, 20, ${a})`, `rgba(38, 32, 16, ${a})`];
-        drawBox(it, H * rise, edge, lit > 0.05 ? faces : [F_TOP, F_L, F_R], lit > 0.2 ? `rgba(255, 205, 100, ${0.6 * lit})` : null);
-        // 3 · dashed ring on top, like the construction circles in the banner
-        if (rise > 0.98 && lit > 0) {
-          const top = up(iso(it.i + 0.5, it.j + 0.5), H);
-          ctx.save(); ctx.setLineDash([2, 4]);
-          ctx.strokeStyle = `rgba(240, 210, 122, ${0.45 * lit})`;
-          ctx.beginPath(); ctx.arc(top[0], top[1], TW * 0.62, 0, Math.PI * 2); ctx.stroke();
-          ctx.restore();
-        }
-      }
+    // 2 · build = each block rises in turn, lit, to its own height
+    function drawBlock(it, t, lit) {
+      const r = ease(clamp01((t - PLAN - it.k * STAG) / RISE));
+      if (r <= 0) return;
+      const H = it.hgt * UH * r;
+      const a = 0.25 + 0.75 * lit;
+      const edge = `rgba(255, 226, 150, ${0.12 + 0.7 * lit})`;
+      const faces = lit > 0.05 ? [`rgba(70, 58, 28, ${a})`, `rgba(48, 40, 20, ${a})`, `rgba(38, 32, 16, ${a})`] : [F_TOP, F_L, F_R];
+      drawBox({ i: it.i, j: it.j, win: false }, H, edge, faces, lit > 0.2 ? `rgba(255, 205, 100, ${0.45 * lit})` : null, 0.04);
     }
 
     function start() { if (running || reduce) return; running = true; cycle.t0 = performance.now(); raf = requestAnimationFrame(frame); }
