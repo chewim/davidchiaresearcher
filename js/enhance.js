@@ -728,6 +728,23 @@
     update();
   }
 
+  /* Touch screens have no hover: the gallery shot nearest the centre shows its real colour */
+  function initWallTouch() {
+    const wall = document.querySelector(".parallax-wall");
+    if (!wall || !window.matchMedia("(hover: none)").matches) return;
+    const imgs = Array.from(wall.querySelectorAll(".parallax-wall__col img"));
+    let on = null, tick = false, visible = false;
+    function update() {
+      tick = false;
+      const cx = innerWidth / 2, cy = innerHeight / 2;
+      let best = null, bd = Infinity;
+      imgs.forEach((im) => { const r = im.getBoundingClientRect(); const d = Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy); if (d < bd) { bd = d; best = im; } });
+      if (best !== on) { on && on.classList.remove("is-lit"); best && best.classList.add("is-lit"); on = best; }
+    }
+    if ("IntersectionObserver" in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; if (visible) update(); }).observe(wall);
+    window.addEventListener("scroll", () => { if (visible && !tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+  }
+
   function initHeroMesh() {
     const hero = document.querySelector(".hero");
     if (!hero || hero.querySelector(".hero__mesh")) return;
@@ -1360,6 +1377,7 @@
   initHeroCity();
   initSteps();
   initHow();
+  initWallTouch();
   initAwards();
   initGalleries();
   initParallaxWall();
