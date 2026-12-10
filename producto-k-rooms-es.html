@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#15130f" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
-  <title>K Rooms: una única fuente de verdad para una casa de 40 habitaciones · David Chia</title>
-  <meta name="description" content="K Rooms, un gestor de ocupación de habitaciones para Konvent diseñado y construido por David Chia: de observar un proceso fragmentado a una única fuente de verdad, MVP en 15 días." />
+  <link rel="alternate" hreflang="en" href="producto-k-rooms.html" />
+  <title>K Rooms · David Chia</title>
+  <meta name="description" content="K Rooms: una webapp a medida como única fuente de información y gestión de las habitaciones de Konvent." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=51" />
+  <link rel="stylesheet" href="css/styles.css?v=53" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="product">
@@ -20,42 +22,59 @@
   <header id="site-header"></header>
 
   <main id="main">
-    <section class="case-hero case-hero--cover">
+    <section class="case-hero case-hero--cover dc-hero">
       <div class="container">
         <p class="breadcrumb">
           <a href="index-es.html#productos">Productos</a> <span aria-hidden="true">/</span> <span>K Rooms</span>
         </p>
-        <span class="case-hero__client reveal reveal--sm page-intro__eyebrow">Producto diseñado y construido con IA · Konvent · K Rooms</span>
-        <h1 class="reveal-title page-intro__title">K Rooms: una única fuente de verdad para una casa de 40 habitaciones</h1>
+        <h1 class="reveal-title page-intro__title">K Rooms como única fuente de información y gestión.</h1>
+        <dl class="case-meta case-meta--rows dc-meta reveal">
+          <div>
+            <dt>Proyecto</dt>
+            <dd>Encargo a medida para Konvent (Cal Rosal), 2026</dd>
+          </div>
+          <div>
+            <dt>Rol</dt>
+            <dd>Product designer y product builder</dd>
+          </div>
+          <div>
+            <dt>Plataforma</dt>
+            <dd>Webapp responsive (móvil y escritorio)</dd>
+          </div>
+          <div>
+            <dt>Desarrollo del MVP</dt>
+            <dd>15 días</dd>
+          </div>
+        </dl>
       </div>
     <section class="gallery reveal" aria-label="Galería: K Rooms">
       <div class="gallery__strip">
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Gestionando el día desde el móvil"><img src="assets/gallery/kr-uso-real.jpg" alt="Una persona consulta en el móvil el Mapa de la casa de K Rooms, en una mesa junto a un cuaderno con la lista de recepción" style="object-position:62% 50%" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: uso real"><img src="assets/dc/img/krooms/uso-real.webp" alt="Una persona consulta en el móvil el Mapa de la casa de K Rooms, en una mesa junto a un cuaderno con la lista de recepción" style="object-position:62% 50%" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Uso real</span><b>Gestionando el día desde el móvil</b><span>El Mapa de la casa en la mano: quién duerme, quién llega y quién se va.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: El plano del Excel, anotado a mano"><img src="assets/gallery/kr-contexto-papel-antes.jpg" alt="Plano impreso de las habitaciones del Konvent con habitaciones marcadas a mano con rotulador rojo, verde y naranja, y nombres escritos a bolígrafo" style="object-position:40% 50%" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: el plano en papel"><img src="assets/dc/img/krooms/contexto-papel-antes.jpg" alt="Plano impreso de las habitaciones del Konvent con habitaciones marcadas a mano con rotulador rojo, verde y naranja, y nombres escritos a bolígrafo" style="object-position:40% 50%" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Antes</span><b>El plano del Excel, anotado a mano</b><span>Así se gestionaban las estancias antes de K Rooms: hoja de cálculo, plano impreso y rotulador.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: El mapa de la casa"><img src="assets/gallery/kr-mapa-hero.jpg" alt="Mapa de la casa en K Rooms: selector de semana, tres indicadores del día (5 alojadas, 3 llegadas, 0 salidas) y plano cenital con las habitaciones por estado de ocupación" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: mapa de la casa"><img src="assets/dc/img/krooms/mapa-hero.jpg" alt="Mapa de la casa en K Rooms: selector de semana, tres indicadores del día (5 alojadas, 3 llegadas, 0 salidas) y plano cenital con las habitaciones por estado de ocupación" loading="lazy" /></button>
           <figcaption><span class="shot__tag">El día a día</span><b>El mapa de la casa</b><span>La vista cenital que ya usaban en papel, con los tres indicadores del día: quién duerme, quién llega y quién se va.</span></figcaption>
         </figure>
         <figure class="shot">
-          <div class="shot__media shot__media--video"><video autoplay muted loop playsinline preload="metadata" poster="assets/gallery/kr-kflow-poster.jpg" aria-label="Animación del paso de distribución: se elige a una persona, se toca la habitación en el mapa y se asigna"><source src="assets/video/krooms-flujo.mp4" type="video/mp4"></video></div>
+          <div class="shot__media shot__media--video"><video autoplay muted loop playsinline preload="metadata" poster="assets/dc/img/krooms/kflow-poster.jpg" aria-label="Animación del paso de distribución: se elige a una persona, se toca la habitación en el mapa y se asigna"><source src="assets/dc/video/krooms-flujo.mp4" type="video/mp4"></video></div>
           <figcaption><span class="shot__tag">Residència</span><b>Asignar en tres toques</b><span>Se elige a la persona, se toca la habitación en el mapa y se asigna.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Tres tipos, una misma raíz"><img src="assets/gallery/kr-tipologias-estada.jpg" alt="Pantalla Nova estada con tres tarjetas para elegir el tipo de estancia: Visita, Residència y Macro (no disponible), y la lista de estancias existentes" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: nueva estancia"><img src="assets/dc/img/krooms/tipologias-estada.jpg" alt="Pantalla Nova estada con tres tarjetas para elegir el tipo de estancia: Visita, Residència y Macro (no disponible), y la lista de estancias existentes" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Nueva estancia</span><b>Tres tipos, una misma raíz</b><span>Visita y Residència ya funcionan; Macro llegará en la siguiente fase.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: ¿Quién viene?"><img src="assets/gallery/kr-formvisita.jpg" alt="Formulario de Visita en cuatro pasos (Persona, Dates, Mapa, Detalls) con la pregunta Qui s'allotja? y contadores de adultos, niños y bebés" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: formulario de visita"><img src="assets/dc/img/krooms/formvisita.jpg" alt="Formulario de Visita en cuatro pasos (Persona, Dates, Mapa, Detalls) con la pregunta Qui s'allotja? y contadores de adultos, niños y bebés" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Visita</span><b>¿Quién viene?</b><span>Adultos, niños y bebés se registran en el mismo flujo, cada uno con o sin cama.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: La lista inteligente"><img src="assets/gallery/kr-parse.jpg" alt="Lista inteligente: un cuadro de texto con cinco nombres pegados, algunos con fechas, y debajo la lista de participantes convertidos en registros" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: lista inteligente"><img src="assets/dc/img/krooms/parse.jpg" alt="Lista inteligente: un cuadro de texto con cinco nombres pegados, algunos con fechas, y debajo la lista de participantes convertidos en registros" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Residència</span><b>La lista inteligente</b><span>Se pegan los nombres y las fechas, y cada línea se convierte en un participante.</span></figcaption>
         </figure>
       </div>
@@ -64,134 +83,167 @@
         <button type="button" class="gallery__btn" data-dir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </section>
-      <div class="container">
-        <p class="case-hero__desc reveal page-intro__desc">Konvent, un centro cultural de Cal Rosal gestionado por voluntarios, organizaba sus estancias con una hoja de cálculo, un plano impreso y etiquetas en cada puerta. Observar cómo trabajaba de verdad el equipo llevó a una decisión: un único lugar donde vive la información y se actualiza al instante.</p>
-
-        <div class="case-project reveal page-intro__meta">
-          <p class="case-project__lead">Un gestor de ocupación para Konvent, lanzado en 15 días y rediseñado tres veces a partir de tests con las personas que lo usan cada día.</p>
-          <ul class="case-stats">
-            <li>
-              <span class="case-stats__num">40 <small>habitaciones</small></span>
-              <span class="case-stats__label">gestionadas desde un mapa, en móvil y escritorio</span>
-            </li>
-            <li>
-              <span class="case-stats__num">2.000 <small>residentes</small></span>
-              <span class="case-stats__label">al año, y unos 90 eventos</span>
-            </li>
-            <li>
-              <span class="case-stats__num">15 <small>días</small></span>
-              <span class="case-stats__label">del primer boceto a un MVP en uso real</span>
-            </li>
-          </ul>
-        </div>
-
-        <dl class="case-meta case-meta--rows reveal">
-          <div>
-            <dt>Rol</dt>
-            <dd>Product designer y builder</dd>
-          </div>
-          <div>
-            <dt>Año</dt>
-            <dd>2026</dd>
-          </div>
-          <div>
-            <dt>Cliente</dt>
-            <dd>Encargo a medida para Konvent</dd>
-          </div>
-          <div>
-            <dt>Plataforma</dt>
-            <dd>Web app responsive</dd>
-          </div>
-        </dl>
-      </div>
     </section>
 
-    <div class="container">
-      <div class="case-content" style="max-width: 68ch; margin-inline: auto; padding-block: var(--space-6);">
-        <section class="case-section">
-          <h2><span class="case-section__num">01</span> Qué mostró la investigación</h2>
-          <p>Tres herramientas guardaban cada una una parte de la verdad, y ninguna era fiable: el Excel se quedaba desactualizado, el papel no recogía los cambios y cada persona usaba sus propios códigos.</p>
-          <figure class="case-figure">
-            <img src="assets/krooms-antes-papel.jpg" alt="El plano del Excel, impreso y anotado a mano" loading="lazy" />
-            <figcaption>Antes de K Rooms: hoja de cálculo, plano impreso y rotulador.</figcaption>
-          </figure>
-          <p>El síntoma más claro: dos personas que organizaban dos eventos asignaron la misma habitación a dos huéspedes. El error se descubrió con los dos en la puerta, maleta en mano.</p>
-        </section>
-        <section class="case-section">
-          <h2><span class="case-section__num">02</span> La decisión</h2>
-          <p>En lugar de mejorar cada herramienta, sustituir el modelo fragmentado por su contrario: un único circuito en el que quien gestiona introduce o edita la información una sola vez y todas las vistas se actualizan al instante. Cuatro hallazgos dieron forma al producto:</p>
-          <ul>
-            <li><strong>Voluntarios, no un equipo dedicado:</strong> la herramienta tiene que quitar trabajo y aprendizaje, no añadirlos.</li>
-            <li><strong>Tres tipos de estancia</strong> (visita, residencia y evento de toda la casa) comparten raíz pero tienen necesidades distintas.</li>
-            <li><strong>El volumen cambia el flujo:</strong> un formulario que sirve para una familia es una carga para treinta personas.</li>
-            <li><strong>El estado de una habitación cambia cada día:</strong> gestionarlo es operativo, no administrativo.</li>
-          </ul>
-        </section>
-        <section class="case-section">
-          <h2><span class="case-section__num">03</span> Tres rediseños a partir de los tests</h2>
-          <p>La primera versión seguía patrones genéricos y mostraba el máximo de datos, para que los tests revelaran cuáles se usaban de verdad. De ahí salieron tres cambios:</p>
-          <ul>
-            <li><strong>Solo los datos que se usan:</strong> un resumen semanal que duplicaba información pasó a ser tres indicadores del día.</li>
-            <li><strong>El mapa que ya usaban:</strong> los desplegables por planta eran abstractos y lentos; el plano cenital se entiende en un segundo porque ya existía en papel.</li>
-            <li><strong>La capacidad donde está la urgencia:</strong> abrir una habitación o añadir un colchón pasó del backoffice a la ficha de la habitación.</li>
-          </ul>
-          <div class="fig-pair fig-pair--r11">
-            <figure class="shot">
-              <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Antes"><img src="assets/figs/kr-mapa-antes.jpg" alt="Asignación de habitaciones con listas desplegables agrupadas por planta" loading="lazy" /></button>
-              <figcaption><span class="shot__tag">Antes</span><span>Desplegables por planta: cada asignación era un clic a ciegas.</span></figcaption>
-            </figure>
-            <figure class="shot">
-              <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Después"><img src="assets/figs/kr-mapa-despues.jpg" alt="Asignación sobre el mapa cenital de la casa, con la habitación elegida resaltada" loading="lazy" /></button>
-              <figcaption><span class="shot__tag">Después</span><span>El mapa cenital que ya usaban en papel.</span></figcaption>
-            </figure>
-          </div>
-        </section>
-        <section class="case-section">
-          <h2><span class="case-section__num">04</span> Lo que decidí no construir</h2>
-          <p>Lo que se dejó fuera explica el producto tanto como lo que se hizo:</p>
-          <table class="decisions-table">
-            <thead><tr><th>Descartado</th><th>Por qué</th><th>En su lugar</th></tr></thead>
-            <tbody>
-              <tr><td>App nativa iOS/Android</td><td>Para 3 o 4 coordinadores no compensa mantener dos apps</td><td>Web app responsive</td></tr>
-              <tr><td>Backend propio</td><td>Varias personas editan a la vez y necesitan ver los cambios en tiempo real</td><td>Firebase como capa de datos</td></tr>
-              <tr><td>Notificaciones push</td><td>El problema era la información fragmentada, no la falta de avisos</td><td>La propia fuente única</td></tr>
-              <tr><td>Integración con calendario</td><td>Copiar los datos a otro sitio devuelve el problema original</td><td>El mapa como única vista operativa</td></tr>
-            </tbody>
-          </table>
-        </section>
-        <section class="case-section">
-          <h2><span class="case-section__num">05</span> Resultado</h2>
-          <p>Una única fuente de verdad compartida y siempre al día para las 3 o 4 personas que coordinan la casa: construida en 15 días, sin licencias ni suscripciones.</p>
-          <figure class="case-figure">
-            <img src="assets/krooms-lista-inteligente.jpg" alt="Formulario de residencia en el que una lista pegada de nombres y fechas se convierte en un participante por línea" loading="lazy" />
-            <figcaption>Cuando el formulario no escala, se abre otro camino: se pega la lista y cada línea se convierte en un participante.</figcaption>
-          </figure>
-          <p class="callout"><strong>Lo que aprendí:</strong> cerrar la posibilidad de dos versiones de la misma información antes de añadir funcionalidades, y mirar cómo resuelve ya el problema la gente: el mejor mapa era el que tenían dibujado en papel.</p>
-        </section>
-      </div>
+    <div class="dc dc--k-rooms">
+<section class="intro col">
+<p class="lead">Konvent es un centro cultural en Cal Rosal, gestionado de forma voluntaria por las personas que lo habitan. Por la casa pasan perfiles muy distintos: gente que vive allí, residentes temporales, participantes de eventos, artistas de paso, familiares y amigos de visita.</p>
+<div class="text">
+<p>Alguien ya se encargaba de decidir quién dormía dónde. Lo que faltaba era un único sitio donde gestionar toda esa información, con consultas ágiles y menos margen de error.</p>
+<div class="figures">
+<div class="fig"><b>40</b><span>habitaciones</span></div>
+<div class="fig"><b>2.000</b><span>residentes al año</span></div>
+<div class="fig"><b>90</b><span>eventos al año</span></div>
+</div>
+</div>
+</section>
+<section class="row col">
+<h2 class="label">La decisión de partida</h2>
+<div class="body">
+<p class="quote">Abandonar el modelo fragmentado (Excel, papel y los códigos de cada cual) y construir el contrario: un solo lugar donde vive la información, actualizado al momento.</p>
+<p>Esa decisión obligó a responder cuatro preguntas:</p>
+<ul>
+<li><b>¿Quién va a usar esto?</b> No un equipo dedicado, sino personas voluntarias en su tiempo libre. La herramienta tiene que quitar trabajo y aprendizaje, no añadirlos.</li>
+<li><b>¿Todas las estancias son iguales?</b> No. Hay tres tipologías, con una misma raíz pero necesidades diferentes.</li>
+<li><b>¿Qué pasa cuando el volumen crece?</b> Un formulario que funciona para una persona es una carga para treinta. Hace falta una segunda vía.</li>
+<li><b>¿Una habitación es un dato fijo?</b> No. Cambia de estado según el día: gestionarla es una tarea operativa, no administrativa.</li>
+</ul>
+</div>
+</section>
+<section class="row col">
+<h2 class="label">Qué había antes</h2>
+<div class="body">
+<p>Las estancias se gestionaban con una hoja de cálculo, su plano impreso y la rotulación manual en cada puerta. Cada herramienta guardaba una parte de la información, y lo que se anotaba en una no aparecía en las demás.</p>
+<ul>
+<li><b>Diversas fuentes en lugar de una.</b> Cada cambio obligaba a actualizar varios soportes a mano.</li>
+<li><b>Ninguna fuente era fiable.</b> El Excel se quedaba desactualizado y el papel no recogía los cambios.</li>
+<li><b>Cada persona usaba sus propios códigos.</b> Entender una anotación dependía de quién la había escrito.</li>
+<li><b>Mantenerlo al día consumía tiempo</b> de las personas voluntarias.</li>
+</ul>
+</div>
+</section>
+<section class="row col">
+<h2 class="label">Una habitación, dos personas</h2>
+<div class="body">
+<p>Dos personas organizaban dos eventos distintos. Una llevaba su parte en papel; la otra, en el Excel. La misma habitación acabó asignada a dos huéspedes a la vez, y el error se descubrió con las dos personas en la puerta, maleta en mano.</p>
+<p>No fue una anécdota: fue el síntoma más visible de la fragmentación. Por eso K Rooms propone un único circuito: quien gestiona introduce o modifica la información una sola vez, y los datos y las habitaciones se actualizan al momento.</p>
+<figure class="inbody"><button aria-label="Ampliar: el circuito de asignación" class="js-zoom" type="button"><img alt="Tres pantallas consecutivas del paso de distribución: la lista de participantes por ubicar, un participante seleccionado con el botón Tria una habitació y una habitación del mapa seleccionada con el botón Assignar" loading="lazy" src="assets/dc/img/krooms/procesomapa.jpg"/></button><figcaption>En el producto, el circuito se ve así: se elige a la persona, se toca la habitación en el mapa y se asigna.</figcaption></figure>
+</div>
+</section>
+<section class="row col">
+<h2 class="label">De genérico a medida</h2>
+<div class="body">
+<p>Las primeras ideas seguían patrones genéricos: se abordaba el máximo de datos posible para, en los tests de usabilidad, validar cuáles tenían un uso real. Tres rediseños salieron de ahí.</p>
+<figure class="inbody"><button aria-label="Ampliar: documentación funcional" class="js-zoom" type="button"><img alt="Página de la documentación funcional de K Rooms junto a la pantalla del Mapa de la casa, con apartados marcados como actual, mejora propuesta y principio de producto" loading="lazy" src="assets/dc/img/krooms/documentacion.jpg"/></button><figcaption>Documentación funcional de la pantalla del mapa: comportamiento actual y mejoras propuestas.</figcaption></figure>
+</div>
+</section>
+<section class="row col">
+<div class="body">
+<h3>1 · Solo los datos que se usan de verdad</h3>
+<p>Una tarjeta con scroll horizontal mostraba la ocupación diaria y semanal: duplicaba la información sin aportar nada nuevo. Ahora hay un solo nivel: tres indicadores del día y un selector visual de fecha.</p>
+</div>
+</section>
+<div class="media is-narrow cols-2 is-square">
+<figure><button aria-label="Ampliar: antes" class="js-zoom" type="button"><img alt="Resumen de datos generales con scroll horizontal, ocupación diaria y semanal" loading="lazy" src="assets/dc/img/krooms/datosgenerales.jpg"/></button><span class="cap">Antes · resumen con scroll horizontal</span></figure>
+<figure><button aria-label="Ampliar: después" class="js-zoom" type="button"><img alt="Selector visual de fecha y tres indicadores del día" loading="lazy" src="assets/dc/img/krooms/datosconcretos.jpg"/></button><span class="cap">Después · selector de fecha y tres indicadores del día</span></figure>
+</div>
+<section class="row col">
+<div class="body">
+<h3>2 · Un mapa, la forma en que ya lo resolvían</h3>
+<p>Asignar con desplegables por planta era abstracto y lento: cada asignación, un clic a ciegas. Se probó una vista isométrica, que no aportaba nada. La vista cenital se entiende al primer segundo porque es la que ya usaban en papel.</p>
+</div>
+</section>
+<div class="media is-narrow cols-2 is-square">
+<figure><button aria-label="Ampliar: antes" class="js-zoom" type="button"><img alt="Asignación de personas a habitaciones mediante desplegables por planta" loading="lazy" src="assets/dc/img/krooms/mapano.jpg"/></button><span class="cap">Antes · desplegables por planta</span></figure>
+<figure><button aria-label="Ampliar: después" class="js-zoom" type="button"><img alt="Mapa cenital de la casa para asignar habitaciones" loading="lazy" src="assets/dc/img/krooms/mapasi.jpg"/></button><span class="cap">Después · mapa cenital de la casa</span></figure>
+</div>
+<section class="row col">
+<div class="body">
+<h3>3 · Un backoffice lejos de la urgencia del día a día</h3>
+<p>Abrir o cerrar una habitación o añadir un colchón pasa a lo largo del día, y pasar por un backoffice era fricción. La capacidad se edita ahora desde la ficha de la habitación; el backoffice queda para lo estructural.</p>
+</div>
+</section>
+<div class="media is-narrow cols-2 is-square">
+<figure><button aria-label="Ampliar: antes" class="js-zoom" type="button"><img alt="Pantalla de backoffice separada para gestionar la capacidad de las habitaciones" loading="lazy" src="assets/dc/img/krooms/backoffice.jpg"/></button><span class="cap">Antes · capacidad en un backoffice aparte</span></figure>
+<figure><button aria-label="Ampliar: después" class="js-zoom" type="button"><img alt="Configuración de capacidad desde la ficha de la habitación" loading="lazy" src="assets/dc/img/krooms/configuracio.jpg"/></button><span class="cap">Después · capacidad desde la ficha de la habitación</span></figure>
+</div>
+<section class="row col">
+<h2 class="label">Una misma raíz, necesidades distintas</h2>
+<div class="body is-full">
+<div class="types">
+<div><b>Visita</b><span>Una o varias personas que vienen de forma puntual.</span><small>Habitaciones según necesidad y disponibilidad · una o varias habitaciones</small></div>
+<div><b>Residència</b><span>Grupo con fechas estables.</span><small>Cada participante con sus necesidades · varias habitaciones</small></div>
+<div class="is-soon"><b>Macro</b><span>Evento que ocupa toda la casa.</span><small>Habitaciones y espacios comunes · más de 60 personas · fase 2</small></div>
+</div>
+</div>
+</section>
+<section class="row col">
+<div class="body">
+<h3>La simplicidad de un flujo complejo</h3>
+<p>Registrar una estancia empieza con una pregunta inocente, «¿Quién viene?», y el árbol se ramifica: adultos, niños y bebés, con o sin cama; fechas continuas o discontinuas; habitaciones libres y ocupadas. Cualquier combinación cabe en el mismo flujo, y también los cambios: alguien llega más tarde, se va antes o no necesitaba cama.</p>
+<p class="quote">La complejidad no se elimina: se hace ágil de usar.</p>
+<h3>Cuando el flujo no escala</h3>
+<p>El formulario sirve para una familia. Para una residència de 20 o 30 personas, la lista ya existe en un email, un Excel o un mensaje: se pega, y cada línea se convierte en un registro con su nombre y sus fechas.</p>
+<h3>Un producto sin curva de aprendizaje</h3>
+<p>No todo el mundo sabe manejar un Excel, pero casi todo el mundo reconoce el vocabulario de cualquier app: listas, botones, selectores, iconos. K Rooms está construido con ese vocabulario y funciona igual en el móvil que en el ordenador.</p>
+<figure class="inbody"><button aria-label="Ampliar: formulario de residència" class="js-zoom" type="button"><img alt="Primer paso del formulario de Residència en K Rooms: pasos numerados, selector de tipo, campo de nombre, selectores de fecha con calendario y botón Continuar" loading="lazy" src="assets/dc/img/krooms/accesibilidad.jpg"/></button><figcaption>El formulario de Residència usa patrones que ya conocemos: pasos numerados, selectores, calendarios y un botón claro para continuar.</figcaption></figure>
+</div>
+</section>
+<section class="row col">
+<h2 class="label">Lo que no se construyó</h2>
+<div class="body is-full">
+<p>Lo que se decidió no hacer explica el producto tanto como lo que se hizo.</p>
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th>Descartado</th><th>Por qué</th><th>En su lugar</th></tr></thead>
+<tbody>
+<tr><td>App nativa iOS/Android</td><td>Para 3 o 4 personas no compensa mantener dos apps.</td><td>Web app responsive.</td></tr>
+<tr><td>Backend propio en la Pi</td><td>Varias personas editan a la vez y necesitan ver los cambios en tiempo real.</td><td>Firebase como capa de datos.</td></tr>
+<tr><td>Registro con email y contraseña</td><td>Las personas que gestionan ya se conocen.</td><td>Acceso restringido por invitación.</td></tr>
+<tr><td>Notificaciones push</td><td>El problema era la información fragmentada, no la falta de avisos.</td><td>La propia fuente única.</td></tr>
+<tr><td>Integración con Google Calendar</td><td>Copiar la información a otro sitio reintroduce el problema original.</td><td>El mapa como única vista operativa.</td></tr>
+<tr><td>Panel de analítica</td><td>Todavía no hay volumen de uso que lo justifique.</td><td>Nada. Fase 2, si hace falta.</td></tr>
+</tbody>
+</table></div>
+<p class="quote">No es un SaaS. No es una app móvil. No es un sistema de reservas comercial. No es un panel de analítica.</p>
+</div>
+</section>
+<section class="row col">
+<h2 class="label">Resultado</h2>
+<div class="body">
+<div class="figures">
+<div class="fig"><b>1</b><span>única fuente de verdad, compartida y siempre al día</span></div>
+<div class="fig"><b>15</b><span>días de desarrollo del MVP</span></div>
+<div class="fig"><b>0</b><span>licencias y suscripciones</span></div>
+</div>
+<p>Antes, la información vivía repartida entre hoja de cálculo, plano impreso y rotulación en las puertas. Hoy vive en un solo lugar: quien gestiona introduce o modifica una vez, y los datos y las habitaciones se actualizan al momento para las 3 o 4 personas que coordinan la gestión.</p>
+<figure class="inbody"><button aria-label="Ampliar: resumen del día" class="js-zoom" type="button"><img alt="Resumen del día superpuesto al Mapa de la casa: el panel Divendres, 2 d'octubre con 14 alojados, 9 llegadas y 0 salidas y la lista de personas que llegan, junto al mapa con las habitaciones coloreadas por ocupación" loading="lazy" src="assets/dc/img/krooms/overlay.jpg"/></button><figcaption>El resumen del día sobre el mapa de la casa: quién se aloja, quién llega y quién se va, sin salir de la vista.</figcaption></figure>
+<h3>Lo que se aprende</h3>
+<ul>
+<li><b>La fuente única, primero.</b> Antes de añadir funcionalidades, cerrar la posibilidad de que existan dos versiones de la misma información.</li>
+<li><b>Abrir otra vía cuando un flujo no escala,</b> en lugar de pulirlo.</li>
+<li><b>Mirar cómo resuelve el problema el propio usuario:</b> el mapa cenital recoge el plano que ya existía en el Excel.</li>
+<li><b>Datos que ayuden a decidir:</b> lo que se necesita hoy, no todo lo que se puede medir.</li>
+</ul>
+
+</div>
+</section>
+<section class="next col">
+<a href="producto-pujobaixo-es.html">
+<span class="next__img"><img alt="Desde el interior de un coche, un conductor en una carretera de montaña y tres personas esperando en la parada; encima, la consulta de Supabase con 111 perfiles registrados, a 10 de noviembre de 2026" loading="lazy" src="assets/dc/img/pujobaixo/pb-consulta.jpg"/></span>
+<span class="next__t"><small>Siguiente<span>04 · Validation</span></small><strong>Entender para escalar.</strong><em>En Pujo Baixo <span aria-hidden="true">→</span></em></span>
+</a>
+</section>
     </div>
 
     <section class="case-cta reveal">
       <div class="container">
-        <span class="eyebrow">¿Seguimos hablando?</span>
-        <h2 style="margin-top: 0.75rem;">¿Tu equipo gestiona información crítica en cinco sitios distintos?</h2>
-        <p>Te cuento cómo encontraría la fuente única de verdad antes de diseñar ninguna pantalla.</p>
-        <a class="btn btn-primary" href="index-es.html#contacto">Hablemos</a>
+        <h2>¿Seguimos hablando?</h2>
+        <div class="dc-cta__acts">
+          <a class="btn btn-primary" href="https://calendly.com/dcbediciones/new-meeting?background_color=fafaf7&amp;text_color=111111&amp;primary_color=7a5f00" target="_blank" rel="noopener">Agendar 15 min</a>
+          <a class="btn btn-secondary" href="mailto:dcbediciones@gmail.com">Escríbeme</a>
+        </div>
       </div>
     </section>
-
-    <div class="container">
-      <nav class="case-nav" aria-label="Otros productos">
-        <a href="producto-pujobaixo-es.html">
-          <span class="case-nav__label">Anterior</span>
-          <span class="case-nav__title">← Pujobaixo</span>
-        </a>
-        <a class="case-nav__next" href="producto-pagopero-es.html">
-          <span class="case-nav__label">Siguiente</span>
-          <span class="case-nav__title">Pagopero →</span>
-        </a>
-      </nav>
-    </div>
   </main>
 
   <footer id="site-footer"></footer>

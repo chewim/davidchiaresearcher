@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#15130f" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
-  <title>Pagopero: se acabó perseguir a nadie por un Bizum · David Chia</title>
-  <meta name="description" content="Pagopero, una lista de pagos compartida diseñada y construida por David Chia: diseñada alrededor de una restricción (sin API pública de Bizum) y afinada con tests de usabilidad. En vivo en pagopero.com." />
+  <link rel="alternate" hreflang="en" href="producto-pagopero.html" />
+  <title>Pagopero · David Chia</title>
+  <meta name="description" content="Pagopero: una lista compartida de pagos para cobrar gastos de grupo por Bizum sin perseguir a nadie." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=51" />
+  <link rel="stylesheet" href="css/styles.css?v=53" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="product">
@@ -20,42 +22,59 @@
   <header id="site-header"></header>
 
   <main id="main">
-    <section class="case-hero case-hero--cover">
+    <section class="case-hero case-hero--cover dc-hero">
       <div class="container">
         <p class="breadcrumb">
           <a href="index-es.html#productos">Productos</a> <span aria-hidden="true">/</span> <span>Pagopero</span>
         </p>
-        <span class="case-hero__client reveal reveal--sm page-intro__eyebrow">Producto diseñado y construido con IA · Producto propio · Pagopero</span>
-        <h1 class="reveal-title page-intro__title">Pagopero: se acabó perseguir a nadie por un Bizum</h1>
+        <h1 class="reveal-title page-intro__title">No más perseguir a nadie por un Bizum.</h1>
+        <dl class="case-meta case-meta--rows dc-meta reveal">
+          <div>
+            <dt>Proyecto</dt>
+            <dd>Producto propio · 2026</dd>
+          </div>
+          <div>
+            <dt>Rol</dt>
+            <dd>Branding, diseño y desarrollo</dd>
+          </div>
+          <div>
+            <dt>Plataforma</dt>
+            <dd>Webapp móvil</dd>
+          </div>
+          <div>
+            <dt>Estado</dt>
+            <dd>Online en pagopero.com</dd>
+          </div>
+        </dl>
       </div>
     <section class="gallery reveal" aria-label="Galería: Pagopero">
       <div class="gallery__strip">
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: En la barra, en el momento de cobrar"><img src="assets/gallery/pp-uso-real.jpg" alt="Una mano sostiene un móvil en la barra de un bar con la lista de Pagopero abierta desde WhatsApp: Recuperado 8,40 € de 33,60 €" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: uso real en un bar"><img src="assets/dc/img/pagopero/uso-real.webp" alt="Una mano sostiene un móvil en la barra de un bar con la lista de Pagopero abierta desde WhatsApp: Recuperado 8,40 € de 33,60 €" loading="lazy" /></button>
           <figcaption><span class="shot__tag">En la vida real</span><b>En la barra, en el momento de cobrar</b><span>La lista abierta desde el enlace que llegó por WhatsApp.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Entra en pagopero.com"><img src="assets/gallery/pp-portada.jpg" alt="Portada de pagopero.com en el móvil: Hoy pago yo… pero no invito., Registro opcional, No tocamos tu dinero y Bugger corriendo con una moneda" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: la portada"><img src="assets/dc/img/pagopero/portada.jpg" alt="Portada de pagopero.com en el móvil: Hoy pago yo… pero no invito., Registro opcional, No tocamos tu dinero y Bugger corriendo con una moneda" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Quien adelanta</span><b>Entra en pagopero.com</b><span>La marca habla primero, y deja claro que no hace falta registrarse y que no toca tu dinero.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Guarda sus listas, si quiere"><img src="assets/gallery/pp-guardar.jpg" alt="Hoja Guarda tus listas: Sin cuenta, no podrás recuperar tus listas si borras los datos del navegador o pierdes la sesión. Continuar con Google y Ahora no" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: guarda tus listas"><img src="assets/dc/img/pagopero/guardar.jpg" alt="Hoja Guarda tus listas: Sin cuenta, no podrás recuperar tus listas si borras los datos del navegador o pierdes la sesión. Continuar con Google y Ahora no" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Quien adelanta</span><b>Guarda sus listas, si quiere</b><span>Con Google, sin contraseña ni SMS. «Ahora no» siempre está a mano: la cuenta es una mejora, no una obligación.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Sus listas, a salvo"><img src="assets/gallery/pp-cuenta-creada.jpg" alt="Pantalla Tus listas están guardadas, con Bugger sujetando un candado: Tendrás tus listas siempre a mano y no se te pasará nadie" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: tus listas están guardadas"><img src="assets/dc/img/pagopero/cuenta-creada.jpg" alt="Pantalla Tus listas están guardadas, con Bugger sujetando un candado: Tendrás tus listas siempre a mano y no se te pasará nadie" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Quien adelanta</span><b>Sus listas, a salvo</b><span>Al volver de Google, Bugger con el candado lo confirma: «Tendrás tus listas siempre a mano y no se te pasará nadie.»</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Todas sus listas, en un sitio"><img src="assets/gallery/pp-mis-gastos.jpg" alt="Mis listas: En total te deben 42,00 €, 2 de 4 listas, con Cena del viernes y Taxi al aeropuerto por cobrar y Cañas del sábado y Compra del piso saldadas" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: mis listas"><img src="assets/dc/img/pagopero/mis-gastos.jpg" alt="Mis listas: En total te deben 42,00 €, 2 de 4 listas, con Cena del viernes y Taxi al aeropuerto por cobrar y Cañas del sábado y Compra del piso saldadas" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Quien adelanta</span><b>Todas sus listas, en un sitio</b><span>«En total te deben» suma lo pendiente, y cada lista saldada lleva su premio. Desde cualquier móvil.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Todo saldado"><img src="assets/gallery/pp-saldado.jpg" alt="Hoja de celebración con la mascota entre monedas: Esta vez pagaste, pero no invitaste. Cuenta saldada" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: todo saldado"><img src="assets/dc/img/pagopero/saldado.jpg" alt="Hoja de celebración con la mascota entre monedas: Esta vez pagaste, pero no invitaste. Cuenta saldada" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Quien adelanta</span><b>Todo saldado</b><span>«Esta vez pagaste, pero no invitaste.» El chiste se ríe de la situación, nunca de una persona.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: La lista, cerrada"><img src="assets/gallery/pp-saldada.jpg" alt="Lista saldada: ¡Todo saldado! Ana, Pablo y Luis han pagado. Recuperado 43,50 €, con el botón Compartir la lista" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Ampliar: lista saldada"><img src="assets/dc/img/pagopero/saldada.jpg" alt="Lista saldada: ¡Todo saldado! Ana, Pablo y Luis han pagado. Recuperado 43,50 €, con el botón Compartir la lista" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Quien adelanta</span><b>La lista, cerrada</b><span>«¡Todo saldado!» y lo recuperado, a la vista. «Compartir la lista» manda al grupo el mensaje de cierre.</span></figcaption>
         </figure>
       </div>
@@ -64,128 +83,129 @@
         <button type="button" class="gallery__btn" data-dir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </section>
-      <div class="container">
-        <p class="case-hero__desc reveal page-intro__desc">Cuando alguien paga por adelantado por un grupo, el seguimiento vive en mensajes de WhatsApp que se pierden y se quedan desactualizados. Pagopero lo convierte en una lista compartida siempre al día, sin tocar el dinero.</p>
-
-        <div class="case-project reveal page-intro__meta">
-          <p class="case-project__lead">Una lista de pagos compartida para quien paga por adelantado: diseñada alrededor de una restricción, afinada con tests de usabilidad y en vivo desde octubre de 2026.</p>
-          <ul class="case-stats">
-            <li>
-              <span class="case-stats__num">3 <small>pasos</small></span>
-              <span class="case-stats__label">para crear una lista y compartirla</span>
-            </li>
-            <li>
-              <span class="case-stats__num">0 <small>cuentas</small></span>
-              <span class="case-stats__label">necesita quien paga su parte</span>
-            </li>
-            <li>
-              <span class="case-stats__num">0 € <small>gestionados</small></span>
-              <span class="case-stats__label">el pago se hace por Bizum, fuera de la app</span>
-            </li>
-          </ul>
-        </div>
-
-        <dl class="case-meta case-meta--rows reveal">
-          <div>
-            <dt>Rol</dt>
-            <dd>Branding, diseño y desarrollo</dd>
-          </div>
-          <div>
-            <dt>Año</dt>
-            <dd>2026</dd>
-          </div>
-          <div>
-            <dt>Estado</dt>
-            <dd><a href="https://pagopero.com" target="_blank" rel="noopener">En vivo en pagopero.com</a></dd>
-          </div>
-          <div>
-            <dt>Plataforma</dt>
-            <dd>Web app móvil</dd>
-          </div>
-        </dl>
-      </div>
     </section>
 
-    <div class="container">
-      <div class="case-content" style="max-width: 68ch; margin-inline: auto; padding-block: var(--space-6);">
-        <section class="case-section">
-          <h2><span class="case-section__num">01</span> La restricción que lo marcó todo</h2>
-          <p>Bizum no ofrece una API pública para particulares, así que la app no puede cobrar ni verificar pagos. En lugar de pelearse con eso, el producto se diseñó alrededor de la confirmación humana y de dos personas con necesidades distintas en el mismo momento:</p>
-          <ul>
-            <li><strong>Quien ha adelantado el pago</strong> quiere cerrar la cuenta sin perseguir a nadie.</li>
-            <li><strong>Quien debe</strong> quiere ver su parte y el número de Bizum, y pagar fuera de la app.</li>
-          </ul>
-        </section>
-        <section class="case-section">
-          <h2><span class="case-section__num">02</span> La decisión</h2>
-          <p>Pagopero no gestiona pagos. Gestiona la lista que ahora mismo está perdida en WhatsApp. El mensaje es la puerta de entrada y la lista es la fuente actualizada, así que un único enlace de grupo lo resuelve todo: se comparte una vez, y recordar a alguien es reenviar ese mismo enlace, sin señalar a nadie.</p>
-          <div class="fig-pair fig-pair--r45">
-            <figure class="shot">
-              <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Compartir"><img src="assets/figs/pp-compartir.jpg" alt="Pantalla de compartir con el mensaje preparado, el número de Bizum y el enlace a la lista" loading="lazy" /></button>
-              <figcaption><span class="shot__tag">Compartir</span><span>Un mensaje con el importe, el número de Bizum y el enlace.</span></figcaption>
-            </figure>
-            <figure class="shot">
-              <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Llega al grupo"><img src="assets/figs/pp-whatsapp.jpg" alt="El mensaje de Pagopero llegando a un chat de grupo de WhatsApp" loading="lazy" /></button>
-              <figcaption><span class="shot__tag">Llega al grupo</span><span>Nadie descarga nada: el enlace abre la lista.</span></figcaption>
-            </figure>
-          </div>
-        </section>
-        <section class="case-section">
-          <h2><span class="case-section__num">03</span> Qué cambiaron los tests de usabilidad</h2>
-          <ul>
-            <li><strong>Un mensaje que no exige:</strong> se recortó a lo esencial (concepto, importe, número de Bizum y enlace) y se quitó la invitación a usar Pagopero, porque la lista ya la muestra.</li>
-            <li><strong>Registro tardío y solo para quien cobra:</strong> guardar las listas con Google es una opción, nunca una obligación, y quien paga no se registra nunca.</li>
-            <li><strong>Humor con cuidado:</strong> la mascota tiene personalidad, pero nunca se pone roja junto al nombre de alguien que aún no ha pagado.</li>
-          </ul>
-        </section>
-        <section class="case-section">
-          <h2><span class="case-section__num">04</span> Lo que decidí no construir</h2>
-          <ul>
-            <li><strong>Pagos dentro de la app:</strong> sin API pública añadiría riesgo y prometería algo que no puede cumplir.</li>
-            <li><strong>Teléfonos o emails de los participantes:</strong> para el MVP bastan los nombres; pedir más añade fricción sin resolver el problema principal.</li>
-            <li><strong>Cuentas para quien paga:</strong> abrir un enlace tiene que ser suficiente.</li>
-          </ul>
-        </section>
-        <section class="case-section">
-          <h2><span class="case-section__num">05</span> Resultado</h2>
-          <p>Pagopero está en vivo desde el 28 de octubre de 2026. La activación, la tasa de pago, el tiempo hasta el pago y el uso recurrente se miden con analítica propia respetuosa con la privacidad, y con Mixpanel solo con consentimiento.</p>
-          <div class="fig-pair fig-pair--r45">
-            <figure class="shot">
-              <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Quien paga"><img src="assets/figs/pp-lista.jpg" alt="La lista compartida con el número de Bizum, el importe recuperado y quién ha pagado" loading="lazy" /></button>
-              <figcaption><span class="shot__tag">Quien paga</span><span>Su parte, el número de Bizum y quién ha pagado ya.</span></figcaption>
-            </figure>
-            <figure class="shot">
-              <button type="button" class="shot__media js-zoom" aria-label="Ampliar: Todo saldado"><img src="assets/figs/pp-saldada.jpg" alt="La pantalla de todo saldado con el importe recuperado y todos marcados" loading="lazy" /></button>
-              <figcaption><span class="shot__tag">Todo saldado</span><span>El importe recuperado, bien a la vista.</span></figcaption>
-            </figure>
-          </div>
-          <p class="callout"><strong>Lo que aprendí:</strong> una restricción que no puedes quitar es un brief de diseño. Aceptar que la app nunca vería el dinero hizo el producto más simple, más fiable y más rápido de lanzar.</p>
-        </section>
-      </div>
+    <div class="dc dc--pagopero">
+<section class="intro col">
+<p class="lead">Cuando alguien adelanta dinero en un grupo, utiliza WhatsApp para comunicar cuánto debe cada persona y llevar el seguimiento de los pagos. Pero los mensajes se pierden y las listas quedan desactualizadas.</p>
+<div class="text">
+<p>Pagopero crea una lista compartida de pagos que siempre está actualizada. Introduces el importe y los nombres, Pagopero calcula cuánto debe cada uno y genera un enlace con un mensaje listo para enviar, con el número de Bizum.</p>
+<p>La referencia conceptual fue WeTransfer: crear, enviar y listo, sin registro para usarlo.</p>
+</div>
+</section>
+<section class="row col">
+<h2 class="label">El reto</h2>
+<div class="body">
+<p>Hay dos personas con necesidades distintas en el mismo momento:</p>
+<ul>
+<li><b>Quien adelanta</b> pagó la cuenta compartida y quiere dejarla cerrada sin perseguir a nadie.</li>
+<li><b>Quien consulta</b> recibe el enlace, ve cuánto le toca y a qué Bizum, y paga fuera de la app.</li>
+</ul>
+<p>Y una restricción que lo condiciona todo: Bizum no ofrece API pública para particulares. La app no puede cobrar ni verificar pagos, así que se diseñó sobre la confirmación humana.</p>
+</div>
+</section>
+<div class="media cols-2">
+<figure><button aria-label="Ampliar: vista de quien paga" class="js-zoom" type="button"><img alt="Vista de quien paga: lista compartida con Bizum y estados" loading="lazy" src="assets/dc/img/pagopero/lista.jpg"/></button><span class="cap">Quien paga: solo lectura</span></figure>
+<figure><button aria-label="Ampliar: vista de quien adelanta" class="js-zoom" type="button"><img alt="Vista de quien adelanta: seguimiento con casillas" loading="lazy" src="assets/dc/img/pagopero/seguimiento.jpg"/></button><span class="cap">Quien adelanta: marca y recuerda</span></figure>
+</div>
+<section class="row col">
+<h2 class="label">La decisión más importante</h2>
+<div class="body">
+<p class="quote">Pagopero no gestiona los pagos. Gestiona la lista que ahora tienes perdida en WhatsApp.</p>
+<p>No se actualizan los mensajes de WhatsApp cada vez que alguien paga. El mensaje es la puerta de entrada y la lista es la fuente de información actualizada. Así no se duplica el trabajo.</p>
+<p>Por eso todo gira alrededor de un único enlace de grupo: quien cobra lo comparte una vez, y el recordatorio es reenviar ese mismo enlace, sin señalar a nadie.</p>
+</div>
+</section>
+<div class="media is-narrow cols-2">
+<figure><button aria-label="Ampliar: paso 1" class="js-zoom" type="button"><img alt="Paso 1, ¿Qué has pagado?: emoji, concepto Cena del viernes, total 58,00 €, tu nombre David y tu número de Bizum" loading="lazy" src="assets/dc/img/pagopero/nuevo.jpg"/></button><span class="cap">1 · Qué has pagado</span></figure>
+<figure><button aria-label="Ampliar: paso 2" class="js-zoom" type="button"><img alt="Paso 2, ¿Quién debe?: Tú, Luis, Pablo y Ana, a 14,50 € por persona" loading="lazy" src="assets/dc/img/pagopero/participantes.jpg"/></button><span class="cap">2 · Quién debe</span></figure>
+<figure><button aria-label="Ampliar: paso 3" class="js-zoom" type="button"><img alt="Paso 3, Comparte el mensaje" loading="lazy" src="assets/dc/img/pagopero/compartir.jpg"/></button><span class="cap">3 · Comparte el mensaje</span></figure>
+<figure><button aria-label="Ampliar: el mensaje en el grupo" class="js-zoom" type="button"><img alt="Chat de WhatsApp del grupo Cena del viernes con el mensaje de Pagopero: son 14,50 € cada uno, Bizum al 612 345 678 y el enlace a la lista" loading="lazy" src="assets/dc/img/pagopero/whatsapp.jpg"/></button><span class="cap">4 · Llega al grupo</span></figure>
+</div>
+<section class="row col">
+<h2 class="label">Crear y compartir</h2>
+<div class="body">
+<p>Qué has pagado, quién debe y compartir: el mensaje sale por WhatsApp, Telegram o donde quieras, y nadie descarga nada. Para el MVP solo hacen falta nombres, importe y un enlace: pedir teléfonos o correos añade fricción sin resolver el problema principal.</p>
+<p>Pagopero hace las cuentas a partes iguales, y una persona puede pagar por sus acompañantes en una sola cifra («María +3»).</p>
+</div>
+</section>
+<section class="row col">
+<h2 class="label">Decisiones clave</h2>
+<div class="body">
+<p>Cinco decisiones explican cómo se comporta Pagopero, más allá de las pantallas.</p>
+</div>
+</section>
+<section class="row col">
+<div class="body">
+<h3>Registro tarde, y solo para quien cobra</h3>
+<p>Quien paga nunca se registra. Quien cobra puede guardar sus listas con Google para gestionarlas desde cualquier móvil, pero nunca es obligatorio. Sin contraseña ni SMS.</p>
+</div>
+</section>
+<section class="row col">
+<div class="body">
+<h3>Un mensaje que no reclama</h3>
+<p>Tras las pruebas de usabilidad, el mensaje se acortó a lo esencial: «{Concepto}: son {importe} cada uno. / Bizum al {número} / La lista está aquí 👉 {enlace}». Se quitó la invitación a usar Pagopero: era redundante, porque quien abre el enlace ya ve «Crea tu lista en Pagopero» en la propia lista.</p>
+</div>
+</section>
+<section class="row col">
+<div class="body">
+<h3>Los datos, siempre de la red</h3>
+<p>Se abre desde un enlace sin instalar nada. Solo la interfaz va en caché; importes y estados se piden siempre a la red, para que nadie vea una cifra desactualizada.</p>
+</div>
+</section>
+<section class="row col">
+<div class="body">
+<h3>Humor con cuidado</h3>
+<p>La marca es desenfadada y la mascota tiene personalidad, pero la pantalla de quien paga es amable y la mascota no se pone en rojo junto a su nombre. Cuando todo está saldado: «Esta vez pagaste, pero no invitaste.»</p>
+</div>
+</section>
+<section class="row col">
+<div class="body">
+<h3>Medir sin invadir</h3>
+<p>La medición propia cuenta todas las listas sin datos personales: listas por día, cuántas se saldan, el tiempo hasta el primer pago y, sobre todo, si quien cobra vuelve. Mixpanel explica cómo se usa (pantallas, errores, dónde se abandona), pero solo con consentimiento.</p>
+<p>El aviso es propio, con «No» y «Sí, vale» del mismo peso, y sin aceptar no se descarga nada. En la portada espera a que termine la entrada para no tapar el primer vistazo.</p>
+<div class="duo">
+<figure><button aria-label="Ampliar: aviso de medición" class="js-zoom" type="button"><img alt="Portada de Pagopero con el aviso de medición: Usamos Mixpanel para ver qué falla y mejorar la web… ¿Nos dejas? con los botones No y Sí, vale" loading="lazy" src="assets/dc/img/pagopero/cookies.jpg"/></button><figcaption>El aviso, con «No» y «Sí, vale» del mismo peso.</figcaption></figure>
+<figure><button aria-label="Ampliar: grabación de Mixpanel" class="js-zoom" type="button"><img alt="Grabación de una sesión en Mixpanel: la pantalla de seguimiento con todos los textos enmascarados con asteriscos y, al lado, la lista de eventos" loading="lazy" src="assets/dc/img/pagopero/mixpanel.webp"/></button><figcaption>Lo que ve Mixpanel: la sesión, con todo el texto enmascarado.</figcaption></figure>
+</div>
+</div>
+</section>
+<section class="row col">
+<h2 class="label">Resultado</h2>
+<div class="body">
+<div class="figures">
+<div class="fig"><b>3</b><span>pasos para crear una lista y compartirla</span></div>
+<div class="fig"><b>0</b><span>cuentas que necesita quien paga</span></div>
+<div class="fig"><b>0 €</b><span>pasan por Pagopero: el pago es por Bizum</span></div>
+</div>
+<p>Pagopero está online desde el 28 de octubre de 2026. Las pruebas de usabilidad con personas reales cambiaron decisiones concretas, como la entrada a «Mis listas» sin cuenta y la longitud del mensaje.</p>
+<p>Ahora se mide la activación, la tasa de pago, el tiempo hasta pagar y la repetición, con medición propia y Mixpanel con consentimiento.</p>
+<figure class="video">
+<video aria-label="Anuncio de Pagopero, 42 segundos" controls="" playsinline="" poster="assets/dc/img/pagopero/anuncio-miniatura.jpg" preload="none">
+<source src="assets/dc/video/pagopero-anuncio.mp4" type="video/mp4"/>
+</video>
+<figcaption>El anuncio · 42 s</figcaption>
+</figure>
+<a class="cta" href="https://www.pagopero.com" rel="noopener" target="_blank">Ver producto online ↗</a>
+</div>
+</section>
+<section class="next col">
+<a href="producto-k-rooms-es.html">
+<span class="next__img"><img alt="Una persona consulta en el móvil el Mapa de la casa de K Rooms, en una mesa junto a un cuaderno con la lista de recepción" loading="lazy" src="assets/dc/img/krooms/uso-real.webp" style="object-position:60% 50%"/></span>
+<span class="next__t"><small>Siguiente<span>01 · Strategy</span></small><strong>Transformo complejidad en experiencias intuitivas.</strong><em>En K Rooms <span aria-hidden="true">→</span></em></span>
+</a>
+</section>
     </div>
 
     <section class="case-cta reveal">
       <div class="container">
-        <span class="eyebrow">¿Seguimos hablando?</span>
-        <h2 style="margin-top: 0.75rem;">¿Hay una restricción en tu producto que todo el mundo intenta esquivar?</h2>
-        <p>Te cuento cómo la convertiría en el centro del diseño en lugar de en un parche.</p>
-        <a class="btn btn-primary" href="index-es.html#contacto">Hablemos</a>
-        <a class="btn btn-secondary" href="https://pagopero.com" target="_blank" rel="noopener">Ver el producto en vivo ↗</a>
+        <h2>¿Seguimos hablando?</h2>
+        <div class="dc-cta__acts">
+          <a class="btn btn-primary" href="https://calendly.com/dcbediciones/new-meeting?background_color=fafaf7&amp;text_color=111111&amp;primary_color=7a5f00" target="_blank" rel="noopener">Agendar 15 min</a>
+          <a class="btn btn-secondary" href="mailto:dcbediciones@gmail.com">Escríbeme</a>
+        </div>
       </div>
     </section>
-
-    <div class="container">
-      <nav class="case-nav" aria-label="Otros productos">
-        <a href="producto-k-rooms-es.html">
-          <span class="case-nav__label">Anterior</span>
-          <span class="case-nav__title">← K Rooms</span>
-        </a>
-        <a class="case-nav__next" href="index-es.html#productos">
-          <span class="case-nav__label">Volver a</span>
-          <span class="case-nav__title">Todos los productos →</span>
-        </a>
-      </nav>
-    </div>
   </main>
 
   <footer id="site-footer"></footer>
