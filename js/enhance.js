@@ -85,6 +85,34 @@
 
     el.dataset.split = "1";
     el.classList.add("is-split");
+    applyGlow(el);
+  }
+
+  // One glowing word per screen (data-glow on the title), like the banner's "builder"
+  function applyGlow(el) {
+    const word = el.dataset.glow;
+    if (!word) return;
+    const re = new RegExp("(^|\\s)(" + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?=[\\s.,;:!?]|$)", "i");
+    const inners = el.querySelectorAll(".reveal-line-inner");
+    for (const inner of inners) {
+      const m = inner.textContent.match(re);
+      if (!m) continue;
+      const i = m.index + m[1].length;
+      const txt = inner.textContent;
+      inner.textContent = "";
+      inner.append(txt.slice(0, i));
+      const s = document.createElement("span");
+      s.className = "glow-word";
+      s.textContent = txt.slice(i, i + m[2].length);
+      inner.append(s, txt.slice(i + m[2].length));
+      break;
+    }
+    // the line masks clip the glow during the reveal; let it breathe afterwards
+    const unclip = () => setTimeout(() => el.classList.add("is-revealed"), 1300);
+    if (el.classList.contains("is-visible") || prefersReducedMotion) unclip();
+    else new MutationObserver((list, obs) => {
+      if (el.classList.contains("is-visible")) { obs.disconnect(); unclip(); }
+    }).observe(el, { attributes: true, attributeFilter: ["class"] });
   }
 
   /* Structural groups: rather than hand-tagging every paragraph, card and
@@ -191,6 +219,216 @@
         visible && !document.hidden ? start() : stop();
       }, { threshold: 0.4 }).observe(list);
       document.addEventListener("visibilitychange", () => { document.hidden ? stop() : visible && start(); });
+    } else start();
+  }
+
+  // Hero — isometric "blueprint city": research draws the plot, then a block is built and lights up
+  function initHeroCity() {
+    const hero = document.querySelector(".hero");
+    if (!hero || hero.querySelector(".hero__mesh")) return;
+    const canvas = document.createElement("canvas");
+    canvas.className = "hero__mesh hero__city";
+    canvas.setAttribute("aria-hidden", "true");
+    hero.prepend(canvas);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const LINE = "rgba(242, 240, 232, 0.085)";
+    const GROUND = "rgba(242, 240, 232, 0.025)";
+    const F_TOP = "#16140f", F_L = "#12100c", F_R = "#0f0d0a";
+    let w = 0, h = 0, TW = 46, ox = 0, oy = 0, UH = 15;
+    let items = [], plots = [], raf = 0, running = false, last = 0;
+    let cycle = { plot: 0, t0: 0 };
+
+    // seeded random so the city doesn't reshuffle on every resize
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    const iso = (i, j) => [ox + (i - j) * TW / 2, oy + (i + j) * TW / 4];
+
+    function build() {
+      seed = 7;
+      items = []; plots = [];
+      const span = Math.ceil((w + h * 2) / TW) + 4;
+      // focal point on screen (where the product "appears")
+      const fx = w < 720 ? w * 0.86 : w < 1200 ? w * 0.84 : w * 0.74, fy = w < 720 ? 175 : h * 0.4;
+      const cells = [];
+      for (let j = -span; j < span; j++) for (let i = -span; i < span; i++) {
+        const [x, y] = iso(i + 0.5, j + 0.5);
+        if (x < -TW || x > w + TW || y < -TW * 2 || y > h + TW * 2) continue;
+        cells.push({ i, j, x, y, d: Math.hypot(x - fx, (y - fy) * 1.6) });
+      }
+      // reserve three empty plots near the focal point for the build cycle
+      cells.sort((a, b) => a.d - b.d);
+      const reserved = new Set();
+      for (const c of cells) {
+        if (plots.length >= 3) break;
+        const k = c.i + "," + c.j;
+        const clash = reserved.has(k) || plots.some((p) => Math.abs(p.i - c.i) + Math.abs(p.j - c.j) < 4);
+        if (!clash) {
+          plots.push({ i: c.i, j: c.j, hgt: [4, 5, 3][plots.length] });
+          // keep the cells in front clear so the new block is never hidden
+          [[0, 0], [1, 0], [0, 1], [1, 1], [2, 1], [1, 2], [2, 2]].forEach(([a, b]) => reserved.add((c.i + a) + "," + (c.j + b)));
+        }
+      }
+      for (const c of cells) {
+        const k = c.i + "," + c.j;
+        if (reserved.has(k)) continue;
+        const r = rnd();
+        if (r < 0.34) items.push({ t: "box", i: c.i, j: c.j, hgt: 1 + Math.floor(rnd() * rnd() * 4), win: rnd() < 0.05 });
+        else if (r < 0.41) items.push({ t: "house", i: c.i, j: c.j, hgt: 1 });
+        else if (r < 0.48) items.push({ t: "tree", i: c.i, j: c.j });
+      }
+    }
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      TW = w < 600 ? 44 : 62; UH = TW * 0.34;
+      ox = w * 0.5; oy = -h * 0.35;
+      build();
+    }
+
+    function poly(pts, fill, stroke) {
+      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.stroke(); }
+    }
+    const up = (p, z) => [p[0], p[1] - z];
+
+    function corners(i, j, m) {
+      return { N: iso(i + m, j + m), E: iso(i + 1 - m, j + m), S: iso(i + 1 - m, j + 1 - m), W: iso(i + m, j + 1 - m) };
+    }
+
+    function drawBox(it, z, stroke, faces, glow) {
+      const { N, E, S, W } = corners(it.i, it.j, 0.1);
+      const Nz = up(N, z), Ez = up(E, z), Sz = up(S, z), Wz = up(W, z);
+      if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = 18; }
+      poly([W, S, Sz, Wz], faces[1], stroke);
+      poly([S, E, Ez, Sz], faces[2], stroke);
+      poly([Nz, Ez, Sz, Wz], faces[0], stroke);
+      ctx.shadowBlur = 0;
+      if (it.win && z > UH * 1.5) {             // a few buildings with windows, like the banner
+        ctx.strokeStyle = stroke;
+        for (let a = 0; a < 3; a++) for (let b = 0; b < Math.floor(z / UH) - 1; b++) {
+          const t0 = 0.2 + a * 0.22, zz = UH * (b + 0.6);
+          const p = [S[0] + (E[0] - S[0]) * t0, S[1] + (E[1] - S[1]) * t0 - zz];
+          const q = [S[0] + (E[0] - S[0]) * (t0 + 0.14), S[1] + (E[1] - S[1]) * (t0 + 0.14) - zz];
+          poly([p, q, up(q, UH * 0.45), up(p, UH * 0.45)], null, stroke);
+        }
+      }
+    }
+
+    function drawHouse(it) {
+      const { N, E, S, W } = corners(it.i, it.j, 0.16);
+      const z = UH * 1.1, rz = UH * 0.9;
+      const Ez = up(E, z), Sz = up(S, z), Wz = up(W, z), Nz = up(N, z);
+      const A = up([(Nz[0] + Wz[0]) / 2, (Nz[1] + Wz[1]) / 2], rz);
+      const B = up([(Ez[0] + Sz[0]) / 2, (Ez[1] + Sz[1]) / 2], rz);
+      poly([W, S, Sz, Wz], F_L, LINE);
+      poly([S, E, Ez, Sz], F_R, LINE);
+      poly([Nz, Ez, B, A], F_TOP, LINE);
+      poly([Wz, Sz, B, A], F_TOP, LINE);
+      poly([Sz, Ez, B], F_R, LINE);
+    }
+
+    function drawTree(it) {
+      const [x, y] = iso(it.i + 0.5, it.j + 0.5);
+      const th = TW * 0.5, tw = TW * 0.11;
+      poly([[x - tw, y], [x + tw, y], [x, y - th]], F_L, LINE);
+    }
+
+    function drawGround() {
+      ctx.strokeStyle = GROUND; ctx.beginPath();
+      const span = Math.ceil((w + h * 2) / TW) + 4;
+      for (let k = -span; k <= span; k++) {
+        const a = iso(k, -span), b = iso(k, span); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+        const c = iso(-span, k), d = iso(span, k); ctx.moveTo(c[0], c[1]); ctx.lineTo(d[0], d[1]);
+      }
+      ctx.stroke();
+    }
+
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const PLAN = 1400, RISE = 1600, HOLD = 2600, FADE = 900, CYCLE = PLAN + RISE + HOLD + FADE;
+
+    function frame(now) {
+      if (!running) return;
+      raf = requestAnimationFrame(frame);
+      if (now - last < 33) return;                  // ~30fps is plenty for this
+      last = now;
+      render(now);
+    }
+
+    function render(now) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineWidth = 1;
+      drawGround();
+      let t = reduce ? PLAN + RISE + 200 : now - cycle.t0;
+      if (!reduce && t > CYCLE) { cycle.plot = (cycle.plot + 1) % plots.length; cycle.t0 = now; t = 0; }
+      const plot = plots[cycle.plot];
+      // built plots that are not active stay as normal buildings
+      const scene = items.slice();
+      plots.forEach((p, k) => { if (k !== cycle.plot) scene.push({ t: "box", i: p.i, j: p.j, hgt: p.hgt, done: true }); });
+      if (plot) scene.push({ t: "active", i: plot.i, j: plot.j, hgt: plot.hgt });
+      scene.sort((a, b) => (a.i + a.j) - (b.i + b.j) || a.i - b.i);
+      for (const it of scene) {
+        if (it.t === "box") drawBox(it, it.hgt * UH, LINE, [F_TOP, F_L, F_R]);
+        else if (it.t === "house") drawHouse(it);
+        else if (it.t === "tree") drawTree(it);
+        else drawActive(it, t);
+      }
+    }
+
+    function drawActive(it, t) {
+      const { N, E, S, W } = corners(it.i, it.j, 0.1);
+      const H = it.hgt * UH;
+      const plan = clamp01(t / PLAN);
+      const rise = ease(clamp01((t - PLAN) / RISE));
+      const fade = clamp01((t - PLAN - RISE - HOLD) / FADE);
+      const lit = (1 - fade);
+      // 1 · the plot gets drawn (research = plan): dashed footprint + vertical guides
+      ctx.save();
+      ctx.setLineDash([3, 4]);
+      ctx.strokeStyle = `rgba(240, 210, 122, ${0.55 * plan * lit + 0.12})`;
+      poly([N, E, S, W], null, ctx.strokeStyle);
+      if (rise < 1) {
+        const gh = H * 1.8 * plan;
+        [W, S, E].forEach((p) => { ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0], p[1] - gh); ctx.stroke(); });
+      }
+      ctx.restore();
+      // 2 · the block is built and lights up
+      if (rise > 0) {
+        const a = 0.25 + 0.75 * lit;
+        const edge = `rgba(255, 226, 150, ${0.12 + 0.78 * lit})`;
+        const faces = [`rgba(70, 58, 28, ${a})`, `rgba(48, 40, 20, ${a})`, `rgba(38, 32, 16, ${a})`];
+        drawBox(it, H * rise, edge, lit > 0.05 ? faces : [F_TOP, F_L, F_R], lit > 0.2 ? `rgba(255, 205, 100, ${0.6 * lit})` : null);
+        // 3 · dashed ring on top, like the construction circles in the banner
+        if (rise > 0.98 && lit > 0) {
+          const top = up(iso(it.i + 0.5, it.j + 0.5), H);
+          ctx.save(); ctx.setLineDash([2, 4]);
+          ctx.strokeStyle = `rgba(240, 210, 122, ${0.45 * lit})`;
+          ctx.beginPath(); ctx.arc(top[0], top[1], TW * 0.62, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
+
+    function start() { if (running || reduce) return; running = true; cycle.t0 = performance.now(); raf = requestAnimationFrame(frame); }
+    function stop() { running = false; cancelAnimationFrame(raf); }
+
+    resize();
+    render(performance.now());
+    window.addEventListener("resize", () => { resize(); render(performance.now()); });
+    if (reduce) return;
+    if ("IntersectionObserver" in window) {
+      let vis = false;
+      new IntersectionObserver((e) => { vis = e[0].isIntersecting; vis && !document.hidden ? start() : stop(); }).observe(hero);
+      document.addEventListener("visibilitychange", () => (document.hidden ? stop() : vis && start()));
     } else start();
   }
 
@@ -344,7 +582,7 @@
       }
 
       // lit vertices (fading)
-      ctx.shadowColor = "rgba(240,210,122, 0.9)";
+      ctx.shadowColor = "rgba(240, 210, 122, 0.9)";
       for (const [k, tl] of lit) {
         const [r, c] = k.split(",").map(Number);
         const age = (now - tl) / 1800;
@@ -365,7 +603,7 @@
         const x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k;
         const f = fade(a);
         const grad = ctx.createLinearGradient(a[0], a[1], x, y);
-        grad.addColorStop(0, "rgba(240,210,122, 0)");
+        grad.addColorStop(0, "rgba(240, 210, 122, 0)");
         grad.addColorStop(1, `rgba(170, 238, 205, ${(0.7 * f).toFixed(3)})`);
         ctx.shadowBlur = 0;
         ctx.strokeStyle = grad;
@@ -375,7 +613,7 @@
         ctx.lineTo(x, y);
         ctx.stroke();
         ctx.shadowBlur = 12;
-        ctx.fillStyle = `rgba(252,238,196, ${(0.95 * f).toFixed(3)})`;
+        ctx.fillStyle = `rgba(252, 238, 196, ${(0.95 * f).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(x, y, 2.1, 0, Math.PI * 2);
         ctx.fill();
@@ -389,8 +627,8 @@
       let top = fp[1] - lineH;
       if (laurelBox && fp[0] > laurelBox.l && fp[0] < laurelBox.r) top = Math.max(top, Math.min(fp[1] - 24, laurelBox.b));
       const beam = ctx.createLinearGradient(0, fp[1], 0, top);
-      beam.addColorStop(0, `rgba(246,222,150, ${(0.45 + 0.4 * flash).toFixed(3)})`);
-      beam.addColorStop(1, "rgba(246,222,150, 0)");
+      beam.addColorStop(0, `rgba(246, 222, 150, ${(0.45 + 0.4 * flash).toFixed(3)})`);
+      beam.addColorStop(1, "rgba(246, 222, 150, 0)");
       ctx.shadowBlur = 0;
       ctx.strokeStyle = beam;
       ctx.beginPath();
@@ -399,14 +637,14 @@
       ctx.stroke();
       // halo + core
       const halo = ctx.createRadialGradient(fp[0], fp[1], 0, fp[0], fp[1], 26 + 18 * flash);
-      halo.addColorStop(0, `rgba(240,210,122, ${(0.22 + 0.35 * flash).toFixed(3)})`);
-      halo.addColorStop(1, "rgba(240,210,122, 0)");
+      halo.addColorStop(0, `rgba(240, 210, 122, ${(0.22 + 0.35 * flash).toFixed(3)})`);
+      halo.addColorStop(1, "rgba(240, 210, 122, 0)");
       ctx.fillStyle = halo;
       ctx.beginPath();
       ctx.arc(fp[0], fp[1], 26 + 18 * flash, 0, Math.PI * 2);
       ctx.fill();
       ctx.shadowBlur = 14;
-      ctx.fillStyle = "rgba(250,240,208, 0.95)";
+      ctx.fillStyle = "rgba(250, 240, 208, 0.95)";
       ctx.beginPath();
       ctx.arc(fp[0], fp[1], 2.6 + 1.4 * flash, 0, Math.PI * 2);
       ctx.fill();
@@ -808,7 +1046,7 @@
   }
 
   initMediaFrames();
-  initHeroMesh();
+  initHeroCity();
   initSteps();
   initGalleries();
   initParallaxWall();
