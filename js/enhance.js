@@ -728,6 +728,31 @@
     update();
   }
 
+  /* Scroll gallery: the shots stay in warm monochrome and light up in colour while they cross the middle of the screen */
+  function initWallLight() {
+    const wall = document.querySelector(".parallax-wall");
+    const imgs = wall ? Array.from(wall.querySelectorAll(".parallax-wall__col img")) : [];
+    if (!imgs.length) return;
+    let on = null, tick = false, visible = false;
+    function update() {
+      tick = false;
+      const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+      let best = null, bd = Infinity;
+      imgs.forEach((im) => {
+        const r = im.getBoundingClientRect();
+        const d = Math.hypot((r.left + r.width / 2 - cx) * 0.6, r.top + r.height / 2 - cy);
+        if (d < bd) { bd = d; best = im; }
+      });
+      if (best !== on) { if (on) on.classList.remove("is-lit"); if (best) best.classList.add("is-lit"); on = best; }
+    }
+    const onScroll = () => { if (visible && !tick) { tick = true; requestAnimationFrame(update); } };
+    if ("IntersectionObserver" in window) new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) update(); }).observe(wall);
+    else visible = true;
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+  }
+
+
   function initHeroMesh() {
     const hero = document.querySelector(".hero");
     if (!hero || hero.querySelector(".hero__mesh")) return;
@@ -1360,6 +1385,7 @@
   initHeroCity();
   initSteps();
   initHow();
+  initWallLight();
   initAwards();
   initGalleries();
   initParallaxWall();
