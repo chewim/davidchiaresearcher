@@ -3410,19 +3410,12 @@ body[data-page="home"] .site-footer__inner { max-width: none; padding-inline: va
 }
 .contact__head .t-display { max-width: 18ch; text-wrap: balance; }
 
-/* Galería con scroll: 4 piezas escogidas, a color y en su proporción real, en dos columnas */
+/* Galería con scroll: piezas escogidas a color, en su proporción real, llenando toda la pantalla */
 .parallax-wall { background: var(--c-bg); border: 0; }
 .parallax-wall::before { background: linear-gradient(var(--c-bg), transparent); }
 .parallax-wall::after { background: linear-gradient(transparent, var(--c-bg-alt)); }
 .parallax-wall__col img { border-radius: var(--r-m); border: 1px solid var(--c-line); }
-.parallax-wall--duo .parallax-wall__rot { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(1240px, 110vw); gap: 28px; }
-.parallax-wall--duo .parallax-wall__col { gap: 28px; }
-.parallax-wall--duo .parallax-wall__col:nth-child(2) { margin-top: -22%; }
-.parallax-wall--duo .parallax-wall__col img { aspect-ratio: auto; height: auto; object-fit: initial; }
-@media (max-width: 720px) {
-  .parallax-wall--duo .parallax-wall__rot { width: 150vw; gap: 14px; }
-  .parallax-wall--duo .parallax-wall__col { gap: 14px; }
-}
-.parallax-wall--duo .parallax-wall__rot { width: min(940px, 76vw); gap: 24px; }
-.parallax-wall--duo .parallax-wall__col { gap: 24px; }
-@media (max-width: 720px) { .parallax-wall--duo .parallax-wall__rot { width: 118vw; gap: 12px; } .parallax-wall--duo .parallax-wall__col { gap: 12px; } }
+.parallax-wall--mix .parallax-wall__rot { width: max(1480px, 128vw); }
+.parallax-wall--mix .parallax-wall__col img { aspect-ratio: auto; height: auto; object-fit: initial; }
+@media (max-width: 720px) { .parallax-wall--mix .parallax-wall__rot { width: 190vw; } }
+.parallax-wall--mix .parallax-wall__rot { width: clamp(1480px, 110vw, 2100px); }
