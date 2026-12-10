@@ -3090,3 +3090,5 @@ body #site-header::after { content: ""; position: absolute; left: 0; right: 0; t
     -webkit-mask-composite: source-over; mask-composite: add; opacity: 0.8;
   }
 }
+/* sin círculos punteados en "build" ni tras los laureles */
+.glow-word::before, .glow-word::after, .laurel--lg::before { content: none; display: none; }
