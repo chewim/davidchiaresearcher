@@ -571,7 +571,8 @@
     const canvas = sec.querySelector(".how__canvas");
     const ctx = canvas && canvas.getContext("2d");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) sec.classList.add("is-static");
+    const short = window.matchMedia("(max-height: 600px)");      // landscape phones: no sticky panel
+    const isStatic = () => reduce || short.matches;
 
     // footprint [di, dj, height], from the hero building
     const SHAPE = [[0, 0, 6], [1, 0, 4], [0, 1, 4], [2, 0, 2], [1, 1, 2], [0, 2, 2], [2, 1, 1], [1, 2, 1]];
@@ -664,11 +665,13 @@
     function update() {
       const r = track.getBoundingClientRect();
       const total = track.offsetHeight - window.innerHeight;
-      prog = reduce ? 1 : c01(-r.top / Math.max(1, total));
+      sec.classList.toggle("is-static", isStatic());
+      prog = isStatic() ? 1 : c01(-r.top / Math.max(1, total));
       const ph = Math.min(2, Math.floor(prog * 3 + 0.0001));
       if (ph !== phase) {
         phase = ph;
         steps.forEach((s, k) => { s.classList.toggle("is-active", k === ph); s.classList.toggle("is-done", k < ph); });
+        if (isStatic()) steps.forEach((s) => s.classList.add("is-active"));
         caps.forEach((c, k) => c.classList.toggle("is-on", k === ph));
         if (count) count.textContent = "0" + (ph + 1);
       }
@@ -678,7 +681,7 @@
     let tick = false;
     const onScroll = () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; update(); }); } };
     if (!reduce) window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", () => { resize(); update(); });
+    window.addEventListener("resize", () => { phase = -1; update(); resize(); });
     resize(); update();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   }
@@ -702,12 +705,15 @@
     const items = Array.from(sec.querySelectorAll(".laur"));
     const bar = sec.querySelector(".how__rail i");
     const count = sec.querySelector(".how__count b");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      sec.classList.add("is-static"); items.forEach((it) => it.classList.add("is-lit")); return;
-    }
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const short = window.matchMedia("(max-height: 600px)");
     let tick = false;
     function update() {
       tick = false;
+      if (reduce || short.matches) {
+        sec.classList.add("is-static"); items.forEach((it) => it.classList.add("is-lit")); return;
+      }
+      sec.classList.remove("is-static");
       const total = Math.max(1, track.offsetHeight - window.innerHeight);
       const p = Math.max(0, Math.min(1, -track.getBoundingClientRect().top / total));
       // first laurel lights at 15% of the way, the second at 55%; both stay lit

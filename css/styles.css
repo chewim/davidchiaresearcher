@@ -3384,3 +3384,27 @@ body[data-page="home"] .site-footer__inner { max-width: none; padding-inline: va
 .awards__kicker { display: inline-flex; align-items: center; gap: var(--sp-3); color: var(--c-accent); letter-spacing: 0.16em; }
 .awards__kicker i { display: block; width: 40px; height: 1px; background: rgba(240, 210, 122, 0.45); }
 .awards__title { font-size: clamp(2rem, 1rem + 2.4vw, 3.25rem); letter-spacing: -0.035em; }
+
+/* Pantallas bajas (móvil en horizontal): sin paneles fijos, todo a la vista */
+@media (max-height: 600px) {
+  .split__sticky { position: static; height: auto; padding-block: var(--sp-8) var(--sp-6); gap: var(--sp-5); }
+  .how.is-static .how__grid { align-items: center; }
+  .how.is-static .how__text { padding-top: 0; }
+  .how.is-static .how__visual { height: 70vh; }
+}
+/* Móviles muy estrechos: el dibujo de "Cómo trabajo" algo más bajo */
+@media (max-width: 360px) {
+  .how__visual { height: 28svh; }
+  .how__step { padding-left: 30px; }
+}
+
+/* Menú móvil con los mismos roles: enlaces en Title ligero, fondo sólido */
+@media (max-width: 720px) {
+  body .nav { background: var(--c-bg); border-bottom: 1px solid var(--c-line); padding-inline: var(--edge); }
+  body .nav__link {
+    font-family: var(--font-sans); font-size: var(--fs-title); font-weight: 300; letter-spacing: -0.03em; text-transform: none;
+    color: var(--c-text); padding: 14px 0; border-bottom: 1px solid var(--c-line);
+  }
+  body .nav__link.is-active, body .nav__link[aria-current="page"] { color: var(--c-accent); }
+  body .nav__cta { font-family: var(--font-sans); text-transform: none; letter-spacing: 0.01em; font-size: var(--fs-small); border-radius: var(--r-pill); }
+}
