@@ -32,7 +32,7 @@
       aboutLabel: "David Chia: sobre mí",
       footerNav: "Navegación del pie de página",
       langLabel: "Idioma",
-      role: "Product Designer & Product Owner · XR, Spatial UX & 3D · AI Product Builder",
+      role: "AI Product Builder & Owner · XR, Spatial UX",
     },
     en: {
       nav: {
@@ -50,7 +50,7 @@
       aboutLabel: "David Chia: about me",
       footerNav: "Footer navigation",
       langLabel: "Language",
-      role: "Product Designer & Product Owner · XR, Spatial UX & 3D · AI Product Builder",
+      role: "AI Product Builder & Owner · XR, Spatial UX",
     },
   };
   const t = STRINGS[LANG];
