@@ -3515,3 +3515,66 @@ body[data-page="home"] main .container { max-width: none; padding-inline: var(--
   }
   #site-header .nav__cta.btn-secondary:hover { background: rgba(242, 240, 232, 0.06); border-color: rgba(240, 210, 122, 0.6); }
 }
+
+/* =========================================================
+   CÓMO TRABAJO — scroll narrativo en 3 fases (panel fijo)
+   ========================================================= */
+.how { background: #13110d; position: relative; }
+.how__track { height: 260svh; position: relative; }
+.how__sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.how__grid { width: 100%; display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 1.6vw, 24px); align-items: center; }
+.how__text { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: clamp(18px, 3vh, 32px); }
+.how__eyebrow { margin: 0; }
+.how__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(10px, 2vh, 20px); }
+.how__step { position: relative; padding-left: 44px; }
+.how__n {
+  position: absolute; left: 0; top: 0.9em; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em;
+  color: rgba(220, 215, 200, 0.4); transition: color 0.4s ease;
+}
+.how__t {
+  margin: 0; font-size: clamp(2.2rem, 4.4vw, 4.2rem); line-height: 1.02; font-weight: 500; letter-spacing: -0.035em;
+  color: rgba(242, 240, 232, 0.2); transition: color 0.45s ease;
+}
+.how__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s cubic-bezier(.2,.7,.2,1); }
+.how__body > div { overflow: hidden; }
+.how__lead { margin: 12px 0 0; font-size: clamp(1rem, 0.9rem + 0.35vw, 1.2rem); line-height: 1.4; color: var(--color-text); max-width: 30ch; }
+.how__d { margin: 8px 0 4px; font-size: 0.92rem; line-height: 1.5; color: var(--color-text-muted); max-width: 46ch; }
+.how__step.is-done .how__t { color: rgba(242, 240, 232, 0.38); }
+.how__step.is-done .how__n { color: rgba(240, 210, 122, 0.55); }
+.how__step.is-active .how__t { color: var(--color-text); }
+.how__step.is-active .how__n { color: var(--color-accent); }
+.how__step.is-active .how__body { grid-template-rows: 1fr; }
+
+.how__visual { grid-column: 6 / -1; position: relative; height: min(72svh, 640px); }
+.how__canvas { width: 100%; height: 100%; display: block; }
+.how__cap { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(220, 215, 200, 0.6); white-space: nowrap; }
+.how__cap > span { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 6px); opacity: 0; transition: opacity 0.35s ease, transform 0.35s ease; }
+.how__cap > span.is-on { opacity: 1; transform: translate(-50%, 0); }
+.how__cap > span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); margin-right: 8px; vertical-align: 1px; }
+
+.how__progress { position: absolute; left: 0; right: 0; bottom: clamp(20px, 4vh, 36px); height: 1px; }
+.how__progress::before { content: ""; position: absolute; inset: 0 var(--edge); background: rgba(242, 240, 232, 0.12); }
+.how__progress i { position: absolute; left: var(--edge); right: var(--edge); top: 0; height: 1px; background: var(--color-accent); transform-origin: left; transform: scaleX(0); }
+
+/* Móvil: dibujo arriba, texto debajo, dentro del mismo panel fijo */
+@media (max-width: 720px) {
+  .how__track { height: 280svh; }
+  .how__sticky { justify-content: flex-start; padding-top: calc(var(--hdr-h, 58px) + 8px); }
+  .how__grid { grid-template-columns: minmax(0, 1fr); row-gap: 8px; align-items: start; }
+  .how__visual { grid-column: 1; grid-row: 1; height: 34svh; }
+  .how__text { grid-column: 1; grid-row: 2; gap: 14px; }
+  .how__t { font-size: clamp(1.9rem, 8.4vw, 2.4rem); }
+  .how__step { padding-left: 34px; }
+  .how__d { font-size: 0.88rem; }
+}
+/* Sin movimiento: las tres fases a la vista, sin panel fijo */
+.how.is-static .how__track { height: auto; }
+.how.is-static .how__sticky { position: relative; height: auto; padding: 72px 0; }
+.how.is-static .how__body { grid-template-rows: 1fr; }
+.how.is-static .how__t { color: var(--color-text); }
+.how.is-static .how__progress { display: none; }
+/* el bloque de texto no salta al abrirse cada fase: anclado arriba */
+@media (min-width: 721px) {
+  .how__grid { align-items: start; }
+  .how__text { padding-top: clamp(24px, 9svh, 96px); }
+}

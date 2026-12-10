@@ -555,6 +555,132 @@
     } else start();
   }
 
+  /* ---------------------------------------------------------------------
+   * "How I work": a sticky panel that narrates the 3 phases as you scroll.
+   * The drawing is scrubbed by scroll: signals appear on the mesh (understand),
+   * the noise drops and a footprint is marked (prioritize), blocks rise (build).
+   * ------------------------------------------------------------------- */
+  function initHow() {
+    const sec = document.querySelector(".how");
+    if (!sec) return;
+    const track = sec.querySelector(".how__track");
+    const steps = Array.from(sec.querySelectorAll(".how__step"));
+    const caps = Array.from(sec.querySelectorAll(".how__cap > span"));
+    const bar = sec.querySelector(".how__progress i");
+    const canvas = sec.querySelector(".how__canvas");
+    const ctx = canvas && canvas.getContext("2d");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) sec.classList.add("is-static");
+
+    // footprint [di, dj, height], from the hero building
+    const SHAPE = [[0, 0, 6], [1, 0, 4], [0, 1, 4], [2, 0, 2], [1, 1, 2], [0, 2, 2], [2, 1, 1], [1, 2, 1]];
+    const NOISE = [[-3, -1], [4, -2], [-2, 4], [5, 3], [-4, 2], [3, 5], [1, -3], [-1, -4], [6, 0], [-3, 6]];
+    const sig = SHAPE.map(([a, b], k) => ({ a, b, at: 0.12 + k * 0.1, keep: true }))
+      .concat(NOISE.map(([a, b], k) => ({ a, b, at: 0.06 + k * 0.085, keep: false })))
+      .sort((p, q) => p.at - q.at);
+    let w = 0, h = 0, TW = 50, UH = 17, ox = 0, oy = 0, prog = reduce ? 1 : 0, phase = -1;
+    const iso = (i, j) => [ox + (i - j) * TW / 2, oy + (i + j) * TW / 4];
+    const up = (p, z) => [p[0], p[1] - z];
+    const c01 = (v) => Math.max(0, Math.min(1, v));
+    const ease = (v) => 1 - Math.pow(1 - v, 3);
+    function poly(pts, fill, stroke) {
+      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.stroke(); }
+    }
+    function resize() {
+      if (!ctx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      TW = Math.max(30, Math.min(w / 9, h / 5.2)); UH = TW * 0.34;
+      ox = w / 2 - TW * 0; oy = h * 0.62 - TW * 0.75;     // footprint centred, room above for the blocks
+      draw();
+    }
+    function draw() {
+      if (!ctx || !w) return;
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineWidth = 1;
+      const p1 = c01(prog * 3), p2 = c01(prog * 3 - 1), p3 = c01(prog * 3 - 2);
+      // mesh with a radial fade
+      const R = Math.max(w, h) * 0.62, [cx, cy] = iso(1.5, 1.5);
+      const span = Math.ceil(Math.max(w, h) / TW) + 3;
+      for (let k = -span; k <= span; k++) {
+        [[iso(k, -span), iso(k, span)], [iso(-span, k), iso(span, k)]].forEach(([a, b]) => {
+          ctx.strokeStyle = "rgba(242, 240, 232, 0.09)"; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        });
+      }
+      const vg = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R);
+      vg.addColorStop(0, "rgba(19, 17, 13, 0)"); vg.addColorStop(1, "rgba(19, 17, 13, 1)");
+      ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
+
+      // 1 · understand: signals light up across the mesh
+      sig.forEach((s) => {
+        const a = c01((p1 - s.at) / 0.12);
+        if (a <= 0) return;
+        const drop = s.keep ? c01((p2 - 0.15) / 0.4) : c01(p2 / 0.45);   // 2 · the noise drops out, the kept signals become cells
+        const alpha = a * (1 - drop);
+        if (alpha <= 0.01) return;
+        const [x, y] = iso(s.a + 0.5, s.b + 0.5);
+        const fresh = 1 - c01((p1 - s.at - 0.12) / 0.25);
+        if (fresh > 0) { ctx.strokeStyle = `rgba(240, 210, 122, ${0.5 * fresh * alpha})`; ctx.beginPath(); ctx.arc(x, y, 4 + (1 - fresh) * TW * 0.35, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.fillStyle = s.keep ? `rgba(240, 210, 122, ${0.95 * alpha})` : `rgba(242, 240, 232, ${0.75 * alpha})`;
+        ctx.beginPath(); ctx.arc(x, y, s.keep ? 3.2 : 2.6, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // 2 · prioritize: the kept cells are marked in order, then the perimeter closes
+      SHAPE.forEach(([a, b], k) => {
+        const f = c01((p2 - 0.2 - k * 0.07) / 0.2);
+        if (f <= 0) return;
+        const fade = 1 - c01(p3 * 1.4);
+        poly([iso(a, b), iso(a + 1, b), iso(a + 1, b + 1), iso(a, b + 1)], `rgba(240, 210, 122, ${0.1 * f})`, `rgba(240, 210, 122, ${(0.15 + 0.35 * f) * (0.4 + 0.6 * fade)})`);
+        if (fade > 0.05) {
+          const [x, y] = iso(a + 0.5, b + 0.5);
+          ctx.fillStyle = `rgba(240, 210, 122, ${0.85 * f * fade})`;
+          ctx.font = `600 ${Math.round(TW * 0.2)}px "JetBrains Mono", monospace`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(String(k + 1), x, y + TW * 0.02);
+        }
+      });
+
+      // 3 · build: blocks rise in priority order, back to front for drawing
+      const order = SHAPE.map((s, k) => ({ s, k })).sort((p, q) => (p.s[0] + p.s[1]) - (q.s[0] + q.s[1]) || p.s[0] - q.s[0]);
+      order.forEach(({ s: [a, b, hh], k }) => {
+        const r = ease(c01((p3 - k * 0.07) / 0.35));
+        if (r <= 0) return;
+        const z = hh * UH * r, m = 0.04;
+        const N = iso(a + m, b + m), E = iso(a + 1 - m, b + m), S = iso(a + 1 - m, b + 1 - m), W = iso(a + m, b + 1 - m);
+        const edge = "rgba(255, 226, 150, 0.85)";
+        ctx.shadowColor = "rgba(255, 205, 100, 0.4)"; ctx.shadowBlur = 16;
+        poly([W, S, up(S, z), up(W, z)], "rgba(48, 40, 20, 0.97)", edge);
+        poly([S, E, up(E, z), up(S, z)], "rgba(38, 32, 16, 0.97)", edge);
+        poly([up(N, z), up(E, z), up(S, z), up(W, z)], "rgba(70, 58, 28, 0.97)", edge);
+        ctx.shadowBlur = 0;
+      });
+    }
+    function update() {
+      const r = track.getBoundingClientRect();
+      const total = track.offsetHeight - window.innerHeight;
+      prog = reduce ? 1 : c01(-r.top / Math.max(1, total));
+      const ph = Math.min(2, Math.floor(prog * 3 + 0.0001));
+      if (ph !== phase) {
+        phase = ph;
+        steps.forEach((s, k) => { s.classList.toggle("is-active", k === ph); s.classList.toggle("is-done", k < ph); });
+        caps.forEach((c, k) => c.classList.toggle("is-on", k === ph));
+      }
+      if (bar) bar.style.transform = `scaleX(${prog})`;
+      draw();
+    }
+    let tick = false;
+    const onScroll = () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; update(); }); } };
+    if (!reduce) window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", () => { resize(); update(); });
+    resize(); update();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  }
+
   function initHeroMesh() {
     const hero = document.querySelector(".hero");
     if (!hero || hero.querySelector(".hero__mesh")) return;
@@ -1186,6 +1312,7 @@
   initMediaFrames();
   initHeroCity();
   initSteps();
+  initHow();
   initGalleries();
   initParallaxWall();
   initReveal();
