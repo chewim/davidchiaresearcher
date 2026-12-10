@@ -614,7 +614,7 @@
       if (!ctx || !w) return;
       ctx.clearRect(0, 0, w, h);
       ctx.lineWidth = 1;
-      const p1 = c01(prog * 3), p2 = c01(prog * 3 - 1), p3 = c01(prog * 3 - 2);
+      const p1 = c01(prog * 4), pD = c01(prog * 4 - 1), p2 = c01(prog * 4 - 2), p3 = c01(prog * 4 - 3);
       // mesh with a radial fade
       const R = Math.max(w, h) * 0.62, [cx, cy] = iso(1.5, 1.5);
       const span = Math.ceil(Math.max(w, h) / TW) + 3;
@@ -631,7 +631,7 @@
       sig.forEach((s) => {
         const a = c01((p1 - s.at) / 0.12);
         if (a <= 0) return;
-        const drop = s.keep ? c01((p2 - 0.15) / 0.4) : c01(p2 / 0.45);   // 2 · the noise drops out, the kept signals become cells
+        const drop = s.keep ? c01((p2 - 0.15) / 0.4) : c01(pD / 0.45);   // 2 · define: the noise drops out; 3 · the kept signals become cells
         const alpha = a * (1 - drop);
         if (alpha <= 0.01) return;
         const [x, y] = iso(s.a + 0.5, s.b + 0.5);
@@ -641,7 +641,29 @@
         ctx.beginPath(); ctx.arc(x, y, s.keep ? 3.2 : 2.6, 0, Math.PI * 2); ctx.fill();
       });
 
-      // 2 · prioritize: the kept cells are marked in order, then the perimeter closes
+      // 2 · define: the problem is framed — a dashed outline closes around the signals that matter
+      if (pD > 0) {
+        const set = new Set(SHAPE.map(([a, b]) => a + "," + b)), has = (a, b) => set.has(a + "," + b);
+        const edges = [];
+        SHAPE.forEach(([a, b]) => {
+          if (!has(a, b - 1)) edges.push([[a, b], [a + 1, b]]);
+          if (!has(a + 1, b)) edges.push([[a + 1, b], [a + 1, b + 1]]);
+          if (!has(a, b + 1)) edges.push([[a + 1, b + 1], [a, b + 1]]);
+          if (!has(a - 1, b)) edges.push([[a, b + 1], [a, b]]);
+        });
+        const shown = edges.length * c01((pD - 0.25) / 0.6);
+        const fadeOut = 1 - c01(p3 * 1.5);
+        ctx.save(); ctx.setLineDash([5, 5]); ctx.lineWidth = 1.2;
+        ctx.strokeStyle = `rgba(240, 210, 122, ${0.75 * fadeOut})`;
+        edges.forEach(([[x1, y1], [x2, y2]], k) => {
+          const f = c01(shown - k); if (f <= 0) return;
+          const A = iso(x1, y1), B = iso(x1 + (x2 - x1) * f, y1 + (y2 - y1) * f);
+          ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      // 3 · prioritize: the cells inside the outline are numbered in order
       SHAPE.forEach(([a, b], k) => {
         const f = c01((p2 - 0.2 - k * 0.07) / 0.2);
         if (f <= 0) return;
@@ -655,7 +677,7 @@
         }
       });
 
-      // 3 · build: blocks rise in priority order, back to front for drawing
+      // 4 · build: blocks rise in priority order, back to front for drawing
       const order = SHAPE.map((s, k) => ({ s, k })).sort((p, q) => (p.s[0] + p.s[1]) - (q.s[0] + q.s[1]) || p.s[0] - q.s[0]);
       order.forEach(({ s: [a, b, hh], k }) => {
         const r = ease(c01((p3 - k * 0.07) / 0.35));
@@ -675,7 +697,7 @@
       const total = track.offsetHeight - window.innerHeight;
       sec.classList.toggle("is-static", isStatic());
       prog = isStatic() ? 1 : c01(-r.top / Math.max(1, total));
-      const ph = Math.min(2, Math.floor(prog * 3 + 0.0001));
+      const ph = Math.min(3, Math.floor(prog * 4 + 0.0001));
       if (ph !== phase) {
         phase = ph;
         steps.forEach((s, k) => { s.classList.toggle("is-active", k === ph); s.classList.toggle("is-done", k < ph); });

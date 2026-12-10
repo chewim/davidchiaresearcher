@@ -3471,3 +3471,8 @@ body .nav__link--about[aria-current="page"] .nav__avatar { box-shadow: 0 0 0 1.5
 /* Las máscaras de las líneas de título dejan sitio a descendentes (g, p, y) y tildes de mayúsculas */
 .reveal-title .reveal-line-mask { padding: 0.1em 0 0.2em; margin: -0.1em 0 -0.2em; }
 .reveal-title.is-revealed .reveal-line-mask { overflow: visible; }
+/* Cómo trabajo: cuatro fases (Entender, Definir, Priorizar, Construir) */
+.how__track { height: 330svh; }
+.how__steps { gap: clamp(6px, 1.4vh, 16px); }
+@media (max-width: 720px) { .how__track { height: 360svh; } .how__visual { height: 30svh; } }
+@media (max-width: 360px) { .how__visual { height: 25svh; } }
