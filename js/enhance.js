@@ -92,6 +92,12 @@
     el.dataset.split = "1";
     el.classList.add("is-split");
     applyGlow(el);
+    // once the lines have slid in, drop the clipping so nothing (descenders, glow) gets cut
+    const unclipAll = () => setTimeout(() => el.classList.add("is-revealed"), 1300);
+    if (el.classList.contains("is-visible") || prefersReducedMotion) unclipAll();
+    else new MutationObserver((list, obs) => {
+      if (el.classList.contains("is-visible")) { obs.disconnect(); unclipAll(); }
+    }).observe(el, { attributes: true, attributeFilter: ["class"] });
   }
 
   // One glowing word per screen (data-glow on the title), like the banner's "builder"
