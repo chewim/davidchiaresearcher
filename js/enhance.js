@@ -272,7 +272,12 @@
       const copy = hero.querySelector(".hero__copy");
       const room = copy ? copy.getBoundingClientRect().top - canvas.getBoundingClientRect().top : h * 0.5;
       const fx = w * 0.5;
-      const fy = w < 720 ? Math.min(h * 0.16, 170) : Math.max(6 * UH + 24, Math.min(h * 0.3, room - TW * 1.6));
+      const hdr = document.getElementById("site-header");
+      const top = hdr ? Math.max(0, hdr.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top) : 0;
+      // centre the building in the free band between the navbar and the text
+      const fy = w < 720
+        ? top + Math.min((h - top) * 0.17, 170)
+        : Math.max(top + 6 * UH + 24, Math.min(top + (room - top) * 0.62, room - TW * 1.6));
       const cells = [];
       for (let j = -span; j < span; j++) for (let i = -span; i < span; i++) {
         const [x, y] = iso(i + 0.5, j + 0.5);
@@ -1097,6 +1102,12 @@
   function initHeaderScrollState() {
     const header = document.getElementById("site-header");
     if (!header) return;
+
+    // the panoramic hero slides under the header: expose its height to CSS
+    const setHdr = () => document.documentElement.style.setProperty("--hdr-h", header.offsetHeight + "px");
+    setHdr();
+    window.addEventListener("resize", setHdr, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHdr);
 
     let ticking = false;
     function update() {
