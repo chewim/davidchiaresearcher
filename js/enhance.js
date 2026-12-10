@@ -1324,7 +1324,6 @@
   initHeroCity();
   initSteps();
   initHow();
-  initCases();
   initGalleries();
   initParallaxWall();
   initReveal();

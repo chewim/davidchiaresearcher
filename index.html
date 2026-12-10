@@ -10,8 +10,8 @@
   <meta name="description" content="David Chia, AI Product Builder and Owner for XR and spatial UX. I don't research to confirm ideas — I research to build the right one." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=81" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=83" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="home">
@@ -108,57 +108,38 @@
     </section>
 
     <!-- ============ RESEARCH ============ -->
-    <section id="investigaciones" class="section section--alt cases">
-      <div class="container">
-        <div class="cases__head">
-          <div class="cases__head-l reveal">
-            <span class="eyebrow">Selected research</span>
-            <h2>Cases where research changed a product's direction</h2>
-          </div>
-          <div class="cases__head-r reveal">
-            <p class="lede">Cases where research helped question hypotheses, uncover opportunities and guide product decisions.</p>
-            <span class="cases__count">2 cases</span>
+    <section id="investigaciones" class="section section--alt research">
+      <div class="container research__grid">
+        <div class="research__intro">
+          <div class="research__sticky">
+            <div>
+              <span class="eyebrow">Selected research</span>
+              <h2 class="research__title">Cases where research changed a product's direction</h2>
+            </div>
+            <p class="research__lede">Cases where research helped question hypotheses, uncover opportunities and guide product decisions.</p>
           </div>
         </div>
-        <div class="cases__list">
-          <article class="case">
-            <div class="case__meta">
-              <span class="case__n">01</span>
-              <span class="case__client">The Wise Dreams · Triportation</span>
-              <span class="case__methods">Contextual observation · Interviews · Usability tests</span>
+        <div class="research__list">
+          <article class="rcase">
+            <div class="rcase__main">
+              <span class="rcase__meta"><b>01</b>The Wise Dreams · Triportation</span>
+              <h3 class="rcase__title"><a class="rcase__link" href="caso-triportation.html">The barrier wasn't age</a></h3>
+              <span class="pill-cta" aria-hidden="true"><span class="pill-cta__t">Read the case</span><span class="pill-cta__i">→</span></span>
             </div>
-            <figure class="case__media">
-              <img src="assets/triportation-portada.jpg" alt="In a travel agency, a customer wearing a VR headset explores a hotel in panoramic mode and picks each space from the thumbnails" style="object-position: 50% 50%" loading="lazy" />
-              <figcaption class="case__place"><span>Where</span>Trade fair in Seville · University of Las Palmas de Gran Canaria</figcaption>
-            </figure>
-            <div class="case__body">
-              <h3 class="case__title"><a class="case__link" href="caso-triportation.html">The barrier wasn't age: making a VR travel experience easier to understand</a></h3>
-              <ol class="case__chain">
-                <li class="case__step case__step--refuted"><span class="case__lab">Starting point<em>Refuted</em></span><p>Age was the main barrier, and a longer tutorial would fix it.</p></li>
-                <li class="case__step"><span class="case__lab">What research showed</span><p>People had no familiar reference point to get started in their first minutes in VR.</p></li>
-                <li class="case__step case__step--decision"><span class="case__lab">Product decision</span><p>One clear entry point (choosing a destination on a 3D table) with content revealed progressively.</p></li>
-              </ol>
-              <span class="case__cta" aria-hidden="true">Read the case<i>→</i></span>
+            <div class="rcase__side">
+              <div class="rcase__img"><img src="assets/triportation-portada.jpg" alt="In a travel agency, a customer wearing a VR headset explores a hotel in panoramic mode" style="object-position: 50% 50%" loading="lazy" /></div>
+              <p class="rcase__desc">The team blamed age. Usability tests at a trade fair and a university showed the real barrier: no familiar reference point in the first minutes in VR.</p>
             </div>
           </article>
-          <article class="case case--flip">
-            <div class="case__meta">
-              <span class="case__n">02</span>
-              <span class="case__client">Pujobaixo</span>
-              <span class="case__methods">Field experiment · Service prototype · Contextual observation</span>
+          <article class="rcase">
+            <div class="rcase__main">
+              <span class="rcase__meta"><b>02</b>Pujobaixo</span>
+              <h3 class="rcase__title"><a class="rcase__link" href="caso-pujobaixo.html">From WhatsApp to a local network</a></h3>
+              <span class="pill-cta" aria-hidden="true"><span class="pill-cta__t">Read the case</span><span class="pill-cta__i">→</span></span>
             </div>
-            <figure class="case__media">
-              <img src="assets/pujobaixo-portada.jpg" alt="From inside a car, a driver on a mountain road while three people wait at the bus stop" style="object-position: 45% 32%" loading="lazy" />
-              <figcaption class="case__place"><span>Where</span>WhatsApp group · Berguedà–Barcelona route</figcaption>
-            </figure>
-            <div class="case__body">
-              <h3 class="case__title"><a class="case__link" href="caso-pujobaixo.html">From a WhatsApp experiment to a scalable local network</a></h3>
-              <ol class="case__chain">
-                <li class="case__step case__step--open"><span class="case__lab">Starting point<em>Open question</em></span><p>Carpooling already happened informally, but nobody knew how often or how matches came about.</p></li>
-                <li class="case__step"><span class="case__lab">What research showed</span><p>Demand was real and recurring, and a chronological chat buries the offers.</p></li>
-                <li class="case__step case__step--decision"><span class="case__lab">Product decision</span><p>Searchable offers and requests, keeping WhatsApp for the final contact. Live at pujobaixo.cat.</p></li>
-              </ol>
-              <span class="case__cta" aria-hidden="true">Read the case<i>→</i></span>
+            <div class="rcase__side">
+              <div class="rcase__img"><img src="assets/pujobaixo-portada.jpg" alt="From inside a car, a driver on a mountain road while three people wait at the bus stop" style="object-position: 45% 32%" loading="lazy" /></div>
+              <p class="rcase__desc">A WhatsApp group used as a field experiment showed real demand, and how a chronological chat buries the offers. Today it is live at pujobaixo.cat.</p>
             </div>
           </article>
         </div>
@@ -275,6 +256,6 @@
   <footer id="site-footer"></footer>
 
   <script src="js/components.js?v=20261210g"></script>
-  <script src="js/enhance.js?v=50"></script>
+  <script src="js/enhance.js?v=51"></script>
 </body>
 </html>

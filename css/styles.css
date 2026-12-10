@@ -3713,3 +3713,82 @@ body[data-page="home"] main .container { max-width: none; padding-inline: var(--
   .case { align-items: stretch; }
   .case__media { aspect-ratio: auto; min-height: 420px; height: 100%; }
 }
+
+/* =========================================================
+   INVESTIGACIONES (v2, estructura de referencia: deltacafes.com)
+   Izquierda fija: titular grande + entradilla abajo.
+   Derecha, tras una línea vertical: cada caso con título, botón,
+   imagen y una frase. Poca información, mucho aire.
+   ========================================================= */
+.research { padding-block: 0; }
+.research__grid { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 1.6vw, 24px); }
+.research__intro { grid-column: 1 / span 6; }
+.research__sticky {
+  position: sticky; top: var(--hdr-h, 64px);
+  height: calc(100svh - var(--hdr-h, 64px)); padding-block: clamp(28px, 6vh, 64px) clamp(28px, 6vh, 56px);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+}
+.research__title { margin: 18px 0 0; font-size: clamp(2.6rem, 5.2vw, 5rem); line-height: 1; font-weight: 300; letter-spacing: -0.045em; max-width: 12ch; }
+.research__lede { margin: 0; font-size: clamp(1.05rem, 0.9rem + 0.55vw, 1.4rem); line-height: 1.35; font-weight: 300; color: rgba(242, 240, 232, 0.82); max-width: 30ch; letter-spacing: -0.01em; }
+
+.research__list { grid-column: 7 / -1; border-left: 1px solid rgba(242, 240, 232, 0.14); }
+.rcase {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(16px, 2vw, 32px);
+  min-height: 82svh; padding: clamp(28px, 6vh, 64px) 0 clamp(28px, 6vh, 64px) clamp(20px, 2.6vw, 40px);
+}
+.rcase__main { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.rcase__meta { display: inline-flex; gap: 12px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(220, 215, 200, 0.6); }
+.rcase__meta b { font-weight: 400; color: var(--color-accent); }
+.rcase__title { margin: 0; font-size: clamp(1.9rem, 2.9vw, 3rem); line-height: 1.02; font-weight: 300; letter-spacing: -0.04em; }
+.rcase__link { color: inherit; text-decoration: none; }
+.rcase__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.rcase__link:focus-visible { outline: none; }
+.rcase:has(.rcase__link:focus-visible) .pill-cta__t { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+.rcase__side { display: flex; flex-direction: column; gap: 22px; }
+.rcase__img { border-radius: 6px; overflow: hidden; aspect-ratio: 5 / 4; background: #1a1813; }
+.rcase__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s cubic-bezier(.2,.7,.2,1); }
+.rcase__desc { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--color-text-muted); max-width: 40ch; }
+.rcase:hover .rcase__img img { transform: scale(1.03); }
+
+/* Botón doble: texto en píldora + círculo con flecha */
+.pill-cta { display: inline-flex; align-items: center; gap: 2px; }
+.pill-cta__t {
+  display: inline-flex; align-items: center; height: 46px; padding: 0 22px; border-radius: 999px;
+  background: rgba(242, 240, 232, 0.07); border: 1px solid rgba(242, 240, 232, 0.14); color: var(--color-text); font-size: 0.95rem;
+  transition: background-color 0.2s ease;
+}
+.pill-cta__i {
+  display: inline-grid; place-items: center; width: 52px; height: 46px; border-radius: 999px;
+  background: rgba(245, 233, 190, 0.95); color: #15130f; font-size: 1.1rem; transition: transform 0.25s ease, background-color 0.2s ease;
+}
+.rcase:hover .pill-cta__t { background: rgba(242, 240, 232, 0.12); }
+.rcase:hover .pill-cta__i { transform: translateX(4px); background: #fbf3d6; }
+
+/* Tablet: la columna izquierda deja de ser fija; casos a una columna */
+@media (max-width: 1100px) {
+  .research__intro { grid-column: 1 / span 5; }
+  .research__list { grid-column: 6 / -1; }
+  .rcase { grid-template-columns: minmax(0, 1fr); row-gap: 22px; min-height: 0; }
+  .rcase__main { order: 2; }
+  .rcase__side { order: 1; }
+}
+/* Móvil: todo en una columna, sin línea vertical ni panel fijo */
+@media (max-width: 720px) {
+  .research__grid { grid-template-columns: minmax(0, 1fr); }
+  .research__intro, .research__list { grid-column: 1; }
+  .research__sticky { position: static; height: auto; padding-block: 64px 32px; gap: 20px; }
+  .research__title { font-size: clamp(2.3rem, 10vw, 3rem); }
+  .research__list { border-left: 0; }
+  .rcase { padding: 28px 0 48px; border-top: 1px solid rgba(242, 240, 232, 0.14); }
+  .rcase__main { order: 1; gap: 16px; }
+  .rcase__side { order: 2; gap: 16px; }
+  .rcase__img { aspect-ratio: 4 / 3; }
+}
+.research__title { font-size: clamp(2.4rem, 4.2vw, 4rem); max-width: 13ch; }
+.rcase { min-height: 72svh; }
+@media (max-width: 1100px) {
+  .rcase { min-height: 0; }
+  .rcase__main { order: 1; }
+  .rcase__side { order: 2; }
+}
