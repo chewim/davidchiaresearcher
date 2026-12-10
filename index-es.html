@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=64" />
+  <link rel="stylesheet" href="css/styles.css?v=69" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="home">
@@ -21,18 +21,28 @@
 
   <main id="main">
     <!-- ============ HERO ============ -->
-    <section id="inicio" class="hero">
+    <section id="inicio" class="hero hero--pano">
       <span class="hero__monogram" aria-hidden="true">DC</span>
-      <div class="container">
-        <div class="hero__inner">
+      <div class="container hero__grid">
+        <div class="hero__inner hero__copy">
           <span class="eyebrow reveal reveal--sm page-intro__eyebrow"><span class="eyebrow__text">AI Product Builder &amp; Owner<span class="eyebrow__sep"> · </span><span class="eyebrow__more">XR, Spatial UX</span></span></span>
           <h1 class="reveal-title page-intro__title hero__title" data-glow="construir">No investigo para confirmar ideas, sino para construir la correcta.</h1>
           <p class="hero__desc reveal page-intro__desc">
             Como Product Owner y Product Designer, lideré un equipo de 10 personas para lanzar una plataforma B2B de VR para Meta Quest 3 en 6 meses.
             También diseño y construyo productos con IA, validando cada uno con usuarios reales primero y siempre dentro del alcance de negocio.
           </p>
+        </div>
 
-          <dl class="hero__stats hero__steps reveal-visual page-intro__visual">
+        <aside class="hero__card reveal" aria-label="Caso destacado">
+          <div class="hero__card-t">
+            <span class="hero__card-lab">Caso destacado</span>
+            <p>Diseñar una plataforma VR para Meta Quest 3 que las agencias de viaje usan con sus clientes, del discovery al lanzamiento en 6 meses.</p>
+            <a class="hero__card-btn" href="caso-triportation-es.html">Ver el caso</a>
+          </div>
+          <img class="hero__card-img" src="assets/triportation-portada.jpg" alt="Una clienta en una agencia de viajes con gafas de VR explora un hotel en modo panorámico" width="400" height="300" />
+        </aside>
+
+        <dl class="hero__stats hero__steps reveal-visual page-intro__visual" aria-label="Cómo trabajo">
             <div>
               <dt class="hero__stat-num"><span class="step__n">01</span><span class="step__t">Entender</span></dt>
               <dd class="hero__stat-label">Comportamientos, necesidades y contexto real</dd>
@@ -45,10 +55,8 @@
               <dt class="hero__stat-num"><span class="step__n">03</span><span class="step__t">Construir</span></dt>
               <dd class="hero__stat-label">Con evidencia, no con suposiciones</dd>
             </div>
-          </dl>
-        </div>
+        </dl>
       </div>
-
     </section>
 
     <!-- ============ RECOGNITION ============ -->
@@ -225,6 +233,6 @@
   <footer id="site-footer"></footer>
 
   <script src="js/components.js?v=20261210g"></script>
-  <script src="js/enhance.js?v=41"></script>
+  <script src="js/enhance.js?v=44"></script>
 </body>
 </html>

@@ -3357,3 +3357,119 @@ body #site-header::after { content: ""; position: absolute; left: 0; right: 0; t
     -webkit-mask-composite: source-over; mask-composite: add;
   }
 }
+
+/* =========================================================
+   HERO PANORÁMICO — ilustración a pantalla completa y
+   contenido en la franja inferior, sobre retícula de 12
+   columnas (estructura de referencia: genomines.com)
+   ========================================================= */
+.hero.hero--pano {
+  display: flex; align-items: flex-end;
+  min-height: calc(100svh - 76px);
+  padding: 0 0 clamp(20px, 3.2vh, 32px);
+  overflow: hidden;
+}
+.hero.hero--pano::after { display: none; }
+/* sombra inferior para que el texto se lea sobre la ciudad */
+.hero.hero--pano::before {
+  display: block; content: ""; position: absolute; inset: 0; z-index: 0; opacity: 1; mix-blend-mode: normal;
+  background: linear-gradient(180deg, rgba(16, 14, 11, 0) 38%, rgba(16, 14, 11, 0.55) 62%, rgba(16, 14, 11, 0.94) 88%);
+  pointer-events: none;
+}
+.hero.hero--pano .hero__city { z-index: 0; -webkit-mask-image: none; mask-image: none; opacity: 1; }
+.hero.hero--pano > .container { position: relative; z-index: 1; }
+
+.hero__grid {
+  width: 100%; max-width: none !important;
+  padding-inline: clamp(20px, 2.2vw, 32px) !important;
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(12px, 1.6vw, 24px);
+  row-gap: clamp(20px, 3vh, 32px);
+  align-items: end;
+}
+.hero.hero--pano .hero__inner.hero__copy {
+  grid-column: 1 / span 7; max-width: none; padding: 0; gap: clamp(10px, 1.6vh, 16px);
+}
+
+/* Tipografía con la escala de la referencia */
+.hero.hero--pano .page-intro__eyebrow { font-size: 12px; letter-spacing: 0.04em; }
+.hero.hero--pano h1 {
+  font-size: clamp(2.5rem, 4.2vw, 3.95rem); line-height: 0.95; font-weight: 500;
+  letter-spacing: -0.03em; margin: 0; max-width: 16em;
+}
+.hero.hero--pano .hero__desc { font-size: 0.92rem; line-height: 1.4; max-width: 31em; margin: 0; }
+
+/* Tarjeta destacada (abajo a la derecha) */
+.hero__card {
+  grid-column: 9 / -1; align-self: end;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: 14px;
+  padding: 12px; border-radius: 10px;
+  background: rgba(21, 19, 15, 0.62); border: 1px solid rgba(242, 240, 232, 0.12);
+  backdrop-filter: blur(14px) saturate(120%); -webkit-backdrop-filter: blur(14px) saturate(120%);
+}
+.hero__card-t { display: flex; flex-direction: column; gap: 10px; padding: 6px 2px 2px 6px; min-width: 0; }
+.hero__card-lab { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(220, 215, 200, 0.75); }
+.hero__card-lab::before { content: ""; width: 8px; height: 8px; background: var(--color-accent); flex: none; }
+.hero__card-t p { margin: 0; font-size: 14px; line-height: 1.4; color: rgba(242, 240, 232, 0.9); }
+.hero__card-btn {
+  margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; height: 32px; padding: 0 14px;
+  border-radius: 6px; background: rgba(245, 233, 190, 0.95); color: #15130f; font-size: 12px; font-weight: 700; letter-spacing: 0.03em; text-decoration: none;
+}
+.hero__card-btn:hover { background: #fbf3d6; }
+.hero__card-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.hero__card-img { width: 100%; height: 100%; min-height: 150px; object-fit: cover; object-position: 55% 45%; border-radius: 6px; display: block; }
+
+/* 01 · 02 · 03 como franja inferior (estructura de la referencia de Delta) */
+.hero.hero--pano .hero__steps {
+  grid-column: 1 / -1; margin: 0; padding-top: 16px;
+  border-top: 1px solid rgba(242, 240, 232, 0.12) !important;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(12px, 1.6vw, 24px);
+}
+.hero.hero--pano .step__t { font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.3rem); }
+.hero.hero--pano .hero__steps .hero__stat-label { font-size: 0.85rem; max-width: 30ch; }
+.hero.hero--pano .hero__steps .hero__stat-num { gap: 0.6rem; }
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .hero.hero--pano .hero__inner.hero__copy { grid-column: 1 / -1; }
+  .hero__card { grid-column: 1 / span 8; }
+}
+/* Móvil: la ciudad arriba, el contenido debajo en una columna */
+@media (max-width: 720px) {
+  .hero.hero--pano { min-height: 0; padding-top: 42svh; padding-bottom: var(--space-5); }
+  .hero.hero--pano::before { background: linear-gradient(180deg, rgba(16, 14, 11, 0) 18%, rgba(16, 14, 11, 0.7) 34%, rgba(16, 14, 11, 0.96) 46%); }
+  .hero__grid { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .hero.hero--pano .hero__inner.hero__copy, .hero__card, .hero.hero--pano .hero__steps { grid-column: 1 / -1; }
+  .hero.hero--pano h1 { font-size: clamp(2.1rem, 9vw, 2.6rem); }
+  .hero__card { grid-template-columns: minmax(0, 1fr) 38%; }
+  .hero__card-img { min-height: 120px; }
+  .hero.hero--pano .hero__steps { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
+}
+.hero.hero--pano::before { z-index: 1; }
+.hero.hero--pano > .container { z-index: 2; }
+.hero.hero--pano .hero__steps.reveal-visual { opacity: 1; transform: none; }
+.fab.is-hidden-hero { opacity: 0; transform: translate(-50%, 24px); pointer-events: none; }
+/* Tablet: texto y tarjeta en la misma fila; la tarjeta sin imagen */
+@media (min-width: 721px) and (max-width: 1100px) {
+  .hero.hero--pano .hero__inner.hero__copy { grid-column: 1 / span 7; }
+  .hero__card { grid-column: 8 / -1; grid-template-columns: minmax(0, 1fr); }
+  .hero__card-img { display: none; }
+}
+/* Retícula alineada con la del resto de la web (mismo contenedor que la navbar) */
+.hero__grid { max-width: var(--container-w) !important; padding-inline: var(--space-3) !important; }
+@media (min-width: 1101px) {
+  .hero.hero--pano .hero__inner.hero__copy { grid-column: 1 / span 8; }
+  .hero__card { grid-column: 9 / -1; }
+}
+.hero__card { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.hero__card-img { order: -1; aspect-ratio: 16 / 9; height: auto; min-height: 0; }
+.hero__card-t { padding: 2px 4px 4px; }
+@media (min-width: 721px) and (max-width: 1100px) {
+  .hero.hero--pano .hero__inner.hero__copy { grid-column: 1 / span 7; }
+  .hero__card { grid-column: 8 / -1; }
+}
+@media (max-width: 720px) {
+  .hero__card { grid-template-columns: minmax(0, 1fr); }
+  .hero__card-img { order: -1; }
+}

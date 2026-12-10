@@ -268,7 +268,11 @@
       shapes = w < 720 ? SHAPES_S : SHAPES_L;
       const span = Math.ceil((w + h * 2) / TW) + 4;
       // focal point on screen (where the product "appears")
-      const fx = w < 720 ? w * 0.84 : w < 1200 ? w * 0.84 : w * 0.8, fy = w < 720 ? 50 : h * 0.4;
+      // building in the middle of the panorama, always above the text block
+      const copy = hero.querySelector(".hero__copy");
+      const room = copy ? copy.getBoundingClientRect().top - canvas.getBoundingClientRect().top : h * 0.5;
+      const fx = w * 0.5;
+      const fy = w < 720 ? Math.min(h * 0.16, 170) : Math.max(6 * UH + 24, Math.min(h * 0.3, room - TW * 1.6));
       const cells = [];
       for (let j = -span; j < span; j++) for (let i = -span; i < span; i++) {
         const [x, y] = iso(i + 0.5, j + 0.5);
@@ -1008,6 +1012,16 @@
         { threshold: 0.01 }
       );
       footerIo.observe(footer);
+    }
+
+    // On the panoramic home hero the capsule waits until you scroll past it,
+    // so it never sits on top of the hero's bottom band (text, card, 01·02·03).
+    const pano = document.querySelector(".hero--pano");
+    if (pano && "IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (entries) => cta.classList.toggle("is-hidden-hero", entries[0].intersectionRatio > 0.55),
+        { threshold: [0, 0.55, 1] }
+      ).observe(pano);
     }
   }
 
