@@ -3283,3 +3283,22 @@ body .nav__link--about:hover .nav__avatar { transform: scale(1.1); box-shadow: 0
 }
 @media (prefers-reduced-motion: reduce) { .nav__ico *, .nav__avatar { transition: color .2s ease; transform: none !important; } }
 @media (max-width: 720px) { body .nav__link--about { gap: 14px; } }
+/* Cómo trabajo (móvil): composición centrada en vertical en cualquier pantalla.
+   Las fases se apilan en la misma celda (el bloque mide lo que la más larga), así nada salta al cambiar;
+   la ilustración crece con el espacio libre que queda. */
+@media (max-width: 720px) {
+  .how:not(.is-static) .how__sticky { justify-content: center; padding-top: var(--hdr-h, 58px); padding-bottom: 34px; }
+  .how:not(.is-static) .how__steps { display: grid; }
+  .how:not(.is-static) .how__step { grid-area: 1 / 1; display: grid !important; }
+  .how:not(.is-static) .how__step .how__body { grid-template-rows: 1fr; }
+  .how:not(.is-static) .how__step:not(.is-active) { visibility: hidden; }
+  .how:not(.is-static) .how__text { margin-top: clamp(20px, 5svh, 48px); }
+  .how:not(.is-static) .how__visual { height: clamp(72px, calc(100svh - var(--hdr-h, 58px) - 34px - var(--how-tx, 420px) - clamp(20px, 5svh, 48px) - 48px), 340px); }
+}
+@media (max-width: 720px) {
+  .how:not(.is-static) .how__step { align-content: start; }
+}
+/* móviles bajos: la ilustración es pequeña, la etiqueta de fase sobra (ya está en el texto) */
+@media (max-width: 720px) and (max-height: 700px) {
+  .how:not(.is-static) .how__cap { display: none; }
+}

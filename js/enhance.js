@@ -671,6 +671,9 @@
     }
     function resize() {
       if (!ctx) return;
+      // mobile: the illustration takes the room the (tallest) phase text leaves
+      const txt = sec.querySelector(".how__text");
+      if (txt) sec.style.setProperty("--how-tx", txt.offsetHeight + "px");
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
