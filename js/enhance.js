@@ -823,6 +823,22 @@
     });
   }
 
+  // Mobile: each project card enters in reading order (line, number, title, button, image, text)
+  function initEntryCue() {
+    const mq = window.matchMedia("(max-width: 720px)");
+    if (!mq.matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const items = Array.from(document.querySelectorAll(".split__list .entry"));
+    if (!items.length) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -18% 0px" });
+    items.forEach((it) => {
+      // cards already on screen at load are shown straight away
+      if (it.getBoundingClientRect().top < innerHeight * 0.82) return;
+      it.classList.add("is-cue"); io.observe(it);
+    });
+  }
+
   function initAwards() {
     const items = Array.from(document.querySelectorAll(".awards .laur"));
     if (!items.length) return;
@@ -1273,6 +1289,7 @@
   initWallTouch();
   initAwards();
   initPicSlides();
+  initEntryCue();
   initGalleries();
   initParallaxWall();
   initReveal();

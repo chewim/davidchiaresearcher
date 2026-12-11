@@ -3199,3 +3199,19 @@ body .hero.hero--pano .hero__title { font-size: clamp(2.1rem, 3.3vw, 3.3rem); li
 .pic__dots i { box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
 /* cards con pase: mismo encuadre 5:4 también en móvil (las imágenes ya vienen encuadradas) */
 .pic.pic--slides { aspect-ratio: 5 / 4; }
+/* Móvil: entrada guiada de cada card (línea → número → título → botón → imagen → texto) */
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .entry.is-cue { position: relative; border-top-color: transparent; }
+  .entry.is-cue::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--c-accent); opacity: .7; transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease-out), opacity 1.2s ease .6s; }
+  .entry.is-cue .entry__meta, .entry.is-cue h3, .entry.is-cue .entry__main > .btn-duo, .entry.is-cue .entry__desc { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .7s var(--ease-out); }
+  .entry.is-cue .pic { clip-path: inset(0 0 100% 0 round var(--r-m)); transition: clip-path .9s var(--ease-out); }
+  .entry.is-cue .pic > img:first-child { transform: scale(1.08); transition: transform 1.2s var(--ease-out), opacity .45s ease; }
+  .entry.is-cue.is-in::before { transform: scaleX(1); opacity: .25; }
+  .entry.is-cue.is-in .entry__meta { opacity: 1; transform: none; transition-delay: .15s; }
+  .entry.is-cue.is-in h3 { opacity: 1; transform: none; transition-delay: .25s; }
+  .entry.is-cue.is-in .entry__main > .btn-duo { opacity: 1; transform: none; transition-delay: .35s; }
+  .entry.is-cue.is-in .pic { clip-path: inset(0 0 0 0 round var(--r-m)); transition-delay: .4s; }
+  .entry.is-cue.is-in .pic > img:first-child { transform: none; transition-delay: .4s, 0s; }
+  .entry.is-cue.is-in .entry__desc { opacity: 1; transform: none; transition-delay: .7s; }
+  .entry.is-cue .entry__meta b { display: inline-block; transition: color .4s ease .9s; }
+}
