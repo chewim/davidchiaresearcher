@@ -398,7 +398,8 @@
     }
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // phones: 1.5x is sharp enough for thin lines and halves the pixels to paint
+      const dpr = Math.min(window.devicePixelRatio || 1, canvas.clientWidth < 720 ? 1.5 : 2);
       w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -444,9 +445,15 @@
     const NOISE_L = [[-3, -1], [4, -2], [-2, 4], [5, 2], [-4, 2], [3, 5], [1, -3], [-1, -3], [5, -1], [-3, 5]];
     const NOISE_S = [[-2, -1], [3, -1], [-1, 3], [3, 2], [-2, 1], [1, -2]];
 
+    // While the page is being scrolled the drawing holds still (and its clock
+    // pauses), so the scroll gets the whole frame budget: no judder on phones
+    let scrollingUntil = 0, prevNow = 0;
+    window.addEventListener("scroll", () => { scrollingUntil = performance.now() + 180; }, { passive: true });
     function frame(now) {
       if (!running) return;
       raf = requestAnimationFrame(frame);
+      const dt = prevNow ? now - prevNow : 0; prevNow = now;
+      if (now < scrollingUntil) { cycle.t0 += dt; last = now; return; }
       if (now - last < 33) return;                  // ~30fps is plenty for this
       last = now;
       render(now);
@@ -680,7 +687,7 @@
       // mobile: the illustration takes the room the (tallest) phase text leaves
       const txt = sec.querySelector(".how__text");
       if (txt) sec.style.setProperty("--how-tx", txt.offsetHeight + "px");
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 720 ? 1.5 : 2);
       w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1016,6 +1023,15 @@
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cols = Array.from(wall.querySelectorAll(".parallax-wall__col"));
     const RANGE = 420;
+    // Touch screens: scroll runs on its own thread and a JS-driven parallax lags behind it
+    // (that's the judder). Keep the staggered columns, but fixed.
+    if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+      cols.forEach((c) => {
+        const s = parseFloat(c.dataset.speed || "1");
+        c.style.transform = `translate3d(0, ${(0.15 * RANGE * s * 2).toFixed(1)}px, 0)`;
+      });
+      return;
+    }
     let ticking = false, visible = false;
     const update = () => {
       ticking = false;

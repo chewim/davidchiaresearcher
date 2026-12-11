@@ -3323,3 +3323,11 @@ body .nav__link--about:hover .nav__avatar { transform: scale(1.1); box-shadow: 0
 @media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
   .entry.is-cue.is-in .entry__main > .btn-duo { transition-delay: .85s; }
 }
+/* Móvil / táctil: sin desenfoques de fondo (se recalculan en cada fotograma del scroll y provocan tembleque);
+   las piezas fijas pasan a un fondo casi opaco, que se ve igual sobre el tono oscuro de la web */
+@media (hover: none) and (pointer: coarse) {
+  *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  body #site-header, body #site-header.is-scrolled { background: rgba(21, 19, 15, 0.96); }
+  .fab { background: rgba(24, 22, 17, 0.97); }
+  .glass-card { background: rgba(26, 24, 19, 0.92); }
+}
