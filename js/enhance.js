@@ -301,6 +301,56 @@
       const g2 = m.createRadialGradient(focus[0], focus[1], 0, focus[0], focus[1], TW * 4);
       g2.addColorStop(0, "rgba(240, 210, 122, 0.06)"); g2.addColorStop(1, "rgba(240, 210, 122, 0)");
       m.fillStyle = g2; m.fillRect(0, 0, w, h);
+
+      // bright copy of the same mesh, revealed only inside the ripple band
+      hiCv = hiCv || document.createElement("canvas");
+      waveCv = waveCv || document.createElement("canvas");
+      [hiCv, waveCv].forEach((c) => { c.width = meshCv.width; c.height = meshCv.height; });
+      const hctx = hiCv.getContext("2d");
+      hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      hctx.lineWidth = 1; hctx.strokeStyle = "rgba(255, 236, 180, 0.5)"; hctx.beginPath();
+      for (let k = -span; k <= span; k++) {
+        const a = iso(k, -span), b = iso(k, span); hctx.moveTo(a[0], a[1]); hctx.lineTo(b[0], b[1]);
+        const c = iso(-span, k), d = iso(span, k); hctx.moveTo(c[0], c[1]); hctx.lineTo(d[0], d[1]);
+      }
+      hctx.stroke();
+      hctx.fillStyle = "rgba(255, 236, 180, 0.95)";
+      for (let j = -span; j <= span; j++) for (let i = -span; i <= span; i++) {
+        const [x, y] = iso(i, j);
+        if (x < -2 || x > w + 2 || y < -2 || y > h + 2) continue;
+        hctx.fillRect(x - 1.25, y - 1.25, 2.5, 2.5);
+      }
+      waveDpr = dpr;
+    }
+
+    // A soft wave of light that travels out from the building across the mesh, in perspective,
+    // so the ground breathes instead of sitting still. Two waves, offset, every ~6 s.
+    let hiCv = null, waveCv = null, waveDpr = 1;
+    const WAVE = 6200;
+    function drawWave(now) {
+      if (!hiCv || !waveCv) return;
+      const wctx = waveCv.getContext("2d");
+      const Rmax = Math.hypot(w, h) * 0.75, band = TW * 1.2;
+      wctx.setTransform(1, 0, 0, 1, 0, 0);
+      wctx.globalCompositeOperation = "source-over";
+      wctx.clearRect(0, 0, waveCv.width, waveCv.height);
+      let any = false;
+      for (const off of [0, 0.5]) {
+        const k = ((now / WAVE) + off) % 1;
+        const r = k * Rmax, a = 0.85 * Math.sin(Math.PI * Math.min(1, k * 1.15)) * (1 - k);
+        if (a < 0.01) continue;
+        any = true;
+        wctx.setTransform(waveDpr, 0, 0, waveDpr * 0.5, focus[0] * waveDpr, focus[1] * waveDpr);   // flattened: isometric ripple
+        const g = wctx.createRadialGradient(0, 0, Math.max(0, r - band), 0, 0, r + band);
+        g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.5, `rgba(0,0,0,${a})`); g.addColorStop(1, "rgba(0,0,0,0)");
+        wctx.fillStyle = g;
+        wctx.fillRect(-(r + band), -(r + band), (r + band) * 2, (r + band) * 2);
+      }
+      if (!any) return;
+      wctx.setTransform(1, 0, 0, 1, 0, 0);
+      wctx.globalCompositeOperation = "source-in";
+      wctx.drawImage(hiCv, 0, 0);
+      ctx.drawImage(waveCv, 0, 0, w, h);
     }
 
     // small cubes that surface from the mesh and sink back, here and there
@@ -405,6 +455,7 @@
       ctx.clearRect(0, 0, w, h);
       ctx.lineWidth = 1;
       if (meshCv) ctx.drawImage(meshCv, 0, 0, w, h);
+      if (!reduce) drawWave(now);
       if (!reduce) { updateGhosts(now); ghosts.sort((p, q) => (p.i + p.j) - (q.i + q.j)).forEach((g) => drawGhost(g, now)); }
       let t = reduce ? buildEnd(shapes[cycle.plot].length) + 400 : now - cycle.t0;
       if (!reduce && t > cycleLen(shapes[cycle.plot % shapes.length].length)) { cycle.plot = (cycle.plot + 1) % shapes.length; cycle.t0 = now; t = 0; }
