@@ -255,6 +255,7 @@
       shapes.forEach((shape) => shape.forEach(([a, b]) => {
         [[0, 0], [1, 0], [0, 1], [1, 1], [2, 1], [1, 2], [2, 2]].forEach(([x, y]) => reserved.add((anchor.i + a + x) + "," + (anchor.j + b + y)));
       }));
+      (w < 720 ? NOISE_S : NOISE_L).forEach(([a, b]) => reserved.add((anchor.i + a) + "," + (anchor.j + b)));
       // cells where small cubes can surface from the mesh: away from the building and the text
       const copyTop = room;
       spots = cells.filter((c) => !reserved.has(c.i + "," + c.j) && c.d > TW * 4.2 && c.y > top + TW * 0.6 && c.y < copyTop - TW * 0.4);
@@ -356,8 +357,17 @@
 
     const ease = (t) => 1 - Math.pow(1 - t, 3);
     const clamp01 = (v) => Math.max(0, Math.min(1, v));
-    const PLAN = 1800, STAG = 260, RISE = 900, HOLD = 2600, FADE = 900;
-    const cycleLen = (n) => PLAN + STAG * (n - 1) + RISE + HOLD + FADE;
+    // The hero tells the same story as "How I work", on a loop:
+    // 1 understand (signals on the mesh) → 2 define (noise drops, the plot is outlined)
+    // → 3 prioritize (cells numbered) → 4 build (blocks rise in that order) → hold → fade.
+    const U = 1700, D = 1500, PR = 1500, STAG = 230, RISE = 800, HOLD = 2600, FADE = 900;
+    const tBuild = U + D + PR;
+    const buildEnd = (n) => tBuild + STAG * (n - 1) + RISE;
+    const cycleLen = (n) => buildEnd(n) + HOLD + FADE;
+    // phase names come from the "How I work" section, so both always say the same thing
+    const phaseNames = Array.from(document.querySelectorAll(".how__t")).map((el) => el.textContent.trim());
+    const NOISE_L = [[-3, -1], [4, -2], [-2, 4], [5, 2], [-4, 2], [3, 5], [1, -3], [-1, -3], [5, -1], [-3, 5]];
+    const NOISE_S = [[-2, -1], [3, -1], [-1, 3], [3, 2], [-2, 1], [1, -2]];
 
     function frame(now) {
       if (!running) return;
@@ -392,70 +402,130 @@
       ctx.lineWidth = 1;
       if (meshCv) ctx.drawImage(meshCv, 0, 0, w, h);
       if (!reduce) { updateGhosts(now); ghosts.sort((p, q) => (p.i + p.j) - (q.i + q.j)).forEach((g) => drawGhost(g, now)); }
-      const shape = shapes[cycle.plot % shapes.length];
-      let t = reduce ? cycleLen(shape.length) - HOLD - FADE + 200 : now - cycle.t0;
-      if (!reduce && t > cycleLen(shape.length)) { cycle.plot = (cycle.plot + 1) % shapes.length; cycle.t0 = now; t = 0; }
+      let t = reduce ? buildEnd(shapes[cycle.plot].length) + 400 : now - cycle.t0;
+      if (!reduce && t > cycleLen(shapes[cycle.plot % shapes.length].length)) { cycle.plot = (cycle.plot + 1) % shapes.length; cycle.t0 = now; t = 0; }
       const cur = shapes[cycle.plot % shapes.length];
       const total = cycleLen(cur.length);
-      const plan = clamp01(t / PLAN);
-      const fade = clamp01((t - (total - FADE)) / FADE);
-      const lit = 1 - fade;
+      const lit = 1 - clamp01((t - (total - FADE)) / FADE);
+      const pU = clamp01(t / U), pD = clamp01((t - U) / D), pP = clamp01((t - U - D) / PR);
       const { edges, corners } = perimeter(cur);
       const P = (x, y) => iso(anchor.i + x, anchor.j + y);
+      const noise = w < 720 ? NOISE_S : NOISE_L;
 
-      // 1 · research = the plan: the perimeter is traced on the ground, then the inner grid
-      ctx.save();
-      ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = `rgba(240, 210, 122, ${(0.15 + 0.6 * plan) * lit})`;
-      const shown = edges.length * plan;
-      edges.forEach(([[x1, y1], [x2, y2]], k) => {
-        const f = clamp01(shown - k);
-        if (f <= 0) return;
-        const a = P(x1, y1), b = P(x1 + (x2 - x1) * f, y1 + (y2 - y1) * f);
-        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      // 1 · understand: signals light up across the mesh — the plot's cells (warm) and noise around it
+      const sig = cur.map(([a, b], k) => ({ a, b, at: 0.1 + (k / cur.length) * 0.6, keep: true }))
+        .concat(noise.map(([a, b], k) => ({ a, b, at: 0.04 + (k / noise.length) * 0.7, keep: false })));
+      sig.forEach((s) => {
+        const on = clamp01((pU - s.at) / 0.18);
+        if (on <= 0) return;
+        const off = s.keep ? clamp01((pP - 0.1) / 0.5) : clamp01(pD / 0.5);   // 2 · noise drops; 3 · kept signals become numbers
+        const al = on * (1 - off) * lit;
+        if (al <= 0.01) return;
+        const [x, y] = P(s.a + 0.5, s.b + 0.5);
+        const fresh = 1 - clamp01((pU - s.at - 0.15) / 0.3);
+        if (fresh > 0) {
+          ctx.strokeStyle = `rgba(240, 210, 122, ${0.5 * fresh * al})`;
+          ctx.beginPath(); ctx.arc(x, y, 3 + (1 - fresh) * TW * 0.34, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.fillStyle = s.keep ? `rgba(240, 210, 122, ${0.95 * al})` : `rgba(242, 240, 232, ${0.7 * al})`;
+        ctx.beginPath(); ctx.arc(x, y, s.keep ? 3.2 : 2.5, 0, Math.PI * 2); ctx.fill();
       });
-      if (plan > 0.6) {
-        ctx.setLineDash([2, 5]);
-        ctx.strokeStyle = `rgba(240, 210, 122, ${0.22 * clamp01((plan - 0.6) / 0.4) * lit})`;
-        cur.forEach(([a, b]) => poly([P(a, b), P(a + 1, b), P(a + 1, b + 1), P(a, b + 1)], null, ctx.strokeStyle));
-      }
-      ctx.restore();
 
-      const scene = [];
-      cur.forEach(([a, b, hh], k) => scene.push({ t: "active", i: anchor.i + a, j: anchor.j + b, hgt: hh, k }));
-      scene.sort((p, q) => (p.i + p.j) - (q.i + q.j) || p.i - q.i);
-      for (const it of scene) {
-        drawBlock(it, t, lit);
-      }
-
-      // vertical construction guides at the outer corners, until the blocks are up
-      const riseEnd = PLAN + STAG * (cur.length - 1) + RISE;
-      const gA = clamp01(plan * 1.4) * (1 - clamp01((t - PLAN) / (riseEnd - PLAN)));
-      if (gA > 0) {
-        const maxH = Math.max(...cur.map((c) => c[2])) * UH * 1.25;
-        ctx.save(); ctx.setLineDash([3, 5]);
-        ctx.strokeStyle = `rgba(240, 210, 122, ${0.4 * gA})`;
-        corners.forEach(([x, y]) => {
-          const p = P(x, y);
-          ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0], p[1] - maxH * clamp01(plan * 1.2)); ctx.stroke();
+      // 2 · define: a dashed outline closes around the signals that matter
+      if (pD > 0) {
+        ctx.save();
+        ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2;
+        ctx.strokeStyle = `rgba(240, 210, 122, ${(0.2 + 0.6 * pD) * lit})`;
+        const shown = edges.length * clamp01((pD - 0.2) / 0.75);
+        edges.forEach(([[x1, y1], [x2, y2]], k) => {
+          const f = clamp01(shown - k);
+          if (f <= 0) return;
+          const a = P(x1, y1), b = P(x1 + (x2 - x1) * f, y1 + (y2 - y1) * f);
+          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
         });
         ctx.restore();
       }
 
-      // 3 · dashed ring over the tallest block once the building stands
-      if (t > riseEnd && lit > 0) {
-        const top = cur.reduce((m, c) => (c[2] > m[2] ? c : m), cur[0]);
-        const c = up(P(top[0] + 0.5, top[1] + 0.5), top[2] * UH);
-        ctx.save(); ctx.setLineDash([2, 4]);
-        ctx.strokeStyle = `rgba(240, 210, 122, ${0.45 * lit * clamp01((t - riseEnd) / 400)})`;
-        ctx.beginPath(); ctx.arc(c[0], c[1], TW * 0.6, 0, Math.PI * 2); ctx.stroke();
+      // 3 · prioritize: the cells inside the outline get their order, then construction guides go up
+      if (pP > 0) {
+        ctx.save();
+        ctx.setLineDash([2, 5]);
+        cur.forEach(([a, b], k) => {
+          const f = clamp01((pP - k * 0.07) / 0.25);
+          if (f <= 0) return;
+          const gone = clamp01((t - tBuild - k * STAG) / (RISE * 0.6));   // the number leaves as its block rises
+          poly([P(a, b), P(a + 1, b), P(a + 1, b + 1), P(a, b + 1)], `rgba(240, 210, 122, ${0.07 * f * lit})`, `rgba(240, 210, 122, ${0.28 * f * lit})`);
+          if (gone < 1) {
+            const [x, y] = P(a + 0.5, b + 0.5);
+            ctx.fillStyle = `rgba(240, 210, 122, ${0.9 * f * (1 - gone) * lit})`;
+            ctx.font = `600 ${Math.round(TW * 0.21)}px "JetBrains Mono", monospace`;
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText(String(k + 1), x, y + 1);
+          }
+        });
         ctx.restore();
+        const gA = clamp01((pP - 0.4) / 0.4) * (1 - clamp01((t - tBuild) / (buildEnd(cur.length) - tBuild)));
+        if (gA > 0) {
+          const maxH = Math.max(...cur.map((c) => c[2])) * UH * 1.25;
+          ctx.save(); ctx.setLineDash([3, 5]);
+          ctx.strokeStyle = `rgba(240, 210, 122, ${0.4 * gA * lit})`;
+          corners.forEach(([x, y]) => {
+            const p = P(x, y);
+            ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0], p[1] - maxH * clamp01((pP - 0.4) / 0.5)); ctx.stroke();
+          });
+          ctx.restore();
+        }
+      }
+
+      // 4 · build: blocks rise in priority order (drawn back to front)
+      if (t > tBuild) {
+        // keep the outline visible under the building
+        ctx.save(); ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = `rgba(240, 210, 122, ${0.5 * lit})`;
+        edges.forEach(([[x1, y1], [x2, y2]]) => { const a = P(x1, y1), b = P(x2, y2); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); });
+        ctx.restore();
+        cur.map(([a, b, hh], k) => ({ i: anchor.i + a, j: anchor.j + b, hgt: hh, k }))
+          .sort((p, q) => (p.i + p.j) - (q.i + q.j) || p.i - q.i)
+          .forEach((it) => drawBlock(it, t, lit));
+        const end = buildEnd(cur.length);
+        if (t > end && lit > 0) {          // dashed ring over the tallest block once the building stands
+          const top = cur.reduce((m, c) => (c[2] > m[2] ? c : m), cur[0]);
+          const c = up(P(top[0] + 0.5, top[1] + 0.5), top[2] * UH);
+          ctx.save(); ctx.setLineDash([2, 4]);
+          ctx.strokeStyle = `rgba(240, 210, 122, ${0.45 * lit * clamp01((t - end) / 400)})`;
+          ctx.beginPath(); ctx.arc(c[0], c[1], TW * 0.6, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // caption under the plot: which phase we are in (same names as "How I work")
+      if (phaseNames.length === 4) {
+        const ph = t < U ? 0 : t < U + D ? 1 : t < tBuild ? 2 : 3;
+        const segStart = [0, U, U + D, tBuild][ph];
+        const inA = clamp01((t - segStart) / 300);
+        const outA = ph < 3 ? 1 - clamp01((t - ([U, U + D, tBuild][ph] - 250)) / 250) : 1;
+        const al = (reduce ? 1 : inA * outA) * lit;
+        if (al > 0.01) {
+          const low = edges.reduce((m, [[x1, y1], [x2, y2]]) => Math.max(m, P(x1, y1)[1], P(x2, y2)[1]), 0);
+          const [cx] = P(cur.reduce((s, [a]) => s + a + 0.5, 0) / cur.length, cur.reduce((s, [, b]) => s + b + 0.5, 0) / cur.length);
+          const label = `0${ph + 1}  ${phaseNames[ph].toUpperCase()}`;
+          ctx.save();
+          ctx.font = `500 ${w < 720 ? 10 : 11}px "JetBrains Mono", monospace`;
+          ctx.textAlign = "center"; ctx.textBaseline = "top";
+          if (ctx.letterSpacing !== undefined) ctx.letterSpacing = "1.5px";
+          const tw = ctx.measureText(label).width, y = low + TW * 0.45;
+          ctx.fillStyle = `rgba(16, 14, 11, ${0.6 * al})`;
+          ctx.beginPath(); ctx.roundRect ? ctx.roundRect(cx - tw / 2 - 12, y - 6, tw + 24, 24, 12) : ctx.rect(cx - tw / 2 - 12, y - 6, tw + 24, 24); ctx.fill();
+          ctx.strokeStyle = `rgba(240, 210, 122, ${0.35 * al})`; ctx.stroke();
+          ctx.fillStyle = `rgba(240, 210, 122, ${0.95 * al})`;
+          ctx.fillText(label, cx, y + 1);
+          ctx.restore();
+        }
       }
     }
 
-    // 2 · build = each block rises in turn, lit, to its own height
     function drawBlock(it, t, lit) {
-      const r = ease(clamp01((t - PLAN - it.k * STAG) / RISE));
+      const r = ease(clamp01((t - tBuild - it.k * STAG) / RISE));
       if (r <= 0) return;
       const H = it.hgt * UH * r;
       const a = 0.25 + 0.75 * lit;
