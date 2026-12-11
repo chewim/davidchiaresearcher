@@ -3243,3 +3243,16 @@ body .hero.hero--pano .hero__title { font-size: clamp(2.1rem, 3.3vw, 3.3rem); li
   .dc-id__photo { width: 80px; height: 80px; }
 }
 .dc-id__photo { object-position: 50% 50%; }
+/* Cómo trabajo (móvil): la malla no va enmarcada, se funde con el fondo */
+@media (max-width: 720px) {
+  .how:not(.is-static) .how__canvas {
+    position: absolute; left: calc(-1 * var(--edge, 20px)); right: calc(-1 * var(--edge, 20px)); width: auto;
+    top: calc(-1 * (var(--hdr-h, 58px) + 8px)); height: calc(100% + var(--hdr-h, 58px) + 8px + 22svh);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 52%, rgba(0,0,0,.4) 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 52%, rgba(0,0,0,.4) 72%, transparent 100%);
+    pointer-events: none;
+  }
+  .how:not(.is-static) .how__visual { z-index: 0; }
+  .how:not(.is-static) .how__text { position: relative; z-index: 1; }
+  .how:not(.is-static) .how__cap { z-index: 1; }
+}

@@ -657,7 +657,7 @@
     const sig = SHAPE.map(([a, b], k) => ({ a, b, at: 0.12 + k * 0.1, keep: true }))
       .concat(NOISE.map(([a, b], k) => ({ a, b, at: 0.06 + k * 0.085, keep: false })))
       .sort((p, q) => p.at - q.at);
-    let w = 0, h = 0, TW = 50, UH = 17, ox = 0, oy = 0, prog = reduce ? 1 : 0, phase = -1;
+    let w = 0, h = 0, bw = 0, bh = 0, TW = 50, UH = 17, ox = 0, oy = 0, prog = reduce ? 1 : 0, phase = -1;
     const iso = (i, j) => [ox + (i - j) * TW / 2, oy + (i + j) * TW / 4];
     const up = (p, z) => [p[0], p[1] - z];
     const c01 = (v) => Math.max(0, Math.min(1, v));
@@ -675,8 +675,13 @@
       w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      TW = Math.max(18, Math.min(w / 9, h / 6.2)); UH = TW * 0.34;
-      ox = w / 2; oy = h * 0.7 - TW * 0.75;     // footprint centred, room above for the tallest block
+      // the drawing is laid out on the visual box; on mobile the canvas bleeds
+      // past it (the mesh fades into the background instead of being framed)
+      const box = canvas.parentElement;
+      bw = box.clientWidth || w; bh = box.clientHeight || h;
+      const bx = -canvas.offsetLeft, by = -canvas.offsetTop;
+      TW = Math.max(18, Math.min(bw / 9, bh / 6.2)); UH = TW * 0.34;
+      ox = bx + bw / 2; oy = by + bh * 0.7 - TW * 0.75;     // footprint centred, room above for the tallest block
       draw();
     }
     function draw() {
@@ -685,7 +690,7 @@
       ctx.lineWidth = 1;
       const p1 = c01(prog * 4), pD = c01(prog * 4 - 1), p2 = c01(prog * 4 - 2), p3 = c01(prog * 4 - 3);
       // mesh with a radial fade
-      const R = Math.max(w, h) * 0.62, [cx, cy] = iso(1.5, 1.5);
+      const R = Math.max(bw, bh) * (w > bw + 1 ? 0.8 : 0.62), [cx, cy] = iso(1.5, 1.5);
       const span = Math.ceil(Math.max(w, h) / TW) + 3;
       for (let k = -span; k <= span; k++) {
         [[iso(k, -span), iso(k, span)], [iso(-span, k), iso(span, k)]].forEach(([a, b]) => {
