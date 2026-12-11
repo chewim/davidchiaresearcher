@@ -3143,3 +3143,42 @@ body .hero.hero--pano .hero__title { font-size: clamp(2.1rem, 3.3vw, 3.3rem); li
 }
 /* titulares: reparto equilibrado de palabras entre líneas */
 .t-display, .hero__title { text-wrap: balance; }
+
+/* Cómo trabajo: números grandes en su propia columna + etiquetas de entregables */
+.how__step { display: grid; grid-template-columns: clamp(64px, 6.4vw, 104px) minmax(0, 1fr); column-gap: var(--sp-3); padding-left: 0; }
+.how__step > .how__t, .how__step > .how__body { grid-column: 2; }
+.how__n {
+  position: static; grid-column: 1; grid-row: 1; align-self: baseline;
+  font-family: var(--font-sans); font-size: clamp(2rem, 1rem + 2.6vw, 3.4rem); font-weight: 300; line-height: 1; letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums; text-transform: none; color: rgba(220, 215, 200, 0.22); transition: color 0.45s ease;
+}
+.how__step > .how__t { grid-row: 1; align-self: baseline; }
+.how__step.is-done .how__n { color: rgba(240, 210, 122, 0.45); }
+.how__step.is-active .how__n { color: var(--c-accent); }
+.how__d em, .how__lead em { font-style: normal; color: var(--c-text); }
+.how__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--sp-3) 0 var(--sp-1); }
+.how__tags span {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-muted);
+  padding: 5px 10px; border-radius: var(--r-pill); border: 1px solid var(--c-glass-line); background: var(--c-glass);
+}
+.how.is-static .how__n { color: var(--c-accent); }
+@media (max-width: 720px) {
+  .how__step { grid-template-columns: 44px minmax(0, 1fr); column-gap: var(--sp-2); }
+  .how__n { font-size: 1.75rem; }
+  .how__tags span { font-size: 10px; padding: 4px 8px; }
+}
+/* Móvil: solo la fase activa a la vista (las cuatro no caben con el texto completo); el contador marca el avance */
+@keyframes how-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 720px) {
+  .how:not(.is-static) .how__step:not(.is-active) { display: none; }
+  .how:not(.is-static) .how__step.is-active { animation: how-in 0.45s var(--ease-out) both; }
+  .how__visual { height: 24svh; }
+  .how__text { gap: 10px; }
+  .how__scroll { bottom: 14px; }
+}
+@media (max-width: 360px), (max-width: 720px) and (max-height: 680px) {
+  .how__visual { height: 19svh; }
+  .how__lead { font-size: 1rem; }
+}
+.fab.is-hidden-how { opacity: 0; transform: translate(-50%, 24px); pointer-events: none; }
+.floating-actions.is-hidden-how { opacity: 0; pointer-events: none; }

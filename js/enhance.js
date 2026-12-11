@@ -652,8 +652,8 @@
       w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      TW = Math.max(30, Math.min(w / 9, h / 5.2)); UH = TW * 0.34;
-      ox = w / 2 - TW * 0; oy = h * 0.62 - TW * 0.75;     // footprint centred, room above for the blocks
+      TW = Math.max(18, Math.min(w / 9, h / 6.2)); UH = TW * 0.34;
+      ox = w / 2; oy = h * 0.7 - TW * 0.75;     // footprint centred, room above for the tallest block
       draw();
     }
     function draw() {
@@ -1102,6 +1102,23 @@
         (entries) => cta.classList.toggle("is-hidden-hero", entries[0].intersectionRatio > 0.55),
         { threshold: [0, 0.55, 1] }
       ).observe(pano);
+    }
+
+    // On phones the "How I work" panel fills the screen: keep the capsule and back-to-top out of its way
+    const how = document.querySelector(".how__track");
+    if (how) {
+      const mq = window.matchMedia("(max-width: 720px)");
+      let tick = false;
+      const check = () => {
+        tick = false;
+        const r = how.getBoundingClientRect();
+        const inPanel = mq.matches && r.top <= 0 && r.bottom >= innerHeight;
+        cta.classList.toggle("is-hidden-how", inPanel);
+        wrap.classList.toggle("is-hidden-how", inPanel);
+      };
+      window.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(check); } }, { passive: true });
+      window.addEventListener("resize", check);
+      check();
     }
   }
 
