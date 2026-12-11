@@ -47,11 +47,11 @@
   const NAV_ITEMS = [
     { key: "investigaciones", hash: "investigaciones", match: ["home", "case"] },
     { key: "productos", hash: "productos", match: ["product"] },
-    { key: "contacto", hash: "contacto", match: ["home"] },
     { key: "sobreMi", page: ABOUT_PAGE, match: ["about"], avatar: true },
+    { key: "contacto", hash: "contacto", match: ["home"] },
   ];
-  // footer: Research, Products, About, Contact
-  const FOOTER_ITEMS = [NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[3], NAV_ITEMS[2]];
+  // same order in the footer: Research, Products, About, Contact
+  const FOOTER_ITEMS = NAV_ITEMS;
 
   function buildHref(item) {
     if (item.page) return item.page;
