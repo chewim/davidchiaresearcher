@@ -3172,3 +3172,18 @@ body .hero.hero--pano .hero__title { font-size: clamp(2.1rem, 3.3vw, 3.3rem); li
 /* más aire arriba y abajo para que no se pegue a las secciones vecinas */
 .awards { padding-block: clamp(96px, 15vh, 168px); }
 @media (max-width: 720px) { .awards { padding-block: clamp(80px, 12vh, 112px); } }
+/* footer como cierre: más aire arriba y abajo */
+#site-footer { padding-block: clamp(80px, 12vh, 136px) clamp(64px, 10vh, 120px); }
+.site-footer__inner { gap: clamp(28px, 4vh, 44px); }
+@media (max-width: 720px) { #site-footer { padding-block: 72px 112px; } }
+/* contacto + footer = la pantalla final completa en escritorio */
+@media (min-width: 900px) and (min-height: 640px) {
+  body[data-page="home"] .contact {
+    min-height: calc(100svh - clamp(80px, 12vh, 136px) - clamp(64px, 10vh, 120px) - 86px);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  body[data-page="home"] .contact > .container { width: 100%; }
+}
+/* contacto: agendar + LinkedIn, mismo botón */
+.contact__actions { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+.btn-duo__t svg { flex: none; }

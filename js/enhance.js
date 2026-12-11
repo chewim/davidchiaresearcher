@@ -1058,12 +1058,13 @@
     onScroll();
 
     // Hide the CTA while a contact block is already on screen (avoid redundancy)
-    const contactBlocks = document.querySelectorAll("#contacto, .case-cta");
+    const contactBlocks = document.querySelectorAll("#contacto, .case-cta, #site-footer");
     if (contactBlocks.length && "IntersectionObserver" in window) {
+      const seen = new Set();
       const io = new IntersectionObserver(
         (entries) => {
-          const anyVisible = entries.some((e) => e.isIntersecting);
-          cta.classList.toggle("is-hidden", anyVisible);
+          entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+          cta.classList.toggle("is-hidden", seen.size > 0);
         },
         { threshold: 0.3 }
       );
