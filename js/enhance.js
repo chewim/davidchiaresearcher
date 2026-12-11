@@ -849,7 +849,7 @@
       tick = false;
       items.forEach((it, k) => {
         const r = it.getBoundingClientRect();
-        const mark = innerHeight * (k === 0 ? 0.78 : 0.62);
+        const mark = innerHeight * (k === 0 ? 0.82 : 0.48);
         it.classList.toggle("is-lit", r.top + r.height / 2 < mark);
       });
     };

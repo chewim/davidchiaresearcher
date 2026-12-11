@@ -3226,3 +3226,6 @@ body .hero.hero--pano .hero__title { font-size: clamp(2.1rem, 3.3vw, 3.3rem); li
   .how:not(.is-static) .how__visual { height: 15svh; }
   .how:not(.is-static) .how__text { margin-top: 22px; }
 }
+/* laureles: encendido más pausado */
+.laur__leaf { transition-duration: 1.3s; }
+.laur__year, .laur__kind, .laur__name, .laur__sub { transition-duration: 1s; }
