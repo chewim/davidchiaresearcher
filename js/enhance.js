@@ -258,14 +258,17 @@
       (w < 720 ? NOISE_S : NOISE_L).forEach(([a, b]) => reserved.add((anchor.i + a) + "," + (anchor.j + b)));
       // cells where small cubes can surface from the mesh: away from the building and the text
       const copyTop = room;
-      spots = cells.filter((c) => !reserved.has(c.i + "," + c.j) && c.d > TW * 4.2 && c.y > top + TW * 0.6 && c.y < copyTop - TW * 0.4);
+      // (and out of the column above the building, where the phase badge sits)
+      spots = cells.filter((c) => !reserved.has(c.i + "," + c.j) && c.d > TW * 4.2 && c.y > top + TW * 1.6 && c.y < copyTop - TW * 0.4
+        && !(Math.abs(c.x - fx) < TW * 3.2 && c.y < fy));
       focus = [fx, fy];
+      hdrBottom = top;
       buildMesh();
     }
 
     // The mesh: the isometric grid drawn once to an offscreen canvas, with nodes at the
     // crossings and a radial fade, so it reads strongest around the building.
-    let meshCv = null, spots = [], focus = [0, 0], ghosts = [], nextGhost = 0;
+    let meshCv = null, spots = [], focus = [0, 0], ghosts = [], nextGhost = 0, hdrBottom = 0;
     function buildMesh() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       meshCv = meshCv || document.createElement("canvas");
@@ -506,19 +509,25 @@
         const outA = ph < 3 ? 1 - clamp01((t - ([U, U + D, tBuild][ph] - 250)) / 250) : 1;
         const al = (reduce ? 1 : inA * outA) * lit;
         if (al > 0.01) {
-          const low = edges.reduce((m, [[x1, y1], [x2, y2]]) => Math.max(m, P(x1, y1)[1], P(x2, y2)[1]), 0);
+          // above the building: over its tallest point (and its ring), never under the navbar
+          const hi = edges.reduce((m, [[x1, y1], [x2, y2]]) => Math.min(m, P(x1, y1)[1], P(x2, y2)[1]), Infinity);
+          const maxH = Math.max(...cur.map((c) => c[2])) * UH;
           const [cx] = P(cur.reduce((s, [a]) => s + a + 0.5, 0) / cur.length, cur.reduce((s, [, b]) => s + b + 0.5, 0) / cur.length);
           const label = `0${ph + 1}  ${phaseNames[ph].toUpperCase()}`;
+          const small = w < 720, fs = small ? 12 : 14, ph2 = small ? 30 : 36, padX = small ? 14 : 20;
           ctx.save();
-          ctx.font = `500 ${w < 720 ? 10 : 11}px "JetBrains Mono", monospace`;
-          ctx.textAlign = "center"; ctx.textBaseline = "top";
-          if (ctx.letterSpacing !== undefined) ctx.letterSpacing = "1.5px";
-          const tw = ctx.measureText(label).width, y = low + TW * 0.45;
-          ctx.fillStyle = `rgba(16, 14, 11, ${0.6 * al})`;
-          ctx.beginPath(); ctx.roundRect ? ctx.roundRect(cx - tw / 2 - 12, y - 6, tw + 24, 24, 12) : ctx.rect(cx - tw / 2 - 12, y - 6, tw + 24, 24); ctx.fill();
-          ctx.strokeStyle = `rgba(240, 210, 122, ${0.35 * al})`; ctx.stroke();
+          ctx.font = `500 ${fs}px "JetBrains Mono", monospace`;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          if (ctx.letterSpacing !== undefined) ctx.letterSpacing = "2px";
+          const tw = ctx.measureText(label).width;
+          const y = Math.max(hdrBottom + 14, hi - maxH - TW * 0.75 - ph2);
+          ctx.fillStyle = `rgba(16, 14, 11, ${0.7 * al})`;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(cx - tw / 2 - padX, y, tw + padX * 2, ph2, ph2 / 2); else ctx.rect(cx - tw / 2 - padX, y, tw + padX * 2, ph2);
+          ctx.fill();
+          ctx.strokeStyle = `rgba(240, 210, 122, ${0.4 * al})`; ctx.stroke();
           ctx.fillStyle = `rgba(240, 210, 122, ${0.95 * al})`;
-          ctx.fillText(label, cx, y + 1);
+          ctx.fillText(label, cx, y + ph2 / 2 + 1);
           ctx.restore();
         }
       }
