@@ -3407,17 +3407,17 @@ body .nav__link--about:hover .nav__avatar { transform: scale(1.1); box-shadow: 0
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
   body .hero.hero--pano .hero__card.reveal, body .hero.hero--pano .hero__card.reveal:not(.is-visible), body .hero.hero--pano .hero__card.reveal.is-visible {
     opacity: 1; transform: none; transition: none;
-    animation: hc-in 1s var(--ease-out) 0.95s both; position: relative;
+    animation: hc-in .75s var(--ease-out) .55s both; position: relative;
   }
   .hero.hero--pano .hero__card::after {
     content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
-    border: 1px solid var(--c-accent); opacity: 0; animation: hc-edge 1.8s ease 1.25s both;
+    border: 1px solid var(--c-accent); opacity: 0; animation: hc-edge 1.5s ease .75s both;
   }
-  .hero.hero--pano .hero__card-img { animation: hc-img 1.15s var(--ease-out) 1.25s both; }
-  .hero.hero--pano .hero__card-t > * { animation: hc-txt .7s var(--ease-out) both; }
-  .hero.hero--pano .hero__card-t > :nth-child(1) { animation-delay: 1.35s; }
-  .hero.hero--pano .hero__card-t > :nth-child(2) { animation-delay: 1.47s; }
-  .hero.hero--pano .hero__card-t > :nth-child(3) { animation-delay: 1.6s; }
+  .hero.hero--pano .hero__card-img { animation: hc-img .9s var(--ease-out) .7s both; }
+  .hero.hero--pano .hero__card-t > * { animation: hc-txt .55s var(--ease-out) both; }
+  .hero.hero--pano .hero__card-t > :nth-child(1) { animation-delay: .8s; }
+  .hero.hero--pano .hero__card-t > :nth-child(2) { animation-delay: .88s; }
+  .hero.hero--pano .hero__card-t > :nth-child(3) { animation-delay: .96s; }
 }
 @keyframes hc-in { from { opacity: 0; transform: translateY(36px) scale(0.97); } to { opacity: 1; transform: none; } }
 @keyframes hc-edge { 0% { opacity: 0; } 35% { opacity: 0.55; } 100% { opacity: 0; } }
