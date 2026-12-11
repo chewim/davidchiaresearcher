@@ -88,6 +88,116 @@
     `;
   }
 
+
+  // Mega menu: research cases and products with a photo (desktop: hover panel · mobile: accordion)
+  const MEGA_ICONS = {
+    vr: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5A2.5 2.5 0 0 1 6 7h12a2.5 2.5 0 0 1 2.5 2.5v4.5A2.5 2.5 0 0 1 18 16.5h-3l-1.7-2.1a1.6 1.6 0 0 0-2.6 0L9 16.5H6A2.5 2.5 0 0 1 3.5 14z"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10H10l-4 3.5v-3.5H4.5z"/><path d="M8.5 9.5h7M8.5 12h4.5"/></svg>',
+    receipt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-1.85-1.3-1.85 1.3-1.8-1.3-1.8 1.3-1.85-1.3-1.85 1.3z"/><path d="M9.5 8h5M9.5 11.5h5M9.5 15h3"/></svg>',
+    key: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15.5" r="3.5"/><path d="m10.6 13 8.4-8.5M16 7.5l2.2 2.2M13.8 9.7l1.6 1.6"/></svg>',
+    car: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 15.5v-3l1.8-4.6A1.5 1.5 0 0 1 7.7 7h8.6a1.5 1.5 0 0 1 1.4.9l1.8 4.6v3z"/><path d="M4.5 12.5h15M6.5 15.5v2M17.5 15.5v2"/></svg>',
+  };
+  const MEGA = {
+    es: {
+      feat: "Destacado",
+      investigaciones: { all: "Ver todas las investigaciones", items: [
+        { href: "caso-triportation-es.html", title: "La barrera no era la edad", meta: "The Wise Dreams · VR", desc: "Tests con usuarios reales: una narrativa familiar como ancla en un mundo nuevo.", img: "assets/triportation-portada.jpg", thumb: "assets/triportation-portada-836.jpg", icon: "vr" },
+        { href: "caso-pujobaixo-es.html", title: "De WhatsApp a una red local", meta: "Pujobaixo · Movilidad", desc: "Un grupo de WhatsApp como experimento de campo para medir la demanda real.", img: "assets/pujobaixo-portada.jpg", thumb: "assets/pujobaixo-portada.jpg", icon: "chat" },
+      ] },
+      productos: { all: "Ver todos los productos", items: [
+        { href: "producto-pagopero-es.html", title: "Pagopero", meta: "En vivo · Branding", desc: "Listas de pagos compartidas para quien paga por adelantado.", img: "assets/dc/img/pagopero/uso-real.webp", pos: "50% 62%", icon: "receipt" },
+        { href: "producto-k-rooms-es.html", title: "K Rooms", meta: "En uso · Firebase", desc: "Gestor de ocupación para un centro cultural de 40 habitaciones.", img: "assets/dc/img/krooms/uso-real.webp", icon: "key" },
+        { href: "producto-pujobaixo-es.html", title: "Pujobaixo", meta: "En vivo · Supabase", desc: "Coche compartido entre el Berguedà y Barcelona.", img: "assets/dc/img/pujobaixo/portada-plazas-libres.webp", pos: "60% 50%", icon: "car" },
+      ] },
+      more: "Ver opciones de",
+    },
+    en: {
+      feat: "Featured",
+      investigaciones: { all: "See all research", items: [
+        { href: "caso-triportation.html", title: "The barrier wasn't age", meta: "The Wise Dreams · VR", desc: "Testing with real users: a familiar narrative as an anchor in a new world.", img: "assets/triportation-portada.jpg", thumb: "assets/triportation-portada-836.jpg", icon: "vr" },
+        { href: "caso-pujobaixo.html", title: "From WhatsApp to a local network", meta: "Pujobaixo · Mobility", desc: "A WhatsApp group as a field experiment to measure real demand.", img: "assets/pujobaixo-portada.jpg", thumb: "assets/pujobaixo-portada.jpg", icon: "chat" },
+      ] },
+      productos: { all: "See all products", items: [
+        { href: "producto-pagopero.html", title: "Pagopero", meta: "Live · Branding", desc: "Shared payment lists for whoever pays upfront.", img: "assets/dc/img/pagopero/uso-real.webp", pos: "50% 62%", icon: "receipt" },
+        { href: "producto-k-rooms.html", title: "K Rooms", meta: "In use · Firebase", desc: "Room occupancy manager for a 40-room cultural centre.", img: "assets/dc/img/krooms/uso-real.webp", icon: "key" },
+        { href: "producto-pujobaixo.html", title: "Pujobaixo", meta: "Live · Supabase", desc: "Carpooling between the Berguedà and Barcelona.", img: "assets/dc/img/pujobaixo/portada-plazas-libres.webp", pos: "60% 50%", icon: "car" },
+      ] },
+      more: "Show options for",
+    },
+  };
+  const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+  function megaPanel(key, allHref, label) {
+    const m = MEGA[LANG][key]; if (!m) return "";
+    const items = m.items.map((it, i) => `<li><a class="mega__item${i ? "" : " is-on"}" href="${it.href}" data-i="${i}"><span class="mega__ico">${MEGA_ICONS[it.icon]}</span><span class="mega__txt"><b>${it.title}</b><small>${it.meta}</small></span><span class="mega__arr">${ARROW}</span></a></li>`).join("");
+    const pics = m.items.map((it, i) => `<img data-src="${it.img}" alt="" decoding="async"${it.pos ? ` style="object-position:${it.pos}"` : ""}${i ? "" : ' class="is-on"'}>`).join("");
+    return `<div class="mega" data-mega="${key}" aria-label="${label}">
+      <div class="mega__list"><p class="mega__lab">${label}</p><ul>${items}</ul><a class="mega__all" href="${allHref}">${m.all}${ARROW}</a></div>
+      <a class="mega__feat" href="${m.items[0].href}" tabindex="-1" aria-hidden="true"><span class="mega__pic">${pics}</span><span class="mega__cap"><small>${MEGA[LANG].feat}</small><b>${m.items[0].title}</b><span>${m.items[0].desc}</span></span></a>
+    </div>`;
+  }
+  function megaSub(key) {
+    const m = MEGA[LANG][key]; if (!m) return "";
+    return `<ul class="nav__sub" id="sub-${key}">${m.items.map((it) => `<li><a class="nav__subitem" href="${it.href}"><span class="nav__thumb"><img data-src="${it.thumb || it.img}" alt="" decoding="async"${it.pos ? ` style="object-position:${it.pos}"` : ""}></span><span class="mega__txt"><b>${it.title}</b><small>${it.meta}</small></span></a></li>`).join("")}</ul>`;
+  }
+
+  function initMega(mount) {
+    const desk = window.matchMedia("(hover: hover) and (min-width: 721px)");
+    const load = (root) => root.querySelectorAll("img[data-src]").forEach((im) => { im.src = im.dataset.src; im.removeAttribute("data-src"); });
+    // desktop: hover / focus panels
+    let openKey = null, tOpen = 0, tClose = 0;
+    const panels = {};
+    mount.querySelectorAll(".mega").forEach((p) => (panels[p.dataset.mega] = p));
+    const setOpen = (key) => {
+      clearTimeout(tClose); clearTimeout(tOpen);
+      if (openKey === key) return;
+      Object.entries(panels).forEach(([k, p]) => p.classList.toggle("is-open", k === key));
+      mount.querySelectorAll(".nav__link[data-mega]").forEach((l) => l.classList.toggle("is-mega", l.dataset.mega === key));
+      mount.classList.toggle("has-mega", !!key);
+      if (key) load(panels[key]);
+      openKey = key;
+    };
+    const later = () => { clearTimeout(tClose); tClose = setTimeout(() => setOpen(null), 180); };
+    mount.querySelectorAll(".nav__link[data-mega]").forEach((l) => {
+      l.addEventListener("mouseenter", () => { if (!desk.matches) return; clearTimeout(tClose); clearTimeout(tOpen); tOpen = setTimeout(() => setOpen(l.dataset.mega), openKey ? 0 : 70); });
+      l.addEventListener("mouseleave", () => { clearTimeout(tOpen); if (desk.matches) later(); });
+      l.addEventListener("focus", () => { if (desk.matches) setOpen(l.dataset.mega); });
+    });
+    mount.querySelectorAll(".nav__link:not([data-mega])").forEach((l) => {
+      l.addEventListener("mouseenter", () => { if (desk.matches && openKey) setOpen(null); });
+      l.addEventListener("focus", () => openKey && setOpen(null));
+    });
+    Object.values(panels).forEach((p) => {
+      const m = MEGA[LANG][p.dataset.mega];
+      const imgs = p.querySelectorAll(".mega__pic img"), feat = p.querySelector(".mega__feat");
+      p.addEventListener("mouseenter", () => clearTimeout(tClose));
+      p.addEventListener("mouseleave", later);
+      p.addEventListener("focusout", (e) => { if (!mount.contains(e.relatedTarget)) setOpen(null); });
+      p.querySelectorAll(".mega__item").forEach((a) => {
+        const on = () => {
+          const i = +a.dataset.i, it = m.items[i];
+          p.querySelectorAll(".mega__item").forEach((x) => x.classList.toggle("is-on", x === a));
+          imgs.forEach((im, k) => im.classList.toggle("is-on", k === i));
+          feat.href = it.href;
+          feat.querySelector("b").textContent = it.title;
+          feat.querySelector(".mega__cap > span").textContent = it.desc;
+        };
+        a.addEventListener("mouseenter", on); a.addEventListener("focus", on);
+      });
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && openKey) { const k = openKey; setOpen(null); const l = mount.querySelector(`.nav__link[data-mega="${k}"]`); l && l.focus(); } });
+    window.addEventListener("scroll", () => { if (openKey && window.scrollY > 40 && !mount.matches(":hover")) setOpen(null); }, { passive: true });
+    // mobile: accordion with photos
+    mount.querySelectorAll(".nav__more").forEach((b) => {
+      b.addEventListener("click", () => {
+        const li = b.closest("li"), open = !li.classList.contains("is-expanded");
+        mount.querySelectorAll(".nav__list > li.is-expanded").forEach((x) => { if (x !== li) { x.classList.remove("is-expanded"); x.querySelector(".nav__more").setAttribute("aria-expanded", "false"); } });
+        li.classList.toggle("is-expanded", open); b.setAttribute("aria-expanded", String(open));
+        if (open) load(li);
+      });
+    });
+  }
+
   function renderHeader() {
     const mount = document.getElementById("site-header");
     if (!mount) return;
@@ -97,8 +207,11 @@
       const isActive = item.match.includes(currentPage);
       const href = buildHref(item);
       const pic = item.avatar ? '<img class="nav__avatar" src="assets/avatar.jpg" alt="" width="20" height="20">' : (NAV_ICONS[item.key] || "");
-      return `<li><a class="nav__link nav__link--${item.key}${item.avatar ? " nav__link--about" : ""}" href="${href}"${isActive ? ' aria-current="page"' : ""}>${pic}<span class="nav__txt">${t.nav[item.key]}</span></a></li>`;
+      const mega = MEGA[LANG][item.key];
+      const more = mega ? `<button class="nav__more" type="button" aria-expanded="false" aria-controls="sub-${item.key}" aria-label="${MEGA[LANG].more} ${t.nav[item.key]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>${megaSub(item.key)}` : "";
+      return `<li${mega ? ' class="has-sub"' : ""}><a class="nav__link nav__link--${item.key}${item.avatar ? " nav__link--about" : ""}" href="${href}"${isActive ? ' aria-current="page"' : ""}${mega ? ` data-mega="${item.key}"` : ""}>${pic}<span class="nav__txt">${t.nav[item.key]}</span></a>${more}</li>`;
     }).join("");
+    const megas = NAV_ITEMS.filter((item) => MEGA[LANG][item.key]).map((item) => megaPanel(item.key, buildHref(item), t.nav[item.key])).join("");
 
     mount.innerHTML = `
       <div class="site-header__inner">
@@ -111,7 +224,9 @@
           ${renderLangSwitch()}
         </nav>
       </div>
+      ${megas}
     `;
+    initMega(mount);
 
     const toggle = mount.querySelector(".nav__toggle");
     const nav = mount.querySelector(".nav");
