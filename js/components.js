@@ -50,6 +50,12 @@
     { key: "sobreMi", page: ABOUT_PAGE, match: ["about"], avatar: true },
     { key: "contacto", hash: "contacto", match: ["home"] },
   ];
+  // Navbar icons (stroke = currentColor); each has its own hover motion in CSS
+  const NAV_ICONS = {
+    investigaciones: '<svg class="nav__ico" viewBox="0 0 24 24" aria-hidden="true"><g class="ico-lens"><circle cx="10.5" cy="10.5" r="6"/><path class="ico-glint" d="M8 8.4a3.4 3.4 0 0 1 2.4-1.1"/><path d="m15 15 5 5"/></g></svg>',
+    productos: '<svg class="nav__ico" viewBox="0 0 24 24" aria-hidden="true"><path class="ico-base" d="M4 10.2v6.3L12 21l8-4.5v-6.3M12 21v-6.3"/><path class="ico-top" d="M12 5.5 20 10l-8 4.5L4 10z"/></svg>',
+    contacto: '<svg class="nav__ico" viewBox="0 0 24 24" aria-hidden="true"><g class="ico-plane"><path d="M20.5 3.5 3.8 10.2l6.6 2.9 2.9 6.6z"/><path d="m20.5 3.5-10.1 9.6"/></g></svg>',
+  };
   // same order in the footer: Research, Products, About, Contact
   const FOOTER_ITEMS = NAV_ITEMS;
 
@@ -90,8 +96,8 @@
     const links = NAV_ITEMS.map((item) => {
       const isActive = item.match.includes(currentPage);
       const href = buildHref(item);
-      const pic = item.avatar ? '<img class="nav__avatar" src="assets/avatar.jpg" alt="" width="20" height="20">' : "";
-      return `<li><a class="nav__link${item.avatar ? " nav__link--about" : ""}" href="${href}"${isActive ? ' aria-current="page"' : ""}>${pic}${t.nav[item.key]}</a></li>`;
+      const pic = item.avatar ? '<img class="nav__avatar" src="assets/avatar.jpg" alt="" width="20" height="20">' : (NAV_ICONS[item.key] || "");
+      return `<li><a class="nav__link nav__link--${item.key}${item.avatar ? " nav__link--about" : ""}" href="${href}"${isActive ? ' aria-current="page"' : ""}>${pic}<span class="nav__txt">${t.nav[item.key]}</span></a></li>`;
     }).join("");
 
     mount.innerHTML = `
