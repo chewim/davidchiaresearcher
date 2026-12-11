@@ -107,7 +107,7 @@
       productos: { all: "Ver todos los productos", items: [
         { href: "producto-pagopero-es.html", title: "Pagopero", meta: "En vivo · Branding", desc: "Listas de pagos compartidas para quien paga por adelantado.", img: "assets/dc/img/pagopero/uso-real.webp", pos: "50% 62%", icon: "receipt" },
         { href: "producto-k-rooms-es.html", title: "K Rooms", meta: "En uso · Firebase", desc: "Gestor de ocupación para un centro cultural de 40 habitaciones.", img: "assets/dc/img/krooms/uso-real.webp", icon: "key" },
-        { href: "producto-pujobaixo-es.html", title: "Pujobaixo", meta: "En vivo · Supabase", desc: "Coche compartido entre el Berguedà y Barcelona.", img: "assets/dc/img/pujobaixo/portada-plazas-libres.webp", pos: "60% 50%", icon: "car" },
+        { href: "producto-pujobaixo-es.html", title: "Pujobaixo", meta: "En vivo · Supabase", desc: "Coche compartido entre el Berguedà y Barcelona.", img: "assets/dc/img/cards/pujobaixo-wide.webp", thumb: "assets/dc/img/cards/pujobaixo-0.webp", icon: "car" },
       ] },
       more: "Ver opciones de",
     },
@@ -120,7 +120,7 @@
       productos: { all: "See all products", items: [
         { href: "producto-pagopero.html", title: "Pagopero", meta: "Live · Branding", desc: "Shared payment lists for whoever pays upfront.", img: "assets/dc/img/pagopero/uso-real.webp", pos: "50% 62%", icon: "receipt" },
         { href: "producto-k-rooms.html", title: "K Rooms", meta: "In use · Firebase", desc: "Room occupancy manager for a 40-room cultural centre.", img: "assets/dc/img/krooms/uso-real.webp", icon: "key" },
-        { href: "producto-pujobaixo.html", title: "Pujobaixo", meta: "Live · Supabase", desc: "Carpooling between the Berguedà and Barcelona.", img: "assets/dc/img/pujobaixo/portada-plazas-libres.webp", pos: "60% 50%", icon: "car" },
+        { href: "producto-pujobaixo.html", title: "Pujobaixo", meta: "Live · Supabase", desc: "Carpooling between the Berguedà and Barcelona.", img: "assets/dc/img/cards/pujobaixo-wide.webp", thumb: "assets/dc/img/cards/pujobaixo-0.webp", icon: "car" },
       ] },
       more: "Show options for",
     },
