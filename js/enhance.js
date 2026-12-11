@@ -42,38 +42,39 @@
    * ------------------------------------------------------------------- */
   function splitTitleLines(el) {
     if (el.dataset.split === "1") return;
-    const text = el.textContent.trim().replace(/\s+/g, " ");
-    const words = text.split(" ").filter(Boolean);
-    if (words.length < 2) return; // nothing meaningful to split
+    // <br> in the markup marks a deliberate break (e.g. one sentence per line);
+    // each part still wraps naturally (balanced) if it doesn't fit the width
+    const parts = el.innerHTML.split(/<br\s*\/?>/i).map((h) => {
+      const d = document.createElement("div"); d.innerHTML = h; return d.textContent.trim().replace(/\s+/g, " ");
+    }).filter(Boolean);
+    if (parts.join(" ").split(" ").length < 2) return; // nothing meaningful to split
 
     // Measure line breaks on the actual continuous text run (not separate
-    // word spans): splitting words into sibling <span> + text-node pairs can
-    // shape/wrap a hair differently than the final single text node once
-    // reassembled, which occasionally let a word "fit" during measurement
-    // and then wrap inside its own locked-in line. Range() over the real
-    // text node sidesteps that mismatch entirely.
-    el.textContent = text;
-    const textNode = el.firstChild;
-    const range = document.createRange();
+    // word spans), with Range() over the real text node, so the lines we
+    // lock in are exactly the ones the browser lays out.
     const lines = [];
-    let lineStart = 0;
-    let lastTop = null;
-    let pos = 0;
-    words.forEach((word) => {
-      const start = pos;
-      const end = start + word.length;
-      pos = end + 1; // skip the following space
-      range.setStart(textNode, start);
-      range.setEnd(textNode, end);
-      const top = range.getBoundingClientRect().top;
-      if (lastTop === null) lastTop = top;
-      if (top !== lastTop) {
-        lines.push(text.slice(lineStart, start).trim());
-        lineStart = start;
-        lastTop = top;
-      }
+    parts.forEach((text) => {
+      const words = text.split(" ");
+      el.textContent = text;
+      const textNode = el.firstChild;
+      const range = document.createRange();
+      let lineStart = 0, lastTop = null, pos = 0;
+      words.forEach((word) => {
+        const start = pos;
+        const end = start + word.length;
+        pos = end + 1; // skip the following space
+        range.setStart(textNode, start);
+        range.setEnd(textNode, end);
+        const top = range.getBoundingClientRect().top;
+        if (lastTop === null) lastTop = top;
+        if (top !== lastTop) {
+          lines.push(text.slice(lineStart, start).trim());
+          lineStart = start;
+          lastTop = top;
+        }
+      });
+      lines.push(text.slice(lineStart).trim());
     });
-    lines.push(text.slice(lineStart).trim());
 
     el.textContent = "";
     lines.forEach((lineText, i) => {

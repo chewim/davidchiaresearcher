@@ -3141,3 +3141,5 @@ body .hero.hero--pano .hero__title { font-size: clamp(2.1rem, 3.3vw, 3.3rem); li
   .hero.hero--pano .hero__card.reveal { transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
   .hero.hero--pano .hero__card.reveal.is-visible { opacity: 1; transform: none; }
 }
+/* titulares: reparto equilibrado de palabras entre líneas */
+.t-display, .hero__title { text-wrap: balance; }
