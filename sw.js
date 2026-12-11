@@ -2,13 +2,13 @@
    Pages: network first (3.5 s), then the cached copy, then the offline page.
    CSS, JS, fonts and images: served from cache at once and refreshed in the background.
    Videos are left to the browser (range requests). */
-const VERSION = "dc-2026-12-11b";
+const VERSION = "dc-2026-12-11c";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
 const PRECACHE = [
   "./", "index.html", "index-es.html", "offline.html",
   "assets/fonts/inter-latin.woff2", "assets/fonts/jetbrains-mono-latin.woff2",
-  "assets/favicon.svg?v=3", "assets/avatar.jpg",
+  "assets/favicon.svg?v=4", "assets/avatar.jpg",
 ];
 const MAX_ASSETS = 160;
 const TIMEOUT = 3500;
