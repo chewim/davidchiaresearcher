@@ -3433,3 +3433,14 @@ body .nav__link--about:hover .nav__avatar { transform: scale(1.1); box-shadow: 0
 @media (prefers-reduced-motion: reduce) { .how__scroll .t-label:first-child::after { animation: none; } }
 /* la barra se lee como 4 tramos: queda claro cuánto falta */
 .how__rail { width: 96px; height: 2px; -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(25% - 3px), transparent calc(25% - 3px) 25%); mask-image: repeating-linear-gradient(90deg, #000 0 calc(25% - 3px), transparent calc(25% - 3px) 25%); background: rgba(242, 240, 232, 0.18); }
+/* Cómo trabajo: la siguiente fase deja pasar un destello de luz cada pocos segundos → invita a bajar */
+@media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
+  .how:not(.is-static) .how__step.is-active + .how__step .how__t,
+  .how:not(.is-static) .how__step.is-active + .how__step .how__n {
+    background: linear-gradient(100deg, rgba(242, 240, 232, 0.2) 0%, rgba(242, 240, 232, 0.2) 42%, rgba(240, 210, 122, 0.75) 50%, rgba(242, 240, 232, 0.2) 58%, rgba(242, 240, 232, 0.2) 100%);
+    background-size: 280% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: how-glint 3.6s ease-in-out 1.2s infinite;
+  }
+  .how:not(.is-static) .how__step.is-active + .how__step .how__n { animation-delay: 1.1s; }
+}
+@keyframes how-glint { 0% { background-position: 100% 0; } 45%, 100% { background-position: 0% 0; } }
