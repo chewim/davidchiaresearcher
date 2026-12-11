@@ -670,7 +670,7 @@
     const sig = SHAPE.map(([a, b], k) => ({ a, b, at: 0.12 + k * 0.1, keep: true }))
       .concat(NOISE.map(([a, b], k) => ({ a, b, at: 0.06 + k * 0.085, keep: false })))
       .sort((p, q) => p.at - q.at);
-    let w = 0, h = 0, bw = 0, bh = 0, TW = 50, UH = 17, ox = 0, oy = 0, prog = reduce ? 1 : 0, phase = -1;
+    let w = 0, h = 0, bw = 0, bh = 0, TW = 50, UH = 17, ox = 0, oy = 0, prog = reduce ? 1 : 0, phase = -1, pre = 0, now = 0;
     const iso = (i, j) => [ox + (i - j) * TW / 2, oy + (i + j) * TW / 4];
     const up = (p, z) => [p[0], p[1] - z];
     const c01 = (v) => Math.max(0, Math.min(1, v));
@@ -717,15 +717,24 @@
       vg.addColorStop(0, "rgba(19, 17, 13, 0)"); vg.addColorStop(1, "rgba(19, 17, 13, 1)");
       ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
 
-      // 1 · understand: signals light up across the mesh
-      sig.forEach((s) => {
-        const a = c01((p1 - s.at) / 0.12);
+      // 1 · understand: signals light up across the mesh. They start appearing while the
+      // section scrolls in (so the panel never looks empty / "finished"), and the ones still
+      // to come wait as faint pulsing dots: there is more ahead.
+      const p1v = Math.max(p1, pre);
+      sig.forEach((s, k) => {
+        const a = c01((p1v - s.at) / 0.12);
+        if (a < 1 && pD < 1) {
+          const [gx, gy] = iso(s.a + 0.5, s.b + 0.5);
+          const pulse = 0.55 + 0.45 * Math.sin(now / 520 + k * 1.7);
+          ctx.fillStyle = `rgba(240, 210, 122, ${0.22 * (1 - a) * (1 - pD) * pulse})`;
+          ctx.beginPath(); ctx.arc(gx, gy, 2.2, 0, Math.PI * 2); ctx.fill();
+        }
         if (a <= 0) return;
         const drop = s.keep ? c01((p2 - 0.15) / 0.4) : c01(pD / 0.45);   // 2 · define: the noise drops out; 3 · the kept signals become cells
         const alpha = a * (1 - drop);
         if (alpha <= 0.01) return;
         const [x, y] = iso(s.a + 0.5, s.b + 0.5);
-        const fresh = 1 - c01((p1 - s.at - 0.12) / 0.25);
+        const fresh = 1 - c01((p1v - s.at - 0.12) / 0.25);
         if (fresh > 0) { ctx.strokeStyle = `rgba(240, 210, 122, ${0.5 * fresh * alpha})`; ctx.beginPath(); ctx.arc(x, y, 4 + (1 - fresh) * TW * 0.35, 0, Math.PI * 2); ctx.stroke(); }
         ctx.fillStyle = s.keep ? `rgba(240, 210, 122, ${0.95 * alpha})` : `rgba(242, 240, 232, ${0.75 * alpha})`;
         ctx.beginPath(); ctx.arc(x, y, s.keep ? 3.2 : 2.6, 0, Math.PI * 2); ctx.fill();
@@ -787,6 +796,7 @@
       const total = track.offsetHeight - window.innerHeight;
       sec.classList.toggle("is-static", isStatic());
       prog = isStatic() ? 1 : c01(-r.top / Math.max(1, total));
+      pre = isStatic() ? 0 : 0.5 * c01((window.innerHeight - r.top) / window.innerHeight);   // head start while it scrolls in
       const ph = Math.min(3, Math.floor(prog * 4 + 0.0001));
       if (ph !== phase) {
         phase = ph;
@@ -804,6 +814,17 @@
     window.addEventListener("resize", () => { phase = -1; update(); resize(); });
     resize(); update();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    // idle pulse of the dots still to come (only while phase 1 is on screen)
+    if (!reduce && "IntersectionObserver" in window) {
+      let on = false, raf = 0, last = 0;
+      const loop = (t) => {
+        if (!on) return;
+        raf = requestAnimationFrame(loop);
+        if (t - last < 40 || phase > 0 || isStatic()) return;
+        last = t; now = t; draw();
+      };
+      new IntersectionObserver((es) => { on = es[0].isIntersecting; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(loop); }).observe(sec);
+    }
   }
 
   /* Research cases: the chain (starting point → finding → decision) plays in when the case is on screen */

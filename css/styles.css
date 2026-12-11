@@ -3423,3 +3423,13 @@ body .nav__link--about:hover .nav__avatar { transform: scale(1.1); box-shadow: 0
 @keyframes hc-edge { 0% { opacity: 0; } 35% { opacity: 0.55; } 100% { opacity: 0; } }
 @keyframes hc-img { from { clip-path: inset(0 0 0 100% round var(--r-m)); transform: scale(1.08); } to { clip-path: inset(0 0 0 0 round var(--r-m)); transform: none; } }
 @keyframes hc-txt { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* Cómo trabajo: el indicador invita a seguir (flecha que baja en bucle mientras queda recorrido) */
+.how__scroll .t-label:first-child { display: inline-flex; align-items: center; gap: 8px; }
+.how__scroll .t-label:first-child::after {
+  content: ""; width: 7px; height: 7px; border-right: 1.5px solid var(--c-accent); border-bottom: 1.5px solid var(--c-accent);
+  transform: rotate(45deg); animation: how-nudge 1.6s ease-in-out infinite;
+}
+@keyframes how-nudge { 0%, 100% { transform: translateY(-2px) rotate(45deg); opacity: .5; } 50% { transform: translateY(3px) rotate(45deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .how__scroll .t-label:first-child::after { animation: none; } }
+/* la barra se lee como 4 tramos: queda claro cuánto falta */
+.how__rail { width: 96px; height: 2px; -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(25% - 3px), transparent calc(25% - 3px) 25%); mask-image: repeating-linear-gradient(90deg, #000 0 calc(25% - 3px), transparent calc(25% - 3px) 25%); background: rgba(242, 240, 232, 0.18); }
