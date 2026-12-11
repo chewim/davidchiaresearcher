@@ -3266,11 +3266,9 @@ body .hero.hero--pano .hero__title { font-size: clamp(2.1rem, 3.3vw, 3.3rem); li
 .nav__ico * { transform-box: fill-box; transition: transform .45s var(--ease-out), opacity .3s ease; }
 body .nav__link::before { display: none; }
 body .nav__link:hover .nav__ico, body .nav__link:focus-visible .nav__ico, body .nav__link[aria-current="page"] .nav__ico { color: var(--c-accent); }
-/* Investigaciones: la lupa se inclina y destella */
-.ico-lens { transform-origin: 44% 44%; }
-.ico-glint { opacity: 0; }
-body .nav__link--investigaciones:hover .ico-lens { transform: rotate(-14deg) scale(1.08); }
-body .nav__link--investigaciones:hover .ico-glint { opacity: 1; }
+/* Investigaciones: la aguja de la brújula encuentra el rumbo */
+.ico-needle { transform-origin: 50% 50%; }
+body .nav__link--investigaciones:hover .ico-needle, body .nav__link--investigaciones:focus-visible .ico-needle { transform: rotate(-45deg); }
 /* Productos: la cara superior del cubo se levanta (como los bloques de la malla) */
 .ico-top { transform-origin: 50% 100%; }
 body .nav__link--productos:hover .ico-top { transform: translateY(-3px); }
