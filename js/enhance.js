@@ -843,20 +843,27 @@
     const items = Array.from(document.querySelectorAll(".awards .laur"));
     if (!items.length) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { items.forEach((it) => it.classList.add("is-lit")); return; }
-    // each laurel lights when it reaches ~70% / ~55% of the viewport height, so they come on one after the other
+    const sec = document.querySelector(".awards");
+    const inner = sec.querySelector(".awards__inner");
+    const marks = [0.22, 0.62]; // share of the pause at which each laurel lights
     let tick = false;
     const update = () => {
       tick = false;
-      items.forEach((it, k) => {
-        const r = it.getBoundingClientRect();
-        const mark = innerHeight * (k === 0 ? 0.82 : 0.48);
-        it.classList.toggle("is-lit", r.top + r.height / 2 < mark);
-      });
+      const pinned = getComputedStyle(inner).position === "sticky";
+      if (pinned) {
+        const r = sec.getBoundingClientRect();
+        const top = parseFloat(getComputedStyle(inner).top) || 0;
+        const span = Math.max(1, r.height - inner.offsetHeight);
+        const p = (top - r.top) / span;
+        items.forEach((it, k) => it.classList.toggle("is-lit", p >= marks[k % marks.length]));
+      } else {
+        items.forEach((it, k) => { const b = it.getBoundingClientRect(); it.classList.toggle("is-lit", b.top + b.height / 2 < innerHeight * (k === 0 ? 0.82 : 0.48)); });
+      }
     };
     window.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
-    window.addEventListener("resize", update);
-    update();
+    window.addEventListener("resize", update); update();
   }
+
 
 
   /* Touch screens have no hover: the gallery shot nearest the centre shows its real colour */

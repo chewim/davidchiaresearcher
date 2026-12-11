@@ -3229,3 +3229,8 @@ body .hero.hero--pano .hero__title { font-size: clamp(2.1rem, 3.3vw, 3.3rem); li
 /* laureles: encendido más pausado */
 .laur__leaf { transition-duration: 1.3s; }
 .laur__year, .laur__kind, .laur__name, .laur__sub { transition-duration: 1s; }
+/* Reconocimientos: pausa breve — la sección se queda fija mientras se encienden los laureles */
+@media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  .awards { padding-block: 0; height: calc(80svh + 45svh); }
+  .awards__inner { position: sticky; top: 10svh; height: 80svh; justify-content: center; }
+}
