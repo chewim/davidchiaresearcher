@@ -10,44 +10,33 @@
   const LANG = document.documentElement.lang === "es" ? "es" : "en";
 
   const HOME_PAGE = LANG === "es" ? "index-es.html" : "index.html";
-  const CV_PAGE = LANG === "es" ? "cv-es.html" : "cv.html";
   const ABOUT_PAGE = LANG === "es" ? "about-es.html" : "about.html";
-  const CV_FILE = LANG === "es" ? "David-Chia-CV-ES.pdf" : "David-Chia-CV.pdf";
-  const CV_PDF = CV_FILE + "?v=20261209b";
 
   const STRINGS = {
     es: {
       nav: {
-        inicio: "Inicio",
         investigaciones: "Investigaciones",
         productos: "Productos",
         sobreMi: "Sobre mí",
-        cv: "CV",
         contacto: "Contacto",
       },
       openMenu: "Abrir menú de navegación",
       mainNav: "Navegación principal",
-      downloadCta: "Ver CV",
       status: ["Disponible", "Remoto / híbrido", "Madrid–Barcelona"],
-      aboutLabel: "David Chia: sobre mí",
       footerNav: "Navegación del pie de página",
       langLabel: "Idioma",
       role: "AI Product Builder & Owner · XR, Spatial UX",
     },
     en: {
       nav: {
-        inicio: "Home",
         investigaciones: "Research",
         productos: "Products",
         sobreMi: "About",
-        cv: "CV",
         contacto: "Contact",
       },
       openMenu: "Open navigation menu",
       mainNav: "Main navigation",
-      downloadCta: "View CV",
       status: ["Available", "Remote / hybrid", "Madrid–Barcelona"],
-      aboutLabel: "David Chia: about me",
       footerNav: "Footer navigation",
       langLabel: "Language",
       role: "AI Product Builder & Owner · XR, Spatial UX",
@@ -61,7 +50,7 @@
     { key: "contacto", hash: "contacto", match: ["home"] },
     { key: "sobreMi", page: ABOUT_PAGE, match: ["about"], avatar: true },
   ];
-  // About lives in the brand (photo + name) and the bottom capsule, as on davidchia.es; the footer keeps it too
+  // footer: Research, Products, About, Contact
   const FOOTER_ITEMS = [NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[3], NAV_ITEMS[2]];
 
   function buildHref(item) {

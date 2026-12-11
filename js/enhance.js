@@ -16,7 +16,6 @@
           contact: "Contact",
           talk: "Let's talk",
           book: "Book 15 min",
-          about: "About me",
           cv: "View CV",
           reading: "Reading",
           copied: "Copied",
@@ -26,7 +25,6 @@
           contact: "Contactar",
           talk: "Hablemos",
           book: "Agendar 15 min",
-          about: "Sobre mí",
           cv: "Ver CV",
           reading: "Lectura",
           copied: "Copiado",
@@ -197,42 +195,7 @@
    * evidence accumulating into a decision. Runs only while visible; a calm
    * static frame is drawn under prefers-reduced-motion.
    * ------------------------------------------------------------------- */
-  // 01 · 02 · 03 — marks each step in turn, the connector filling toward the next
-  function initSteps() {
-    const list = document.querySelector(".hero__steps");
-    if (!list) return;
-    const items = Array.from(list.children);
-    if (!items.length) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      items.forEach((el) => el.classList.add("is-done"));
-      return;
-    }
-    const STEP = 2400;
-    let i = -1, timer = 0, visible = false;
-    list.classList.add("is-animated");
-    list.style.setProperty("--step-ms", STEP + "ms");
-    function tick() {
-      i = (i + 1) % (items.length + 1);           // extra beat: all done, then restart
-      if (i === 0) {                               // reset fills so step 1 animates again
-        items.forEach((el) => el.classList.remove("is-active", "is-done"));
-        void list.offsetWidth;
-      }
-      items.forEach((el, k) => {
-        el.classList.toggle("is-active", k === i);
-        el.classList.toggle("is-done", k < i);
-      });
-      timer = setTimeout(tick, i === items.length ? STEP * 0.8 : STEP);
-    }
-    function start() { if (!timer) { tick(); } }
-    function stop() { clearTimeout(timer); timer = 0; }
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-        visible && !document.hidden ? start() : stop();
-      }, { threshold: 0.4 }).observe(list);
-      document.addEventListener("visibilitychange", () => { document.hidden ? stop() : visible && start(); });
-    } else start();
-  }
+
 
   // Hero — isometric "blueprint city": research draws the plot, then a block is built and lights up
   function initHeroCity() {
@@ -246,16 +209,11 @@
     if (!ctx) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const LINE = "rgba(242, 240, 232, 0.085)";
-    const GROUND = "rgba(242, 240, 232, 0.025)";
     const F_TOP = "#16140f", F_L = "#12100c", F_R = "#0f0d0a";
     let w = 0, h = 0, TW = 46, ox = 0, oy = 0, UH = 15;
-    let items = [], plots = [], raf = 0, running = false, last = 0;
+    let raf = 0, running = false, last = 0;
     let cycle = { plot: 0, t0: 0 };
 
-    // seeded random so the city doesn't reshuffle on every resize
-    let seed = 7;
-    const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
     const iso = (i, j) => [ox + (i - j) * TW / 2, oy + (i + j) * TW / 4];
 
     // Buildings that get "built" at the focal plot: [di, dj, height] per block.
@@ -271,8 +229,6 @@
     let shapes = SHAPES_L, anchor = null;
 
     function build() {
-      seed = 7;
-      items = []; plots = [];
       shapes = w < 720 ? SHAPES_S : SHAPES_L;
       const span = Math.ceil((w + h * 2) / TW) + 4;
       // focal point on screen (where the product "appears")
@@ -362,7 +318,7 @@
       const a = 0.1 + 0.22 * r;
       const { N, E, S, W } = corners(g.i, g.j, 0.04);
       poly([N, E, S, W], `rgba(240, 210, 122, ${0.05 * r})`, `rgba(240, 210, 122, ${0.3 * r})`);   // the cell lights up on the mesh
-      drawBox({ i: g.i, j: g.j, win: false }, g.hgt * UH * r, `rgba(242, 240, 232, ${a})`, [`rgba(30, 27, 21, ${0.9 * r})`, `rgba(22, 20, 15, ${0.9 * r})`, `rgba(18, 16, 12, ${0.9 * r})`], null, 0.04);
+      drawBox({ i: g.i, j: g.j }, g.hgt * UH * r, `rgba(242, 240, 232, ${a})`, [`rgba(30, 27, 21, ${0.9 * r})`, `rgba(22, 20, 15, ${0.9 * r})`, `rgba(18, 16, 12, ${0.9 * r})`], null, 0.04);
     }
 
     function resize() {
@@ -396,44 +352,6 @@
       poly([S, E, Ez, Sz], faces[2], stroke);
       poly([Nz, Ez, Sz, Wz], faces[0], stroke);
       ctx.shadowBlur = 0;
-      if (it.win && z > UH * 1.5) {             // a few buildings with windows, like the banner
-        ctx.strokeStyle = stroke;
-        for (let a = 0; a < 3; a++) for (let b = 0; b < Math.floor(z / UH) - 1; b++) {
-          const t0 = 0.2 + a * 0.22, zz = UH * (b + 0.6);
-          const p = [S[0] + (E[0] - S[0]) * t0, S[1] + (E[1] - S[1]) * t0 - zz];
-          const q = [S[0] + (E[0] - S[0]) * (t0 + 0.14), S[1] + (E[1] - S[1]) * (t0 + 0.14) - zz];
-          poly([p, q, up(q, UH * 0.45), up(p, UH * 0.45)], null, stroke);
-        }
-      }
-    }
-
-    function drawHouse(it) {
-      const { N, E, S, W } = corners(it.i, it.j, 0.16);
-      const z = UH * 1.1, rz = UH * 0.9;
-      const Ez = up(E, z), Sz = up(S, z), Wz = up(W, z), Nz = up(N, z);
-      const A = up([(Nz[0] + Wz[0]) / 2, (Nz[1] + Wz[1]) / 2], rz);
-      const B = up([(Ez[0] + Sz[0]) / 2, (Ez[1] + Sz[1]) / 2], rz);
-      poly([W, S, Sz, Wz], F_L, LINE);
-      poly([S, E, Ez, Sz], F_R, LINE);
-      poly([Nz, Ez, B, A], F_TOP, LINE);
-      poly([Wz, Sz, B, A], F_TOP, LINE);
-      poly([Sz, Ez, B], F_R, LINE);
-    }
-
-    function drawTree(it) {
-      const [x, y] = iso(it.i + 0.5, it.j + 0.5);
-      const th = TW * 0.5, tw = TW * 0.11;
-      poly([[x - tw, y], [x + tw, y], [x, y - th]], F_L, LINE);
-    }
-
-    function drawGround() {
-      ctx.strokeStyle = GROUND; ctx.beginPath();
-      const span = Math.ceil((w + h * 2) / TW) + 4;
-      for (let k = -span; k <= span; k++) {
-        const a = iso(k, -span), b = iso(k, span); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
-        const c = iso(-span, k), d = iso(span, k); ctx.moveTo(c[0], c[1]); ctx.lineTo(d[0], d[1]);
-      }
-      ctx.stroke();
     }
 
     const ease = (t) => 1 - Math.pow(1 - t, 3);
@@ -507,10 +425,7 @@
       cur.forEach(([a, b, hh], k) => scene.push({ t: "active", i: anchor.i + a, j: anchor.j + b, hgt: hh, k }));
       scene.sort((p, q) => (p.i + p.j) - (q.i + q.j) || p.i - q.i);
       for (const it of scene) {
-        if (it.t === "box") drawBox(it, it.hgt * UH, LINE, [F_TOP, F_L, F_R]);
-        else if (it.t === "house") drawHouse(it);
-        else if (it.t === "tree") drawTree(it);
-        else drawBlock(it, t, lit);
+        drawBlock(it, t, lit);
       }
 
       // vertical construction guides at the outer corners, until the blocks are up
@@ -546,7 +461,7 @@
       const a = 0.25 + 0.75 * lit;
       const edge = `rgba(255, 226, 150, ${0.12 + 0.7 * lit})`;
       const faces = lit > 0.05 ? [`rgba(70, 58, 28, ${a})`, `rgba(48, 40, 20, ${a})`, `rgba(38, 32, 16, ${a})`] : [F_TOP, F_L, F_R];
-      drawBox({ i: it.i, j: it.j, win: false }, H, edge, faces, lit > 0.2 ? `rgba(255, 205, 100, ${0.45 * lit})` : null, 0.04);
+      drawBox({ i: it.i, j: it.j }, H, edge, faces, lit > 0.2 ? `rgba(255, 205, 100, ${0.45 * lit})` : null, 0.04);
     }
 
     function start() { if (running || reduce) return; running = true; cycle.t0 = performance.now(); raf = requestAnimationFrame(frame); }
@@ -717,15 +632,7 @@
   }
 
   /* Research cases: the chain (starting point → finding → decision) plays in when the case is on screen */
-  function initCases() {
-    const sec = document.querySelector(".cases");
-    if (!sec || !("IntersectionObserver" in window)) return;
-    sec.classList.add("is-ready");
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-    }), { threshold: 0.25 });
-    sec.querySelectorAll(".case").forEach((c) => io.observe(c));
-  }
+
 
   /* Recognition: a sticky panel where the laurels light up one after the other as you scroll */
   function initAwards() {
@@ -797,270 +704,7 @@
     box.prepend(a);
   }
 
-  function initHeroMesh() {
-    const hero = document.querySelector(".hero");
-    if (!hero || hero.querySelector(".hero__mesh")) return;
-    const canvas = document.createElement("canvas");
-    canvas.className = "hero__mesh";
-    canvas.setAttribute("aria-hidden", "true");
-    hero.prepend(canvas);
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const N = 30;                                   // grid is N x N
-    const FR = 9, FC = 18;                          // focal node (row, col)
-    const toX = (c) => (c / (N - 1)) * 2.4 - 1.2;
-    const toZ = (r) => (r / (N - 1)) * 2.4 - 1.2;
-    const FX = toX(FC), FZ = toZ(FR);
-
-    let w = 0, h = 0, raf = 0, running = false;
-    let lift = 0.05, liftTarget = 0.05, flash = 0, arrivals = 0, lastSpawn = 0;
-    const lit = new Map();                          // "r,c" -> time lit
-    const signals = [];
-
-    const clamp01 = (v) => Math.max(0, Math.min(1, v));
-
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = canvas.clientWidth;
-      h = canvas.clientHeight;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      measureLaurels();
-    }
-
-    // keep the rising line from crossing the award laurels
-    let laurelBox = null;
-    function measureLaurels() {
-      const el = hero.querySelector(".hero__laurels");
-      if (!el || !el.offsetParent) { laurelBox = null; return; }
-      const cr = canvas.getBoundingClientRect(), lr = el.getBoundingClientRect();
-      laurelBox = { l: lr.left - cr.left - 14, r: lr.right - cr.left + 14, b: lr.bottom - cr.top + 18 };
-    }
-
-    function spawn(now) {
-      let r, c;
-      do {
-        r = Math.floor(Math.random() * N);
-        c = Math.floor(Math.random() * N);
-      } while (Math.abs(r - FR) + Math.abs(c - FC) < 8);
-      signals.push({ r, c, nr: r, nc: c, p: 1, speed: 0.0028 + Math.random() * 0.0022, born: now });
-    }
-
-    function step(s, now) {
-      s.r = s.nr; s.c = s.nc;
-      lit.set(s.r + "," + s.c, now);
-      if (s.r === FR && s.c === FC) return true;
-      const dr = Math.sign(FR - s.r), dc = Math.sign(FC - s.c);
-      // mostly head toward the focus, sometimes wander sideways
-      const options = [];
-      if (dr) options.push([dr, 0], [dr, 0]);
-      if (dc) options.push([0, dc], [0, dc]);
-      if (Math.random() < 0.25) options.push(dr ? [0, Math.random() < 0.5 ? -1 : 1] : [Math.random() < 0.5 ? -1 : 1, 0]);
-      const [a, b] = options[Math.floor(Math.random() * options.length)];
-      s.nr = Math.max(0, Math.min(N - 1, s.r + a));
-      s.nc = Math.max(0, Math.min(N - 1, s.c + b));
-      s.p = 0;
-      return false;
-    }
-
-    function update(now, dt) {
-      if (now - lastSpawn > 420 && signals.length < 12) { spawn(now); lastSpawn = now; }
-      for (let i = signals.length - 1; i >= 0; i--) {
-        const s = signals[i];
-        s.p += s.speed * dt;
-        if (s.p >= 1) {
-          if (step(s, now)) {
-            signals.splice(i, 1);
-            arrivals++;
-            flash = 1;
-            liftTarget = Math.min(0.34, 0.05 + arrivals * 0.012);
-          }
-        }
-      }
-      // occasional ambient sparks: research never fully stops
-      if (Math.random() < dt * 0.004) {
-        lit.set(Math.floor(Math.random() * N) + "," + Math.floor(Math.random() * N), now - 300);
-      }
-      lift += (liftTarget - lift) * Math.min(1, dt * 0.002);
-      flash = Math.max(0, flash - dt * 0.0016);
-      for (const [k, tl] of lit) if (now - tl > 1800) lit.delete(k);
-    }
-
-    function draw(now) {
-      ctx.clearRect(0, 0, w, h);
-      const cx = w * 0.62, cy = h * 0.3;
-      const scale = Math.max(w, h) * 0.7;
-      const cam = 2.4, pitch = 0.62;
-      const yaw = 0.62 + Math.sin(now * 0.00004) * 0.06;
-      const cp = Math.cos(pitch), sp = Math.sin(pitch);
-      const cyw = Math.cos(yaw), syw = Math.sin(yaw);
-      const project = (x, y, z) => {
-        const X = x * cyw - z * syw;
-        const Z = x * syw + z * cyw;
-        const Y2 = y * cp + Z * sp;
-        const Z2 = -y * sp + Z * cp;
-        const s = scale / (cam + Z2);
-        return [cx + X * s, cy - Y2 * s, Z2];
-      };
-      const surface = (x, z) => {
-        const d2 = (x - FX) * (x - FX) + (z - FZ) * (z - FZ);
-        return 0.11 * Math.sin(x * 2.6 + now * 0.00035) +
-               0.08 * Math.cos(z * 3.1 - now * 0.00027) +
-               0.05 * Math.sin((x + z) * 4.2 + now * 0.0002) +
-               lift * Math.exp(-d2 / 0.07);
-      };
-
-      const pts = [];
-      for (let r = 0; r < N; r++) {
-        const row = [];
-        for (let c = 0; c < N; c++) {
-          const x = toX(c), z = toZ(r), y = surface(x, z);
-          const p = project(x, y, z);
-          p.push(y);
-          row.push(p);
-        }
-        pts.push(row);
-      }
-      const fade = (p) => clamp01(1 - (p[2] + 1.4) / 2.8);
-
-      // grid
-      ctx.lineWidth = 1;
-      const seg = (a, b) => {
-        const up = (a[3] + b[3]) / 2;
-        const alpha = Math.min(0.42, 0.16 * (fade(a) + fade(b)) / 2 + Math.max(0, up - 0.12) * 0.35);
-        if (alpha <= 0.004) return;
-        const g = Math.min(245, Math.round(225 + Math.max(0, up) * 120));
-        ctx.strokeStyle = `rgba(190, ${g}, 215, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.moveTo(a[0], a[1]);
-        ctx.lineTo(b[0], b[1]);
-        ctx.stroke();
-      };
-      for (let r = 0; r < N; r++) {
-        for (let c = 0; c < N; c++) {
-          if (c < N - 1) seg(pts[r][c], pts[r][c + 1]);
-          if (r < N - 1) seg(pts[r][c], pts[r + 1][c]);
-        }
-      }
-
-      // lit vertices (fading)
-      ctx.shadowColor = "rgba(240, 210, 122, 0.9)";
-      for (const [k, tl] of lit) {
-        const [r, c] = k.split(",").map(Number);
-        const age = (now - tl) / 1800;
-        const p = pts[r][c];
-        const a = (1 - age) * (1 - age) * fade(p) * 0.9;
-        if (a <= 0.01) continue;
-        ctx.shadowBlur = 10;
-        ctx.fillStyle = `rgba(160, 230, 196, ${a.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(p[0], p[1], 1.4 + 1.2 * (1 - age), 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // travelling signals: a bright head and a short glowing edge
-      for (const s of signals) {
-        const a = pts[s.r][s.c], b = pts[s.nr][s.nc];
-        const k = clamp01(s.p);
-        const x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k;
-        const f = fade(a);
-        const grad = ctx.createLinearGradient(a[0], a[1], x, y);
-        grad.addColorStop(0, "rgba(240, 210, 122, 0)");
-        grad.addColorStop(1, `rgba(170, 238, 205, ${(0.7 * f).toFixed(3)})`);
-        ctx.shadowBlur = 0;
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(a[0], a[1]);
-        ctx.lineTo(x, y);
-        ctx.stroke();
-        ctx.shadowBlur = 12;
-        ctx.fillStyle = `rgba(252, 238, 196, ${(0.95 * f).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(x, y, 2.1, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.lineWidth = 1;
-
-      // the focal point and its rising line
-      const fp = pts[FR][FC];
-      const energy = clamp01(lift / 0.34);
-      const lineH = (60 + 110 * energy) * Math.max(0.7, Math.min(1.2, w / 820));
-      let top = fp[1] - lineH;
-      if (laurelBox && fp[0] > laurelBox.l && fp[0] < laurelBox.r) top = Math.max(top, Math.min(fp[1] - 24, laurelBox.b));
-      const beam = ctx.createLinearGradient(0, fp[1], 0, top);
-      beam.addColorStop(0, `rgba(246, 222, 150, ${(0.45 + 0.4 * flash).toFixed(3)})`);
-      beam.addColorStop(1, "rgba(246, 222, 150, 0)");
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = beam;
-      ctx.beginPath();
-      ctx.moveTo(fp[0], fp[1]);
-      ctx.lineTo(fp[0], top);
-      ctx.stroke();
-      // halo + core
-      const halo = ctx.createRadialGradient(fp[0], fp[1], 0, fp[0], fp[1], 26 + 18 * flash);
-      halo.addColorStop(0, `rgba(240, 210, 122, ${(0.22 + 0.35 * flash).toFixed(3)})`);
-      halo.addColorStop(1, "rgba(240, 210, 122, 0)");
-      ctx.fillStyle = halo;
-      ctx.beginPath();
-      ctx.arc(fp[0], fp[1], 26 + 18 * flash, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 14;
-      ctx.fillStyle = "rgba(250, 240, 208, 0.95)";
-      ctx.beginPath();
-      ctx.arc(fp[0], fp[1], 2.6 + 1.4 * flash, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-    }
-
-    let last = 0;
-    function loop(now) {
-      const dt = last ? Math.min(now - last, 64) : 16;
-      last = now;
-      update(now, dt);
-      draw(now);
-      if (running) raf = requestAnimationFrame(loop);
-    }
-
-    function start() {
-      if (reduce) return;
-      if (running) return;
-      running = true;
-      last = 0;
-      raf = requestAnimationFrame(loop);
-    }
-
-    function stop() {
-      running = false;
-      cancelAnimationFrame(raf);
-    }
-
-    resize();
-    if (reduce) {
-      // calm still: a raised point, a few lit vertices along a path, the line
-      lift = 0.26;
-      const now = 0;
-      [[16, 10], [15, 11], [14, 12], [13, 13], [12, 14], [11, 15], [10, 16], [9, 17], [4, 22], [5, 21], [6, 20], [7, 19]]
-        .forEach(([r, c], i) => lit.set(r + "," + c, now - 120 * i));
-      draw(now);
-    } else {
-      draw(performance.now());
-    }
-    if ("ResizeObserver" in window) {
-      new ResizeObserver(() => { resize(); if (!running) draw(reduce ? 0 : performance.now()); }).observe(canvas);
-    }
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        entries.forEach((en) => (en.isIntersecting ? start() : stop()));
-      }).observe(hero);
-    } else {
-      start();
-    }
-    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
-  }
 
   /* ---------------------------------------------------------------------
    * Product galleries: prev/next buttons scroll the strip by one shot;
@@ -1268,10 +912,9 @@
       window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
     });
 
-    // Bottom capsule, as on davidchia.es: About (photo) + book a 15-min call
+    // Bottom capsule: book a 15-min call (+ View CV on the About page)
     const cta = document.createElement("div");
     cta.className = "fab no-print";
-    const aboutHref = lang === "es" ? "about-es.html" : "about.html";
     const cvHref = lang === "es" ? "cv-es.html" : "cv.html";
     const onAbout = document.body.dataset.page === "about";
     cta.innerHTML = (onAbout ? `<a class="fab__sec fab__cv" href="${cvHref}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M9.5 12.5h5M9.5 16h5"/></svg>${strings.cv}</a>` : "") +
@@ -1429,7 +1072,6 @@
 
   initMediaFrames();
   initHeroCity();
-  initSteps();
   initHow();
   initBackLink();
   initWallTouch();
