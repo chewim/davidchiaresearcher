@@ -766,6 +766,49 @@
 
 
   /* Recognition: a sticky panel where the laurels light up one after the other as you scroll */
+  // Product cards: quick crossfade through several product images
+  function initPicSlides() {
+    const pics = Array.from(document.querySelectorAll(".pic--slides[data-slides]"));
+    if (!pics.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const STEP = 1900;
+    pics.forEach((pic, n) => {
+      const first = pic.querySelector("img");
+      const srcs = pic.dataset.slides.split(",").filter(Boolean);
+      let built = false, idx = 0, timer = null, slides = [], dots = [];
+      const build = () => {
+        built = true;
+        slides = srcs.map((src) => {
+          const im = new Image();
+          im.className = "pic__slide"; im.alt = ""; im.decoding = "async"; im.src = src;
+          im.setAttribute("aria-hidden", "true"); im.style.objectPosition = "50% 50%";
+          pic.appendChild(im); return im;
+        });
+        const bar = document.createElement("span"); bar.className = "pic__dots"; bar.setAttribute("aria-hidden", "true");
+        for (let k = 0; k <= srcs.length; k++) { const d = document.createElement("i"); if (!k) d.className = "is-on"; bar.appendChild(d); dots.push(d); }
+        pic.appendChild(bar);
+      };
+      const show = (k) => {
+        idx = k;
+        pic.classList.toggle("is-moved", k > 0);
+        slides.forEach((im, j) => im.classList.toggle("is-on", j === k - 1));
+        dots.forEach((d, j) => d.classList.toggle("is-on", j === k));
+      };
+      const next = () => {
+        const k = (idx + 1) % (srcs.length + 1);
+        const im = slides[k - 1];
+        if (im && !im.complete) { im.addEventListener("load", next, { once: true }); return; }
+        show(k);
+      };
+      const start = () => { if (!timer) timer = setTimeout(function tick() { next(); timer = setTimeout(tick, STEP); }, STEP * 0.6 + n * 450); };
+      const stop = () => { clearTimeout(timer); timer = null; };
+      if (!("IntersectionObserver" in window)) { build(); start(); return; }
+      new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { if (!built) build(); start(); } else stop();
+      }), { rootMargin: "200px 0px" }).observe(pic);
+      first && (first.style.transformOrigin = "center");
+    });
+  }
+
   function initAwards() {
     const items = Array.from(document.querySelectorAll(".awards .laur"));
     if (!items.length) return;
@@ -1215,6 +1258,7 @@
   initBackLink();
   initWallTouch();
   initAwards();
+  initPicSlides();
   initGalleries();
   initParallaxWall();
   initReveal();
