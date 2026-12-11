@@ -3169,3 +3169,6 @@ body .hero.hero--pano .hero__title { font-size: clamp(2.1rem, 3.3vw, 3.3rem); li
 .laur__body { max-width: 26ch; }
 .awards__list { gap: clamp(32px, 6vw, 96px); }
 @media (max-width: 720px) { .laur { width: auto; max-width: 100%; } .laur__body { max-width: 24ch; } }
+/* más aire arriba y abajo para que no se pegue a las secciones vecinas */
+.awards { padding-block: clamp(96px, 15vh, 168px); }
+@media (max-width: 720px) { .awards { padding-block: clamp(80px, 12vh, 112px); } }
