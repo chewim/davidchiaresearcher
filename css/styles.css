@@ -3197,3 +3197,5 @@ body .hero.hero--pano .hero__title { font-size: clamp(2.1rem, 3.3vw, 3.3rem); li
 .pic__dots i { width: 14px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.35); transition: background .3s, width .3s; }
 .pic__dots i.is-on { background: #fff; width: 22px; }
 .pic__dots i { box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
+/* cards con pase: mismo encuadre 5:4 también en móvil (las imágenes ya vienen encuadradas) */
+.pic.pic--slides { aspect-ratio: 5 / 4; }
