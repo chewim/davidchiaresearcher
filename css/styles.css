@@ -3215,3 +3215,14 @@ body .hero.hero--pano .hero__title { font-size: clamp(2.1rem, 3.3vw, 3.3rem); li
   .entry.is-cue.is-in .entry__desc { opacity: 1; transform: none; transition-delay: .7s; }
   .entry.is-cue .entry__meta b { display: inline-block; transition: color .4s ease .9s; }
 }
+/* Cómo trabajo (móvil): más aire entre la ilustración y el texto */
+@media (max-width: 720px) {
+  .how:not(.is-static) .how__text { margin-top: 32px; }
+}
+@media (max-width: 720px) and (max-height: 700px) {
+  .how:not(.is-static) .how__text { margin-top: 18px; }
+}
+@media (max-width: 720px) and (max-height: 660px) {
+  .how:not(.is-static) .how__visual { height: 15svh; }
+  .how:not(.is-static) .how__text { margin-top: 22px; }
+}
