@@ -52,8 +52,11 @@
     // Measure line breaks on the actual continuous text run (not separate
     // word spans), with Range() over the real text node, so the lines we
     // lock in are exactly the ones the browser lays out.
+    // If a deliberate part doesn't fit on one line (narrow screens), drop the
+    // <br>s and balance the whole sentence instead, so no line is left orphaned
+    const measure = (list) => {
     const lines = [];
-    parts.forEach((text) => {
+    list.forEach((text) => {
       const words = text.split(" ");
       el.textContent = text;
       const textNode = el.firstChild;
@@ -75,6 +78,17 @@
       });
       lines.push(text.slice(lineStart).trim());
     });
+    return lines;
+    };
+    let lines = measure(parts);
+    if (parts.length > 1 && lines.length > parts.length) lines = measure([parts.join(" ")]);
+    // Avoid a single-word last line: pull one word down from the line above
+    const n = lines.length;
+    if (n > 1 && !/\s/.test(lines[n - 1]) && lines[n - 2].split(" ").length >= 3) {
+      const prev = lines[n - 2].split(" ");
+      lines[n - 1] = prev.pop() + " " + lines[n - 1];
+      lines[n - 2] = prev.join(" ");
+    }
 
     el.textContent = "";
     lines.forEach((lineText, i) => {
