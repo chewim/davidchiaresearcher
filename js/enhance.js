@@ -252,7 +252,8 @@
       const room = copy ? copy.getBoundingClientRect().top - canvas.getBoundingClientRect().top : h * 0.5;
       const fx = w * 0.5;
       const hdr = document.getElementById("site-header");
-      const top = hdr ? Math.max(0, hdr.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top) : 0;
+      // measured as at the top of the page (the header is fixed), so it doesn't depend on scroll
+      const top = hdr ? Math.max(0, hdr.offsetHeight - (canvas.getBoundingClientRect().top + window.scrollY)) : 0;
       // centre the building in the free band between the navbar and the text
       const fy = w < 720
         ? top + Math.min((h - top) * 0.17, 170)
@@ -614,7 +615,15 @@
 
     resize();
     render(performance.now());
-    window.addEventListener("resize", () => { resize(); render(performance.now()); });
+    // Mobile browsers resize the viewport while scrolling (address bar);
+    // only rebuild when the width changes or the height changes a lot
+    let lastW = window.innerWidth, lastH = window.innerHeight;
+    window.addEventListener("resize", () => {
+      const dw = window.innerWidth !== lastW, dh = Math.abs(window.innerHeight - lastH) > 160;
+      if (!dw && !dh) return;
+      lastW = window.innerWidth; lastH = window.innerHeight;
+      resize(); render(performance.now());
+    });
     if (reduce) return;
     if ("IntersectionObserver" in window) {
       let vis = false;

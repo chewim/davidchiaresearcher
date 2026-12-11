@@ -3234,3 +3234,11 @@ body .hero.hero--pano .hero__title { font-size: clamp(2.1rem, 3.3vw, 3.3rem); li
   .awards { padding-block: 0; height: calc(80svh + 45svh); }
   .awards__inner { position: sticky; top: 10svh; height: 80svh; justify-content: center; }
 }
+/* About: retrato junto al título (mismo tratamiento que el CV y el avatar del menú) */
+.dc-id { display: flex; align-items: center; gap: clamp(20px, 2.4vw, 32px); }
+.dc-id .page-intro__title { margin: 0; }
+.dc-id__photo { flex: none; width: clamp(88px, 7.4vw, 112px); height: clamp(88px, 7.4vw, 112px); border-radius: 50%; object-fit: cover; object-position: 50% 30%; background: rgba(242, 240, 232, 0.06); box-shadow: 0 0 0 1px rgba(242, 240, 232, 0.14), 0 0 0 6px rgba(240, 210, 122, 0.06); }
+@media (max-width: 600px) {
+  .dc-id { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .dc-id__photo { width: 80px; height: 80px; }
+}
