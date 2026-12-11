@@ -8,10 +8,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
   <title>David Chia — AI Product Builder &amp; Owner · XR, Spatial UX</title>
   <meta name="description" content="David Chia, AI Product Builder and Owner for XR and spatial UX. I connect product thinking with real-world execution." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=150" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/styles.css?v=151" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="home">
@@ -38,7 +36,7 @@
             <p>A VR platform for Meta Quest 3 that travel agencies use with their clients: from discovery to launch in 6 months, anchored in a familiar narrative.</p>
             <a class="btn btn--solid hero__card-btn" href="caso-triportation.html">View the case</a>
           </div>
-          <img class="hero__card-img" src="assets/triportation-portada.jpg" alt="In a travel agency, a customer wearing a VR headset explores a hotel in panoramic mode" width="836" height="470" />
+          <img fetchpriority="high" decoding="async" class="hero__card-img" src="assets/triportation-portada-836.jpg" alt="In a travel agency, a customer wearing a VR headset explores a hotel in panoramic mode" width="836" height="470" />
         </aside>
       </div>
     </section>
@@ -105,24 +103,24 @@
         <h2 class="t-title awards__title" id="recognition-title">Recognition</h2>
         <ol class="awards__list">
           <li class="laur">
-            <img class="laur__leaf" src="assets/laurel.svg?v=2" alt="" aria-hidden="true" />
+            <img decoding="async" class="laur__leaf" src="assets/laurel.svg?v=2" alt="" aria-hidden="true" />
             <div class="laur__body">
               <span class="laur__year">2023</span>
               <span class="t-label laur__kind">Winner</span>
               <h3 class="laur__name">ECOhackathon</h3>
               <p class="laur__sub">ITAINNOVA · Zaragoza</p>
             </div>
-            <img class="laur__leaf laur__leaf--r" src="assets/laurel.svg?v=2" alt="" aria-hidden="true" />
+            <img decoding="async" class="laur__leaf laur__leaf--r" src="assets/laurel.svg?v=2" alt="" aria-hidden="true" />
           </li>
           <li class="laur">
-            <img class="laur__leaf" src="assets/laurel.svg?v=2" alt="" aria-hidden="true" />
+            <img decoding="async" class="laur__leaf" src="assets/laurel.svg?v=2" alt="" aria-hidden="true" />
             <div class="laur__body">
               <span class="laur__year">2025</span>
               <span class="t-label laur__kind">Nominee</span>
               <h3 class="laur__name">Premios Mencey Futurista</h3>
               <p class="laur__sub">The Wise Dreams<br>Most Innovative Tech Company in Tourism, FITUR</p>
             </div>
-            <img class="laur__leaf laur__leaf--r" src="assets/laurel.svg?v=2" alt="" aria-hidden="true" />
+            <img decoding="async" class="laur__leaf laur__leaf--r" src="assets/laurel.svg?v=2" alt="" aria-hidden="true" />
           </li>
         </ol>
       </div>
@@ -148,7 +146,7 @@
               <span class="btn-duo" aria-hidden="true"><span class="btn-duo__t">Read the case</span><span class="btn-duo__i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span>
             </div>
             <div class="entry__side">
-              <div class="pic"><img src="assets/triportation-portada.jpg" alt="In a travel agency, a customer wearing a VR headset explores a hotel in panoramic mode" style="object-position: 50% 50%" loading="lazy" /></div>
+              <div class="pic"><img decoding="async" src="assets/triportation-portada-836.jpg" alt="In a travel agency, a customer wearing a VR headset explores a hotel in panoramic mode" style="object-position: 50% 50%" loading="lazy" /></div>
               <p class="t-small entry__desc">How do you find your way in a world you have never seen? Testing with real users at a trade fair and a university showed that people did not need more instructions, but a familiar narrative to anchor them in a completely new environment.</p>
             </div>
           </article>
@@ -159,7 +157,7 @@
               <span class="btn-duo" aria-hidden="true"><span class="btn-duo__t">Read the case</span><span class="btn-duo__i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span>
             </div>
             <div class="entry__side">
-              <div class="pic"><img src="assets/pujobaixo-portada.jpg" alt="From inside a car, a driver on a mountain road while three people wait at the bus stop" style="object-position: 45% 32%" loading="lazy" /></div>
+              <div class="pic"><img decoding="async" src="assets/pujobaixo-portada.jpg" alt="From inside a car, a driver on a mountain road while three people wait at the bus stop" style="object-position: 45% 32%" loading="lazy" /></div>
               <p class="t-small entry__desc">A WhatsApp group used as a field experiment showed real demand, and how a chronological chat buries the offers. Today it is live at pujobaixo.cat.</p>
             </div>
           </article>
@@ -219,7 +217,7 @@
               <span class="btn-duo" aria-hidden="true"><span class="btn-duo__t">View product</span><span class="btn-duo__i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span>
             </div>
             <div class="entry__side">
-              <div class="pic pic--slides" data-slides="assets/dc/img/cards/pagopero-mixpanel.webp,assets/dc/img/cards/pagopero-saldada.webp,assets/dc/img/cards/pagopero-uso-real.webp,assets/dc/img/cards/pagopero-valla.webp,assets/dc/img/cards/pagopero-anuncio.webp"><img src="assets/dc/img/cards/pagopero-0.webp" alt="Pagopero on mobile: tracking for Friday dinner, with €14.50 of €43.50 recovered" style="object-position: 50% 50%" loading="lazy" /></div>
+              <div class="pic pic--slides" data-slides="assets/dc/img/cards/pagopero-mixpanel.webp,assets/dc/img/cards/pagopero-saldada.webp,assets/dc/img/cards/pagopero-uso-real.webp,assets/dc/img/cards/pagopero-valla.webp,assets/dc/img/cards/pagopero-anuncio.webp"><img decoding="async" src="assets/dc/img/cards/pagopero-0.webp" alt="Pagopero on mobile: tracking for Friday dinner, with €14.50 of €43.50 recovered" style="object-position: 50% 50%" loading="lazy" /></div>
               <p class="t-small entry__desc">Shared payment lists for whoever pays upfront, live since October 2026. No public Bizum API, so it was designed around human confirmation.</p>
             </div>
           </article>
@@ -230,7 +228,7 @@
               <span class="btn-duo" aria-hidden="true"><span class="btn-duo__t">View product</span><span class="btn-duo__i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span>
             </div>
             <div class="entry__side">
-              <div class="pic pic--slides" data-slides="assets/dc/img/cards/krooms-papel.webp,assets/dc/img/cards/krooms-kflow.webp,assets/dc/img/cards/krooms-documentacion.webp,assets/dc/img/cards/krooms-uso-real.webp,assets/dc/img/cards/krooms-procesomapa.webp"><img src="assets/dc/img/cards/krooms-0.webp" alt="K Rooms on mobile: the house map with the third floor, the week selector and the day’s arrivals and departures" style="object-position: 50% 50%" loading="lazy" /></div>
+              <div class="pic pic--slides" data-slides="assets/dc/img/cards/krooms-papel.webp,assets/dc/img/cards/krooms-kflow.webp,assets/dc/img/cards/krooms-documentacion.webp,assets/dc/img/cards/krooms-uso-real.webp,assets/dc/img/cards/krooms-procesomapa.webp"><img decoding="async" src="assets/dc/img/cards/krooms-0.webp" alt="K Rooms on mobile: the house map with the third floor, the week selector and the day’s arrivals and departures" style="object-position: 50% 50%" loading="lazy" /></div>
               <p class="t-small entry__desc">Room occupancy manager for a 40-room cultural centre, MVP in 15 days. A double booking revealed the real problem: no single source of truth.</p>
             </div>
           </article>
@@ -241,7 +239,7 @@
               <span class="btn-duo" aria-hidden="true"><span class="btn-duo__t">View product</span><span class="btn-duo__i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span>
             </div>
             <div class="entry__side">
-              <div class="pic pic--slides" data-slides="assets/dc/img/cards/pujobaixo-whatsapp.webp,assets/dc/img/cards/pujobaixo-aviso.webp,assets/dc/img/cards/pujobaixo-folleto.webp,assets/dc/img/cards/pujobaixo-v1-landing.webp,assets/dc/img/cards/pujobaixo-coche.webp"><img src="assets/dc/img/cards/pujobaixo-0.webp" alt="Pujobaixo on mobile: trip list with the Ofereixo and Necessito tabs" style="object-position: 50% 50%" loading="lazy" /></div>
+              <div class="pic pic--slides" data-slides="assets/dc/img/cards/pujobaixo-whatsapp.webp,assets/dc/img/cards/pujobaixo-aviso.webp,assets/dc/img/cards/pujobaixo-folleto.webp,assets/dc/img/cards/pujobaixo-v1-landing.webp,assets/dc/img/cards/pujobaixo-coche.webp"><img decoding="async" src="assets/dc/img/cards/pujobaixo-0.webp" alt="Pujobaixo on mobile: trip list with the Ofereixo and Necessito tabs" style="object-position: 50% 50%" loading="lazy" /></div>
               <p class="t-small entry__desc">Carpooling network between the Berguedà and Barcelona, with 112 registered users. A WhatsApp group proved real demand before any code was written.</p>
             </div>
           </article>
@@ -271,6 +269,6 @@
   <footer id="site-footer"></footer>
 
   <script src="js/components.js?v=20261211e"></script>
-  <script src="js/enhance.js?v=84"></script>
+  <script src="js/enhance.js?v=85"></script>
 </body>
 </html>

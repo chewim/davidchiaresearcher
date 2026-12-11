@@ -10,10 +10,8 @@
   <link rel="alternate" hreflang="es" href="producto-pujobaixo-es.html" />
   <title>Pujo Baixo · David Chia</title>
   <meta name="description" content="Pujo Baixo: from a WhatsApp experiment to a local carpooling network between Berguedà and Barcelona." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=150" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/styles.css?v=151" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="product">
@@ -50,23 +48,23 @@
     <section class="gallery reveal" aria-label="Gallery: Pujobaixo">
       <div class="gallery__strip">
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: the landing page on a tablet"><img src="assets/dc/img/pujobaixo/pb-tablet.jpg" alt="Landscape tablet with the pujobaixo.cat home page: Berguedà ⇄ Barcelona, Comparteix trajectes. Recupera part del cost., the buttons to post your seats or look for a ride and, on the right, the app on a phone over a photo of Berguedà" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: the landing page on a tablet"><img fetchpriority="high" decoding="async" src="assets/dc/img/pujobaixo/pb-tablet.jpg" alt="Landscape tablet with the pujobaixo.cat home page: Berguedà ⇄ Barcelona, Comparteix trajectes. Recupera part del cost., the buttons to post your seats or look for a ride and, on the right, the app on a phone over a photo of Berguedà" /></button>
           <figcaption><span class="shot__tag">The landing page</span><b>On a big screen</b><span>The same home page on a tablet or computer: the headline and the two paths on one side and, on the other, the app on a phone over the Berguedà landscape.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: the home page"><img src="assets/dc/img/pujobaixo/pb-hero.jpg" alt="pujobaixo.cat home page on mobile: Berguedà ⇄ Barcelona, Comparteix trajectes. Recupera part del cost., the buttons to post your seats or look for a ride, no commission, direct contact on WhatsApp and, below, the app on a phone over a photo of Berguedà" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: the home page"><img decoding="async" src="assets/dc/img/pujobaixo/pb-hero.jpg" alt="pujobaixo.cat home page on mobile: Berguedà ⇄ Barcelona, Comparteix trajectes. Recupera part del cost., the buttons to post your seats or look for a ride, no commission, direct contact on WhatsApp and, below, the app on a phone over a photo of Berguedà" loading="lazy" /></button>
           <figcaption><span class="shot__tag">The landing page</span><b>Go to pujobaixo.cat</b><span>Two paths from the start: offer seats or look for a ride. No commission, and direct contact on WhatsApp.</span></figcaption>
         </figure>
         <figure class="shot">
-          <div class="shot__media shot__media--video"><video autoplay muted loop playsinline preload="metadata" poster="assets/dc/img/pujobaixo/pb-contador.jpg" aria-label="The savings section of pujobaixo.cat on mobile, Compartir el trajecte t'ajuda a estalviar de debò: ≈€48.50 for a round trip alone between Berguedà and Barcelona and, below, the shared seats go from 1 to 4 and the amount recovered rises from €10 to €40"><source src="assets/dc/video/pujobaixo-ahorro.mp4" type="video/mp4"></video></div>
+          <div class="shot__media shot__media--video"><video data-autoplay muted loop playsinline preload="none" poster="assets/dc/img/pujobaixo/pb-contador.jpg" aria-label="The savings section of pujobaixo.cat on mobile, Compartir el trajecte t'ajuda a estalviar de debò: ≈€48.50 for a round trip alone between Berguedà and Barcelona and, below, the shared seats go from 1 to 4 and the amount recovered rises from €10 to €40"><source src="assets/dc/video/pujobaixo-ahorro.mp4" type="video/mp4"></video></div>
           <figcaption><span class="shot__tag">The landing page</span><b>The real cost of the trip</b><span>The same maths, interactive: choose how many seats you share and see how much you get back, €10 per seat for a round trip.</span></figcaption>
         </figure>
         <figure class="shot">
-          <div class="shot__media shot__media--video"><video autoplay muted loop playsinline preload="metadata" poster="assets/dc/img/pujobaixo/pb-funciona.jpg" aria-label="The Com funciona section of pujobaixo.cat on mobile, with the Pas 2, Parla per WhatsApp card: an isometric illustration of one person on the sofa at home and another at their desk, each with a phone and a chat bubble, the one on the right WhatsApp green"><source src="assets/dc/video/pujobaixo-funciona.mp4" type="video/mp4"></video></div>
+          <div class="shot__media shot__media--video"><video data-autoplay muted loop playsinline preload="none" poster="assets/dc/img/pujobaixo/pb-funciona.jpg" aria-label="The Com funciona section of pujobaixo.cat on mobile, with the Pas 2, Parla per WhatsApp card: an isometric illustration of one person on the sofa at home and another at their desk, each with a phone and a chat bubble, the one on the right WhatsApp green"><source src="assets/dc/video/pujobaixo-funciona.mp4" type="video/mp4"></video></div>
           <figcaption><span class="shot__tag">The landing page</span><b>How it works</b><span>«Parla per WhatsApp» (“Talk on WhatsApp”), step 2: whoever posts and whoever is looking talk directly to sort out the details.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: sign in"><img src="assets/dc/img/pujobaixo/pb-login.jpg" alt="The end of the pujobaixo.cat landing page: El pròxim trajecte no l'has de pagar tot tu sol., 3 shared seats = up to €30 recovered per round trip, and below it the sign-in with email, password and the start-saving button" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: sign in"><img decoding="async" src="assets/dc/img/pujobaixo/pb-login.jpg" alt="The end of the pujobaixo.cat landing page: El pròxim trajecte no l'has de pagar tot tu sol., 3 shared seats = up to €30 recovered per round trip, and below it the sign-in with email, password and the start-saving button" loading="lazy" /></button>
           <figcaption><span class="shot__tag">The landing page</span><b>Start saving</b><span>The sign-in closes the landing page with the same promise: «El pròxim trajecte no l'has de pagar tot tu sol» (“You don’t have to pay for your next trip all by yourself”).</span></figcaption>
         </figure>
       </div>
@@ -90,7 +88,7 @@
 <div class="body">
 <p>The question was whether informal coordination on WhatsApp could evolve into a digital product able to serve a wider community. Before designing an interface, we had to understand what system was already emerging within the community.</p>
 <p class="quote">How do you turn informal coordination of shared trips into a scalable network, keeping it simple and reducing the effort of finding a match?</p>
-<figure class="inbody"><button aria-label="Enlarge: from WhatsApp to the app" class="js-zoom" type="button"><img alt="Comparison between the WhatsApp messages where trips were coordinated and the first Pujobaixo trips screen" loading="lazy" src="assets/dc/img/pujobaixo/pujobaixo-whatsapp-a-app.jpeg"/></button><figcaption>The original WhatsApp coordination next to the first trips screen, already separating offers from requests.</figcaption></figure>
+<figure class="inbody"><button aria-label="Enlarge: from WhatsApp to the app" class="js-zoom" type="button"><img decoding="async" alt="Comparison between the WhatsApp messages where trips were coordinated and the first Pujobaixo trips screen" loading="lazy" src="assets/dc/img/pujobaixo/pujobaixo-whatsapp-a-app.jpeg"/></button><figcaption>The original WhatsApp coordination next to the first trips screen, already separating offers from requests.</figcaption></figure>
 </div>
 </section>
 <section class="row col">
@@ -140,8 +138,8 @@
 </div>
 </section>
 <div class="media is-narrow cols-2">
-<figure><button aria-label="Enlarge: post a trip" class="js-zoom" type="button"><img alt="Post a trip form with Ofereixo viatge selected: route, departure date and time, available seats, price per seat and pick-up notes" loading="lazy" src="assets/dc/img/pujobaixo/pb-form-a.jpg"/></button><span class="cap">Whoever offers: posts their seats</span></figure>
-<figure><button aria-label="Enlarge: post a request" class="js-zoom" type="button"><img alt="Post a request form with Necessito viatge selected: route, approximate date and time, number of people, budget and notes" loading="lazy" src="assets/dc/img/pujobaixo/pb-form-b.jpg"/></button><span class="cap">Whoever needs: posts what they’re looking for</span></figure>
+<figure><button aria-label="Enlarge: post a trip" class="js-zoom" type="button"><img decoding="async" alt="Post a trip form with Ofereixo viatge selected: route, departure date and time, available seats, price per seat and pick-up notes" loading="lazy" src="assets/dc/img/pujobaixo/pb-form-a.jpg"/></button><span class="cap">Whoever offers: posts their seats</span></figure>
+<figure><button aria-label="Enlarge: post a request" class="js-zoom" type="button"><img decoding="async" alt="Post a request form with Necessito viatge selected: route, approximate date and time, number of people, budget and notes" loading="lazy" src="assets/dc/img/pujobaixo/pb-form-b.jpg"/></button><span class="cap">Whoever needs: posts what they’re looking for</span></figure>
 </div>
 <section class="row col">
 <div class="body">
@@ -156,8 +154,8 @@
 </div>
 </section>
 <div class="media is-narrow cols-2">
-<figure><button aria-label="Enlarge: trip list" class="js-zoom" type="button"><img alt="Pujobaixo trip list on the Necessito tab: cards from Berga to Gironella and from Konvent to Barcelona, with date, time, preferences, price and WhatsApp button" loading="lazy" src="assets/dc/img/pujobaixo/pb-viatges.jpg"/></button><span class="cap">As a list: the active trips</span></figure>
-<figure><button aria-label="Enlarge: trip calendar" class="js-zoom" type="button"><img alt="Day view of the Pujobaixo trip list on the Necessito tab: the November 2026 calendar open, Tuesday the 10th selected with 2 trips, the days with trips marked with their number and, below, Dimarts, 10 de novembre and Marta R.'s card from Berga to Gironella" loading="lazy" src="assets/dc/img/pujobaixo/pb-calendari.jpg"/></button><span class="cap">By day: the calendar</span></figure>
+<figure><button aria-label="Enlarge: trip list" class="js-zoom" type="button"><img decoding="async" alt="Pujobaixo trip list on the Necessito tab: cards from Berga to Gironella and from Konvent to Barcelona, with date, time, preferences, price and WhatsApp button" loading="lazy" src="assets/dc/img/pujobaixo/pb-viatges.jpg"/></button><span class="cap">As a list: the active trips</span></figure>
+<figure><button aria-label="Enlarge: trip calendar" class="js-zoom" type="button"><img decoding="async" alt="Day view of the Pujobaixo trip list on the Necessito tab: the November 2026 calendar open, Tuesday the 10th selected with 2 trips, the days with trips marked with their number and, below, Dimarts, 10 de novembre and Marta R.'s card from Berga to Gironella" loading="lazy" src="assets/dc/img/pujobaixo/pb-calendari.jpg"/></button><span class="cap">By day: the calendar</span></figure>
 </div>
 <section class="row col">
 <div class="body">
@@ -176,7 +174,7 @@
 <h3>Repeating without starting from scratch</h3>
 <p>The latest features reduce the effort for people who make the trip often: post the return trip in the same form, mark a trip as recurring so it’s posted only once, and get an alert if a compatible trip appears (within ±2 h, same day, adjustable).</p>
 <p>The alert arrives by email, personalized: who posted, the route, their time versus the one you asked for, and a button to get in touch.</p>
-<figure class="inbody"><button aria-label="Enlarge: the email alert" class="js-zoom" type="button"><img alt="The Pujobaixo alert in a single image: on the left, the bottom of the form with T'avisem si apareix un viatge compatible switched on and the rest dimmed; in the middle, two-way arrows labelled vía mail (“by email”); on the right, the email open in a Gmail-style inbox, from Pujobaixo &lt;avisos@pujobaixo.cat&gt;, with the subject Hi ha un viatge que encaixa: dimecres 16 de setembre a les 09:00, the Konvent → Barcelona trip and the button to see the trip and get in touch" loading="lazy" src="assets/dc/img/pujobaixo/pb-aviso.jpg"/></button><figcaption>It’s switched on when posting the request and, when a compatible trip appears, an email arrives with the trip and a button to get in touch.</figcaption></figure>
+<figure class="inbody"><button aria-label="Enlarge: the email alert" class="js-zoom" type="button"><img decoding="async" alt="The Pujobaixo alert in a single image: on the left, the bottom of the form with T'avisem si apareix un viatge compatible switched on and the rest dimmed; in the middle, two-way arrows labelled vía mail (“by email”); on the right, the email open in a Gmail-style inbox, from Pujobaixo &lt;avisos@pujobaixo.cat&gt;, with the subject Hi ha un viatge que encaixa: dimecres 16 de setembre a les 09:00, the Konvent → Barcelona trip and the button to see the trip and get in touch" loading="lazy" src="assets/dc/img/pujobaixo/pb-aviso.jpg"/></button><figcaption>It’s switched on when posting the request and, when a compatible trip appears, an email arrives with the trip and a button to get in touch.</figcaption></figure>
 </div>
 </section>
 <section class="row col">
@@ -184,13 +182,13 @@
 <div class="body">
 <p>Pujobaixo turned a WhatsApp coordination experiment into a working product that centralizes the supply and demand of trips between Berguedà and Barcelona. The value wasn’t in inventing a new behavior, but in reducing the cost of coordinating one that already existed.</p>
 <div class="stat is-photo">
-<img alt="From inside a car, a driver on a mountain road; at the bus stop alongside, three people are waiting" class="stat__bg" height="941" loading="lazy" src="assets/dc/img/pujobaixo/portada-plazas-libres.webp" width="1672"/>
+<img decoding="async" alt="From inside a car, a driver on a mountain road; at the bus stop alongside, three people are waiting" class="stat__bg" height="941" loading="lazy" src="assets/dc/img/pujobaixo/portada-plazas-libres.webp" width="1672"/>
 <figure class="sql"><pre><code><span class="k">select</span> <span class="f">count</span>(*) <span class="k">as</span> registered_profiles
 <span class="k">from</span> auth.users;</code></pre><div class="sql__res"><span>registered_profiles</span><b>111</b></div><figcaption>Query in Supabase, 10 November 2026</figcaption></figure>
 </div>
 <p>Next phase: measuring how the network really behaves, with trips offered and requested, matches by direction and time slot, time to first contact and trips that actually happen.</p>
 <p class="quote">Scaling a community practice doesn’t always mean replacing it: it means observing what already works and structuring only the friction.</p>
-<figure class="inbody inline"><button aria-label="Enlarge: Pujobaixo flyer" class="js-zoom" type="button"><img alt="A hand holds Pujobaixo flyers on the street: Puges o baixes? Estalvia't diners. With the Berga–Barcelona example: €48.50 driving alone, €38.50 with 1 seat, €28.50 with 2 and €18.50 with 3, and a QR code" loading="lazy" src="assets/dc/img/pujobaixo/folleto.webp" style="object-position:50% 78%"/></button><figcaption><b>Puges o baixes?</b> Flyers around Berguedà with the maths done: from €48.50 driving alone to €18.50 sharing three seats.</figcaption></figure>
+<figure class="inbody inline"><button aria-label="Enlarge: Pujobaixo flyer" class="js-zoom" type="button"><img decoding="async" alt="A hand holds Pujobaixo flyers on the street: Puges o baixes? Estalvia't diners. With the Berga–Barcelona example: €48.50 driving alone, €38.50 with 1 seat, €28.50 with 2 and €18.50 with 3, and a QR code" loading="lazy" src="assets/dc/img/pujobaixo/folleto.webp" style="object-position:50% 78%"/></button><figcaption><b>Puges o baixes?</b> Flyers around Berguedà with the maths done: from €48.50 driving alone to €18.50 sharing three seats.</figcaption></figure>
 <div class="ctas">
 <a class="cta" href="https://www.pujobaixo.cat" rel="noopener" target="_blank">See pujobaixo.cat ↗</a>
 </div>
@@ -198,7 +196,7 @@
 </section>
 <section class="next col">
 <a href="producto-pagopero.html">
-<span class="next__img"><img alt="Recording of a Mixpanel session: the tracking screen with all text masked by asterisks and, alongside, the list of events" loading="lazy" src="assets/dc/img/pagopero/mixpanel-tarjeta.jpg"/></span>
+<span class="next__img"><img decoding="async" alt="Recording of a Mixpanel session: the tracking screen with all text masked by asterisks and, alongside, the list of events" loading="lazy" src="assets/dc/img/pagopero/mixpanel-tarjeta.jpg"/></span>
 <span class="next__t"><small>Next<span>03 · Build</span></small><strong>Products built to validate now.</strong><em>At Pagopero <span aria-hidden="true">→</span></em></span>
 </a>
 </section>
@@ -218,6 +216,6 @@
   <footer id="site-footer"></footer>
 
   <script src="js/components.js?v=20261211e"></script>
-  <script src="js/enhance.js?v=84"></script>
+  <script src="js/enhance.js?v=85"></script>
 </body>
 </html>

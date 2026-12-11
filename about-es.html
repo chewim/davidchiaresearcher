@@ -10,10 +10,8 @@
   <link rel="alternate" hreflang="en" href="about.html" />
   <title>Sobre mí · David Chia</title>
   <meta name="description" content="David Chia, AI Product Builder & Owner · XR, Spatial UX: de la idea al producto en marcha." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=150" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/styles.css?v=151" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="about">
@@ -25,7 +23,7 @@
     <section class="case-hero case-hero--cover dc-hero">
       <div class="container">
         <div class="dc-id reveal">
-          <img class="dc-id__photo" src="assets/david-chia.jpg" alt="David Chia" width="96" height="96" />
+          <img fetchpriority="high" decoding="async" class="dc-id__photo" src="assets/david-chia.jpg" alt="David Chia" width="96" height="96" />
           <h1 class="page-intro__title">Visión y estrategia.<br/>Criterio y dirección.</h1>
         </div>
         <dl class="case-meta case-meta--rows dc-meta reveal">
@@ -72,7 +70,7 @@
 <p><b>Pujobaixo</b> nació como una webapp de baja fricción para probar la propuesta con usuarios reales antes de plantear una aplicación nativa.</p>
 <a class="fcard__link" href="producto-pujobaixo-es.html">Ver proyecto <span aria-hidden="true">→</span></a>
 </div>
-<span class="fcard__img"><img alt="Desde el interior de un coche, un conductor en una carretera de montaña y tres personas esperando en la parada; encima, la consulta de Supabase con 111 perfiles registrados, a 10 de noviembre de 2026" loading="lazy" src="assets/dc/img/pujobaixo/pb-consulta.jpg"/></span>
+<span class="fcard__img"><img decoding="async" alt="Desde el interior de un coche, un conductor en una carretera de montaña y tres personas esperando en la parada; encima, la consulta de Supabase con 111 perfiles registrados, a 10 de noviembre de 2026" loading="lazy" src="assets/dc/img/pujobaixo/pb-consulta.jpg"/></span>
 </article><article class="fcard">
 <div class="fcard__t">
 <p class="fcard__n">02<span>Definir</span></p>
@@ -80,7 +78,7 @@
 <p>En <b>K Rooms</b> cuestioné la necesidad de un backoffice tradicional y diseñé una solución visual adaptada al ritmo real de quienes gestionan el espacio.</p>
 <a class="fcard__link" href="producto-k-rooms-es.html">Ver proyecto <span aria-hidden="true">→</span></a>
 </div>
-<span class="fcard__img"><img alt="Una persona consulta en el móvil el Mapa de la casa de K Rooms, en una mesa junto a un cuaderno con la lista de recepción" loading="lazy" src="assets/dc/img/krooms/uso-real.webp" style="object-position:60% 50%"/></span>
+<span class="fcard__img"><img decoding="async" alt="Una persona consulta en el móvil el Mapa de la casa de K Rooms, en una mesa junto a un cuaderno con la lista de recepción" loading="lazy" src="assets/dc/img/krooms/uso-real.webp" style="object-position:60% 50%"/></span>
 </article><article class="fcard">
 <div class="fcard__t">
 <p class="fcard__n">03<span>Priorizar</span></p><span class="fcard__badge">Último rol · Oct 2024 — Abr 2026</span>
@@ -88,7 +86,7 @@
 <p>En <b>The Wise Dreams</b> fui Product Owner y Product Designer, liderando un equipo de 10 personas: en 6 meses lanzamos un producto B2B SaaS junto con una experiencia para gafas Meta Quest 3.</p>
 <a class="fcard__link" href="caso-triportation-es.html">Ver proyecto <span aria-hidden="true">→</span></a>
 </div>
-<span class="fcard__img"><img alt="En una agencia de viajes, una clienta con gafas de VR explora un hotel en modo panorámico y elige cada espacio desde las miniaturas" loading="lazy" src="assets/triportation-portada.jpg" style="object-position:60% 55%"/></span>
+<span class="fcard__img"><img decoding="async" alt="En una agencia de viajes, una clienta con gafas de VR explora un hotel en modo panorámico y elige cada espacio desde las miniaturas" loading="lazy" src="assets/triportation-portada-836.jpg" style="object-position:60% 55%"/></span>
 </article><article class="fcard">
 <div class="fcard__t">
 <p class="fcard__n">04<span>Construir</span></p>
@@ -96,7 +94,7 @@
 <p>Con <b>Pagopero</b> pasé de una necesidad cotidiana a un producto online: marca, diseño y código, desarrollados con IA sobre Supabase y validados con personas reales.</p>
 <a class="fcard__link" href="producto-pagopero-es.html">Ver proyecto <span aria-hidden="true">→</span></a>
 </div>
-<span class="fcard__img"><img alt="Grabación de una sesión en Mixpanel: la pantalla de seguimiento con todos los textos enmascarados con asteriscos y, al lado, la lista de eventos" loading="lazy" src="assets/dc/img/pagopero/mixpanel-tarjeta.jpg"/></span>
+<span class="fcard__img"><img decoding="async" alt="Grabación de una sesión en Mixpanel: la pantalla de seguimiento con todos los textos enmascarados con asteriscos y, al lado, la lista de eventos" loading="lazy" src="assets/dc/img/pagopero/mixpanel-tarjeta.jpg"/></span>
 </article></div>
 <div class="container gallery__nav">
 <button aria-label="Anterior" class="gallery__btn" data-dir="-1" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
@@ -119,6 +117,6 @@
   <footer id="site-footer"></footer>
 
   <script src="js/components.js?v=20261211e"></script>
-  <script src="js/enhance.js?v=84"></script>
+  <script src="js/enhance.js?v=85"></script>
 </body>
 </html>

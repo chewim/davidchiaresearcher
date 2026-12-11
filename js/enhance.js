@@ -40,6 +40,12 @@
    * line split and the IntersectionObserver activation. Content is never
    * permanently hidden: if JS or IO is unavailable, everything is shown.
    * ------------------------------------------------------------------- */
+  // Data saver or a very slow connection: lighter experience (no auto slideshows / autoplay)
+  (function () {
+    const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) document.documentElement.classList.add("is-lite");
+  })();
+
   function splitTitleLines(el) {
     if (el.dataset.split === "1") return;
     // <br> in the markup marks a deliberate break (e.g. one sentence per line);
@@ -800,7 +806,7 @@
   // Product cards: quick crossfade through several product images
   function initPicSlides() {
     const pics = Array.from(document.querySelectorAll(".pic--slides[data-slides]"));
-    if (!pics.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!pics.length || document.documentElement.classList.contains("is-lite") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const STEP = 1900;
     pics.forEach((pic, n) => {
       const first = pic.querySelector("img");
@@ -854,6 +860,28 @@
       if (it.getBoundingClientRect().top < innerHeight * 0.82) return;
       it.classList.add("is-cue"); io.observe(it);
     });
+  }
+
+  // Autoplay videos only download and play while on screen (saves data on slow networks)
+  function initLazyVideos() {
+    const vids = Array.from(document.querySelectorAll("video[data-autoplay]"));
+    if (!vids.length) return;
+    const lite = document.documentElement.classList.contains("is-lite");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    vids.forEach((v) => { v.muted = true; if (lite || reduce) v.setAttribute("controls", ""); });
+    if (lite || reduce || !("IntersectionObserver" in window)) return;   // poster + controls: plays on demand
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) { if (v.preload !== "auto") v.preload = "auto"; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      else v.pause();
+    }), { rootMargin: "200px 0px", threshold: 0.15 });
+    vids.forEach((v) => io.observe(v));
+  }
+
+  // Offline / slow-network support: cache the site after the first visit
+  function initServiceWorker() {
+    if (!("serviceWorker" in navigator) || !(location.protocol === "https:" || location.hostname === "localhost")) return;
+    window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
   }
 
   function initAwards() {
@@ -1307,6 +1335,8 @@
   }
 
   initMediaFrames();
+  initLazyVideos();
+  initServiceWorker();
   initHeroCity();
   initHow();
   initBackLink();

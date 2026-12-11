@@ -8,10 +8,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
   <title>Triportation — La barrera no era la edad · David Chia</title>
   <meta name="description" content="Al observar el uso real de Triportation detectamos que la dificultad no dependía únicamente de la edad: muchas personas no encontraban referencias conocidas que les ayudaran a orientarse en la experiencia de realidad virtual." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=150" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/styles.css?v=151" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="case">
@@ -28,7 +26,7 @@
         <span class="case-hero__client reveal reveal--sm page-intro__eyebrow">The Wise Dreams · Triportation</span>
         <h1 class="reveal-title page-intro__title">La barrera no era la edad: cómo hicimos más comprensible una experiencia de viaje en realidad virtual</h1>
         <figure class="case-cover reveal">
-          <img src="assets/triportation-portada.jpg" srcset="assets/triportation-portada-836.jpg 836w, assets/triportation-portada.jpg 1672w" sizes="(max-width: 1160px) 100vw, 1120px" width="1672" height="941" fetchpriority="high" alt="Una clienta en una agencia de viajes, con un visor Meta Quest 3, recorre la piscina principal de un resort en el modo panorámico de Triportation, con miniaturas de recepción, suite, restaurante y playa." />
+          <img decoding="async" src="assets/triportation-portada.jpg" srcset="assets/triportation-portada-836.jpg 836w, assets/triportation-portada.jpg 1672w" sizes="(max-width: 1160px) 100vw, 1120px" width="1672" height="941" fetchpriority="high" alt="Una clienta en una agencia de viajes, con un visor Meta Quest 3, recorre la piscina principal de un resort en el modo panorámico de Triportation, con miniaturas de recepción, suite, restaurante y playa." />
           <ul class="case-cover__tags" aria-label="Etiquetas">
             <li>VR</li><li>Meta Quest 3</li><li>B2B SaaS</li><li>Travel</li>
           </ul>
@@ -114,7 +112,7 @@
             </p>
 
             <figure class="case-figure">
-              <img src="assets/triportation-agencia-de-viajes.jpg" alt="Una clienta con unas gafas de realidad virtual en una agencia de viajes, señalando lo que ve, mientras la agente muestra en pantalla la habitación y el precio del Lopesan Baobab Resort y un compañero le explica la experiencia" loading="lazy" />
+              <img decoding="async" src="assets/triportation-agencia-de-viajes.jpg" alt="Una clienta con unas gafas de realidad virtual en una agencia de viajes, señalando lo que ve, mientras la agente muestra en pantalla la habitación y el precio del Lopesan Baobab Resort y un compañero le explica la experiencia" loading="lazy" />
               <figcaption>Triportation en una agencia de viajes: la clienta explora el hotel en RV mientras la agente sigue la misma oferta en pantalla.</figcaption>
             </figure>
             <p>
@@ -269,7 +267,7 @@
             </p>
 
             <figure class="case-figure case-figure--nda">
-              <div class="nda-wrap"><img style="--focus: 22% 50%" src="assets/triportation-flujo-seleccion-destino-nda.jpg" alt="Imagen difuminada por confidencialidad: Flujo de selección de destino en Figma: a la izquierda, el diagrama de flujo; a la derecha, los wireframes del grid de destinos por región, ciudad o zona turística, con sus estados por defecto, carga, feedback, confirmación y el grid de contenido filtrable por Todo, Hoteles, Puntos de interés y Crucero" loading="lazy" /><span class="nda-veil" aria-hidden="true"><b>NDA</b><span>Confidencial</span></span></div>
+              <div class="nda-wrap"><img decoding="async" style="--focus: 22% 50%" src="assets/triportation-flujo-seleccion-destino-nda.jpg" alt="Imagen difuminada por confidencialidad: Flujo de selección de destino en Figma: a la izquierda, el diagrama de flujo; a la derecha, los wireframes del grid de destinos por región, ciudad o zona turística, con sus estados por defecto, carga, feedback, confirmación y el grid de contenido filtrable por Todo, Hoteles, Puntos de interés y Crucero" loading="lazy" /><span class="nda-veil" aria-hidden="true"><b>NDA</b><span>Confidencial</span></span></div>
               <figcaption>Parte del proceso: el flujo de selección de destino, del diagrama a los wireframes de cada estado (por defecto, carga, feedback y confirmación) hasta el grid de contenido.</figcaption>
             </figure>
 
@@ -280,7 +278,7 @@
               desplazarse entre destinos mediante interacciones sencillas.
             </p>
             <figure class="case-figure case-figure--nda">
-              <div class="nda-wrap"><img src="assets/triportation-mesa3d-hoteles-nda.jpg" alt="Imagen difuminada por confidencialidad: Mesa 3D de Triportation para San Bartolomé de Tirajana, Gran Canaria, con los hoteles ubicados a lo largo de la costa y una card del Baobab Beach Resort & Spa" loading="lazy" /><span class="nda-veil" aria-hidden="true"><b>NDA</b><span>Confidencial</span></span></div>
+              <div class="nda-wrap"><img decoding="async" src="assets/triportation-mesa3d-hoteles-nda.jpg" alt="Imagen difuminada por confidencialidad: Mesa 3D de Triportation para San Bartolomé de Tirajana, Gran Canaria, con los hoteles ubicados a lo largo de la costa y una card del Baobab Beach Resort & Spa" loading="lazy" /><span class="nda-veil" aria-hidden="true"><b>NDA</b><span>Confidencial</span></span></div>
               <figcaption>La mesa 3D de un destino, con los hoteles ubicados espacialmente a lo largo de la costa y una card revelada al seleccionar uno.</figcaption>
             </figure>
 
@@ -290,7 +288,7 @@
               distancia entre una tecnología nueva y modelos de interacción que las personas ya conocían.
             </p>
             <figure class="case-figure case-figure--nda">
-              <div class="nda-wrap"><img src="assets/triportation-carga-contenido-nda.jpg" alt="Imagen difuminada por confidencialidad: Estado de carga sobre una foto de la piscina de un hotel, con el mensaje 'Abriendo contenido' y una barra de progreso" loading="lazy" /><span class="nda-veil" aria-hidden="true"><b>NDA</b><span>Confidencial</span></span></div>
+              <div class="nda-wrap"><img decoding="async" src="assets/triportation-carga-contenido-nda.jpg" alt="Imagen difuminada por confidencialidad: Estado de carga sobre una foto de la piscina de un hotel, con el mensaje 'Abriendo contenido' y una barra de progreso" loading="lazy" /><span class="nda-veil" aria-hidden="true"><b>NDA</b><span>Confidencial</span></span></div>
               <figcaption>Estado de carga al entrar a un hotel, con el mismo patrón de mensaje y barra de progreso que las personas ya reconocen de la web y el móvil.</figcaption>
             </figure>
 
@@ -301,7 +299,7 @@
             </p>
 
             <figure class="case-figure">
-              <img src="assets/triportation-modo-panoramico-hotel.jpg" alt="Vista panorámica de 360° de la entrada del Lopesan Baobab Resort, con selector de Modo Panorámico, Modo Inmersivo y Modo Teletransporte arriba, y miniaturas de Entrada, Piscina y Suite abajo" loading="lazy" />
+              <img decoding="async" src="assets/triportation-modo-panoramico-hotel.jpg" alt="Vista panorámica de 360° de la entrada del Lopesan Baobab Resort, con selector de Modo Panorámico, Modo Inmersivo y Modo Teletransporte arriba, y miniaturas de Entrada, Piscina y Suite abajo" loading="lazy" />
               <figcaption>Dentro de un hotel, el mismo principio: los espacios (entrada, piscina, suite) se eligen desde unas miniaturas y el modo de visualización desde un selector de tres opciones.</figcaption>
             </figure>
 
@@ -324,7 +322,7 @@
             </p>
 
             <figure class="case-figure">
-              <img src="assets/triportation-modo-inmersivo-suite.jpg" alt="Modo inmersivo de Triportation: el baño de una suite del hotel visto en realidad virtual, con la mano virtual del usuario en primer plano" loading="lazy" />
+              <img decoding="async" src="assets/triportation-modo-inmersivo-suite.jpg" alt="Modo inmersivo de Triportation: el baño de una suite del hotel visto en realidad virtual, con la mano virtual del usuario en primer plano" loading="lazy" />
               <figcaption>Modo inmersivo: el usuario recorre la suite del hotel como si estuviera dentro.</figcaption>
             </figure>
             <p>
@@ -382,6 +380,6 @@
   <footer id="site-footer"></footer>
 
   <script src="js/components.js?v=20261211e"></script>
-  <script src="js/enhance.js?v=84"></script>
+  <script src="js/enhance.js?v=85"></script>
 </body>
 </html>

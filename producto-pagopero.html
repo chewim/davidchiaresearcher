@@ -10,10 +10,8 @@
   <link rel="alternate" hreflang="es" href="producto-pagopero-es.html" />
   <title>Pagopero · David Chia</title>
   <meta name="description" content="Pagopero: a shared payment list for collecting group expenses by Bizum without chasing anyone." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=150" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/styles.css?v=151" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="product">
@@ -50,31 +48,31 @@
     <section class="gallery reveal" aria-label="Gallery: Pagopero">
       <div class="gallery__strip">
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: real use at a bar"><img src="assets/dc/img/pagopero/uso-real.webp" alt="A hand holds a phone on a bar counter with the Pagopero list opened from WhatsApp: €8.40 of €33.60 recovered" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: real use at a bar"><img fetchpriority="high" decoding="async" src="assets/dc/img/pagopero/uso-real.webp" alt="A hand holds a phone on a bar counter with the Pagopero list opened from WhatsApp: €8.40 of €33.60 recovered" /></button>
           <figcaption><span class="shot__tag">In real life</span><b>At the bar, right when it’s time to collect</b><span>The list, opened from the link that arrived on WhatsApp.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: the home page"><img src="assets/dc/img/pagopero/portada.jpg" alt="pagopero.com home page on mobile: “Hoy pago yo… pero no invito.” (Today I pay… but I’m not treating), optional sign-up, we don’t touch your money, and Bugger running with a coin" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: the home page"><img decoding="async" src="assets/dc/img/pagopero/portada.jpg" alt="pagopero.com home page on mobile: “Hoy pago yo… pero no invito.” (Today I pay… but I’m not treating), optional sign-up, we don’t touch your money, and Bugger running with a coin" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Whoever pays upfront</span><b>Go to pagopero.com</b><span>The brand speaks first, and makes it clear that you don’t need to sign up and that it never touches your money.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: save your lists"><img src="assets/dc/img/pagopero/guardar.jpg" alt="Save your lists sheet: without an account, you can’t recover your lists if you clear browser data or lose the session. Continue with Google, and Not now" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: save your lists"><img decoding="async" src="assets/dc/img/pagopero/guardar.jpg" alt="Save your lists sheet: without an account, you can’t recover your lists if you clear browser data or lose the session. Continue with Google, and Not now" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Whoever pays upfront</span><b>Saves their lists, if they want</b><span>With Google, no password or SMS. «Ahora no» (“Not now”) is always at hand: the account is an upgrade, not an obligation.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: your lists are saved"><img src="assets/dc/img/pagopero/cuenta-creada.jpg" alt="Your lists are saved screen, with Bugger holding a padlock: your lists will always be at hand and nobody will slip through" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: your lists are saved"><img decoding="async" src="assets/dc/img/pagopero/cuenta-creada.jpg" alt="Your lists are saved screen, with Bugger holding a padlock: your lists will always be at hand and nobody will slip through" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Whoever pays upfront</span><b>Their lists, safe</b><span>Back from Google, Bugger holding a padlock confirms it: “Your lists will always be at hand and nobody will slip through.”</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: my lists"><img src="assets/dc/img/pagopero/mis-gastos.jpg" alt="My lists: you’re owed €42.00 in total, 2 of 4 lists, with Friday dinner and Airport taxi pending and Saturday drinks and Flat groceries settled" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: my lists"><img decoding="async" src="assets/dc/img/pagopero/mis-gastos.jpg" alt="My lists: you’re owed €42.00 in total, 2 of 4 lists, with Friday dinner and Airport taxi pending and Saturday drinks and Flat groceries settled" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Whoever pays upfront</span><b>All their lists, in one place</b><span>«En total te deben» (“In total you’re owed”) adds up what’s pending, and every settled list gets its reward. From any phone.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: all settled"><img src="assets/dc/img/pagopero/saldado.jpg" alt="Celebration sheet with the mascot among coins: This time you paid, but you didn’t treat. Bill settled" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: all settled"><img decoding="async" src="assets/dc/img/pagopero/saldado.jpg" alt="Celebration sheet with the mascot among coins: This time you paid, but you didn’t treat. Bill settled" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Whoever pays upfront</span><b>All settled</b><span>“This time you paid, but you didn’t treat.” The joke laughs at the situation, never at a person.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: settled list"><img src="assets/dc/img/pagopero/saldada.jpg" alt="Settled list: All settled! Ana, Pablo and Luis have paid. €43.50 recovered, with the Share the list button" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: settled list"><img decoding="async" src="assets/dc/img/pagopero/saldada.jpg" alt="Settled list: All settled! Ana, Pablo and Luis have paid. €43.50 recovered, with the Share the list button" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Whoever pays upfront</span><b>The list, closed</b><span>«¡Todo saldado!» (“All settled!”) and the amount recovered, in plain sight. «Compartir la lista» (“Share the list”) sends the closing message to the group.</span></figcaption>
         </figure>
       </div>
@@ -105,8 +103,8 @@
 </div>
 </section>
 <div class="media cols-2">
-<figure><button aria-label="Enlarge: view for whoever pays" class="js-zoom" type="button"><img alt="View for whoever pays: shared list with Bizum and statuses" loading="lazy" src="assets/dc/img/pagopero/lista.jpg"/></button><span class="cap">Whoever pays: read only</span></figure>
-<figure><button aria-label="Enlarge: view for whoever pays upfront" class="js-zoom" type="button"><img alt="View for whoever pays upfront: tracking with checkboxes" loading="lazy" src="assets/dc/img/pagopero/seguimiento.jpg"/></button><span class="cap">Whoever pays upfront: ticks off and reminds</span></figure>
+<figure><button aria-label="Enlarge: view for whoever pays" class="js-zoom" type="button"><img decoding="async" alt="View for whoever pays: shared list with Bizum and statuses" loading="lazy" src="assets/dc/img/pagopero/lista.jpg"/></button><span class="cap">Whoever pays: read only</span></figure>
+<figure><button aria-label="Enlarge: view for whoever pays upfront" class="js-zoom" type="button"><img decoding="async" alt="View for whoever pays upfront: tracking with checkboxes" loading="lazy" src="assets/dc/img/pagopero/seguimiento.jpg"/></button><span class="cap">Whoever pays upfront: ticks off and reminds</span></figure>
 </div>
 <section class="row col">
 <h2 class="label">The most important decision</h2>
@@ -117,10 +115,10 @@
 </div>
 </section>
 <div class="media is-narrow cols-2">
-<figure><button aria-label="Enlarge: step 1" class="js-zoom" type="button"><img alt="Step 1, What did you pay?: emoji, item Friday dinner, total €58.00, your name David and your Bizum number" loading="lazy" src="assets/dc/img/pagopero/nuevo.jpg"/></button><span class="cap">1 · What you paid</span></figure>
-<figure><button aria-label="Enlarge: step 2" class="js-zoom" type="button"><img alt="Step 2, Who owes?: You, Luis, Pablo and Ana, at €14.50 per person" loading="lazy" src="assets/dc/img/pagopero/participantes.jpg"/></button><span class="cap">2 · Who owes</span></figure>
-<figure><button aria-label="Enlarge: step 3" class="js-zoom" type="button"><img alt="Step 3, Share the message" loading="lazy" src="assets/dc/img/pagopero/compartir.jpg"/></button><span class="cap">3 · Share the message</span></figure>
-<figure><button aria-label="Enlarge: the message in the group" class="js-zoom" type="button"><img alt="WhatsApp chat of the Friday dinner group with the Pagopero message: it’s €14.50 each, Bizum to 612 345 678 and the link to the list" loading="lazy" src="assets/dc/img/pagopero/whatsapp.jpg"/></button><span class="cap">4 · It reaches the group</span></figure>
+<figure><button aria-label="Enlarge: step 1" class="js-zoom" type="button"><img decoding="async" alt="Step 1, What did you pay?: emoji, item Friday dinner, total €58.00, your name David and your Bizum number" loading="lazy" src="assets/dc/img/pagopero/nuevo.jpg"/></button><span class="cap">1 · What you paid</span></figure>
+<figure><button aria-label="Enlarge: step 2" class="js-zoom" type="button"><img decoding="async" alt="Step 2, Who owes?: You, Luis, Pablo and Ana, at €14.50 per person" loading="lazy" src="assets/dc/img/pagopero/participantes.jpg"/></button><span class="cap">2 · Who owes</span></figure>
+<figure><button aria-label="Enlarge: step 3" class="js-zoom" type="button"><img decoding="async" alt="Step 3, Share the message" loading="lazy" src="assets/dc/img/pagopero/compartir.jpg"/></button><span class="cap">3 · Share the message</span></figure>
+<figure><button aria-label="Enlarge: the message in the group" class="js-zoom" type="button"><img decoding="async" alt="WhatsApp chat of the Friday dinner group with the Pagopero message: it’s €14.50 each, Bizum to 612 345 678 and the link to the list" loading="lazy" src="assets/dc/img/pagopero/whatsapp.jpg"/></button><span class="cap">4 · It reaches the group</span></figure>
 </div>
 <section class="row col">
 <h2 class="label">Create and share</h2>
@@ -165,8 +163,8 @@
 <p>Our own measurement counts every list without personal data: lists per day, how many get settled, time to first payment and, above all, whether whoever collects comes back. Mixpanel explains how it’s used (screens, errors, where people drop off), but only with consent.</p>
 <p>The notice is our own, with «No» and «Sí, vale» (“Yes, fine”) given equal weight, and nothing is downloaded without accepting. On the home page it waits for the intro to finish so it doesn’t cover the first glance.</p>
 <div class="duo">
-<figure><button aria-label="Enlarge: measurement notice" class="js-zoom" type="button"><img alt="Pagopero home page with the measurement notice: we use Mixpanel to see what fails and improve the site… may we? with the No and Yes, fine buttons" loading="lazy" src="assets/dc/img/pagopero/cookies.jpg"/></button><figcaption>The notice, with «No» and «Sí, vale» given equal weight.</figcaption></figure>
-<figure><button aria-label="Enlarge: Mixpanel recording" class="js-zoom" type="button"><img alt="Recording of a Mixpanel session: the tracking screen with all text masked by asterisks and, alongside, the list of events" loading="lazy" src="assets/dc/img/pagopero/mixpanel.webp"/></button><figcaption>What Mixpanel sees: the session, with all text masked.</figcaption></figure>
+<figure><button aria-label="Enlarge: measurement notice" class="js-zoom" type="button"><img decoding="async" alt="Pagopero home page with the measurement notice: we use Mixpanel to see what fails and improve the site… may we? with the No and Yes, fine buttons" loading="lazy" src="assets/dc/img/pagopero/cookies.jpg"/></button><figcaption>The notice, with «No» and «Sí, vale» given equal weight.</figcaption></figure>
+<figure><button aria-label="Enlarge: Mixpanel recording" class="js-zoom" type="button"><img decoding="async" alt="Recording of a Mixpanel session: the tracking screen with all text masked by asterisks and, alongside, the list of events" loading="lazy" src="assets/dc/img/pagopero/mixpanel.webp"/></button><figcaption>What Mixpanel sees: the session, with all text masked.</figcaption></figure>
 </div>
 </div>
 </section>
@@ -191,7 +189,7 @@
 </section>
 <section class="next col">
 <a href="producto-k-rooms.html">
-<span class="next__img"><img alt="A person checks the K Rooms house map on their phone, at a table next to a notebook with the reception to-do list" loading="lazy" src="assets/dc/img/krooms/uso-real.webp" style="object-position:60% 50%"/></span>
+<span class="next__img"><img decoding="async" alt="A person checks the K Rooms house map on their phone, at a table next to a notebook with the reception to-do list" loading="lazy" src="assets/dc/img/krooms/uso-real.webp" style="object-position:60% 50%"/></span>
 <span class="next__t"><small>Next<span>01 · Strategy</span></small><strong>I turn complexity into intuitive experiences.</strong><em>At K Rooms <span aria-hidden="true">→</span></em></span>
 </a>
 </section>
@@ -211,6 +209,6 @@
   <footer id="site-footer"></footer>
 
   <script src="js/components.js?v=20261211e"></script>
-  <script src="js/enhance.js?v=84"></script>
+  <script src="js/enhance.js?v=85"></script>
 </body>
 </html>

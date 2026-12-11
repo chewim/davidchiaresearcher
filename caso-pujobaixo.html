@@ -8,10 +8,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
   <title>Pujobaixo — From a WhatsApp experiment to a scalable local network · David Chia</title>
   <meta name="description" content="Pujobaixo started as a field experiment: a WhatsApp group to observe how supply, demand and matches showed up in a real context, before building a scalable local network." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=150" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/styles.css?v=151" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="case">
@@ -204,7 +202,7 @@
               at a larger scale.
             </p>
             <figure class="case-figure">
-              <img src="assets/pujobaixo-whatsapp-a-app.jpeg" alt="Comparison between the WhatsApp messages used to coordinate trips and the first Pujobaixo trips screen" loading="lazy" />
+              <img fetchpriority="high" decoding="async" src="assets/pujobaixo-whatsapp-a-app.jpeg" alt="Comparison between the WhatsApp messages used to coordinate trips and the first Pujobaixo trips screen" />
               <figcaption>Original WhatsApp coordination alongside Pujobaixo's first trips screen, already separating offers from requests.</figcaption>
             </figure>
           </section>
@@ -347,7 +345,7 @@
               match → coordinate the trip directly.
             </p>
             <figure class="case-figure">
-              <img style="--focus: 50% 100%" src="assets/pujobaixo-v1-landing.jpg" alt="Pujobaixo's first advertising screen (v1), with the message ¿Baixes a Bcn amb cotxe? ¿Puges al Berguedà?" loading="lazy" />
+              <img decoding="async" style="--focus: 50% 100%" src="assets/pujobaixo-v1-landing.jpg" alt="Pujobaixo's first advertising screen (v1), with the message ¿Baixes a Bcn amb cotxe? ¿Puges al Berguedà?" loading="lazy" />
               <figcaption>Pujobaixo's first advertising version, communicating the savings from using empty seats on a trip.</figcaption>
             </figure>
           </section>
@@ -359,7 +357,7 @@
               centralize supply and demand for trips between the Berguedà and Barcelona.
             </p>
             <figure class="case-figure">
-              <img src="assets/pujobaixo-landing-actual.jpg" alt="Pujobaixo's current landing page on a tablet: Comparteix trajectes. Recupera part del cost., with the Post my seats and Looking for a ride options and the app on a phone" loading="lazy" />
+              <img decoding="async" src="assets/pujobaixo-landing-actual.jpg" alt="Pujobaixo's current landing page on a tablet: Comparteix trajectes. Recupera part del cost., with the Post my seats and Looking for a ride options and the app on a phone" loading="lazy" />
               <figcaption>Current version of pujobaixo.cat, with separate options to post seats or look for a ride.</figcaption>
             </figure>
             <p>
@@ -459,6 +457,6 @@
   <footer id="site-footer"></footer>
 
   <script src="js/components.js?v=20261211e"></script>
-  <script src="js/enhance.js?v=84"></script>
+  <script src="js/enhance.js?v=85"></script>
 </body>
 </html>

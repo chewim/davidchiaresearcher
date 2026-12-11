@@ -8,10 +8,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
   <title>About — David Chia · AI Product Builder &amp; Owner · XR, Spatial UX</title>
   <meta name="description" content="David Chia, AI Product Builder and Owner for XR and spatial UX: research to build the right product, a VR platform shipped for Meta Quest 3 and AI-built products." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=150" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/styles.css?v=151" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="cv">
@@ -25,7 +23,7 @@
         <div>
           <span class="eyebrow reveal reveal--sm page-intro__eyebrow">About</span>
           <div class="cv-id">
-            <img class="cv-id__photo reveal" src="assets/avatar.jpg" alt="David Chia" width="96" height="96" />
+            <img fetchpriority="high" decoding="async" class="cv-id__photo reveal" src="assets/avatar.jpg" alt="David Chia" width="96" height="96" />
             <div>
               <h1 class="reveal-title page-intro__title">David Chia</h1>
               <p class="lede reveal page-intro__desc" style="margin-top: 0.4rem;">AI Product Builder &amp; Owner · XR, Spatial UX · Barcelona · Remote (Europe)</p>
@@ -287,6 +285,6 @@
   <footer id="site-footer"></footer>
 
   <script src="js/components.js?v=20261211e"></script>
-  <script src="js/enhance.js?v=84"></script>
+  <script src="js/enhance.js?v=85"></script>
 </body>
 </html>

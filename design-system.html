@@ -6,10 +6,8 @@
   <meta name="robots" content="noindex" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2" />
   <title>Design System · David Chia</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=150" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/styles.css?v=151" />
   <style>
     /* estilos solo de esta página de documentación */
     .ds { padding-block: calc(var(--hdr-h, 64px) + var(--sp-8)) var(--sp-10); }
@@ -135,7 +133,7 @@
                 <p>Pagopero: note who owes you, share the link and mark who has paid.</p>
                 <a class="btn btn--solid hero__card-btn" href="#">View project</a>
               </div>
-              <img class="hero__card-img" src="assets/pagopero-valla.jpg" alt="" />
+              <img fetchpriority="high" decoding="async" class="hero__card-img" src="assets/pagopero-valla.jpg" alt="" />
             </aside>
           </div></div>
         <div class="ds-row"><div class="ds-row__k"><span class="t-label">Entrada de lista</span><code>.entry + .media</code></div>
@@ -147,7 +145,7 @@
                 <span class="btn-duo" aria-hidden="true"><span class="btn-duo__t">Read the case</span><span class="btn-duo__i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span>
               </div>
               <div class="entry__side">
-                <div class="pic"><img src="assets/pujobaixo-portada.jpg" alt="" style="object-position: 45% 32%" /></div>
+                <div class="pic"><img loading="lazy" decoding="async" src="assets/pujobaixo-portada.jpg" alt="" style="object-position: 45% 32%" /></div>
                 <p class="t-small entry__desc">One sentence that sums up the finding.</p>
               </div>
             </article>
@@ -158,6 +156,6 @@
 
   <footer id="site-footer"></footer>
   <script src="js/components.js?v=20261211e"></script>
-  <script src="js/enhance.js?v=84"></script>
+  <script src="js/enhance.js?v=85"></script>
 </body>
 </html>

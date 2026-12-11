@@ -10,10 +10,8 @@
   <link rel="alternate" hreflang="es" href="producto-k-rooms-es.html" />
   <title>K Rooms · David Chia</title>
   <meta name="description" content="K Rooms: a tailored web app as the single source of information and management for Konvent’s rooms." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=150" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/styles.css?v=151" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="product">
@@ -50,31 +48,31 @@
     <section class="gallery reveal" aria-label="Gallery: K Rooms">
       <div class="gallery__strip">
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: real use"><img src="assets/dc/img/krooms/uso-real.webp" alt="A person checks the K Rooms house map on their phone, at a table next to a notebook with the reception to-do list" style="object-position:62% 50%" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: real use"><img fetchpriority="high" decoding="async" src="assets/dc/img/krooms/uso-real.webp" alt="A person checks the K Rooms house map on their phone, at a table next to a notebook with the reception to-do list" style="object-position:62% 50%" /></button>
           <figcaption><span class="shot__tag">Real use</span><b>Managing the day from a phone</b><span>The house map in hand: who is sleeping, who is arriving and who is leaving.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: the paper plan"><img src="assets/dc/img/krooms/contexto-papel-antes.jpg" alt="Printed plan of the Konvent rooms, with rooms marked by hand in red, green and orange marker and names written in pen" style="object-position:40% 50%" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: the paper plan"><img decoding="async" src="assets/dc/img/krooms/contexto-papel-antes.jpg" alt="Printed plan of the Konvent rooms, with rooms marked by hand in red, green and orange marker and names written in pen" style="object-position:40% 50%" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Before</span><b>The Excel plan, annotated by hand</b><span>This is how stays were managed before K Rooms: spreadsheet, printed plan and marker pen.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: house map"><img src="assets/dc/img/krooms/mapa-hero.jpg" alt="The K Rooms house map: week selector, three indicators for the day (5 staying, 3 arriving, 0 leaving) and a top-down plan with rooms by occupancy status" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: house map"><img decoding="async" src="assets/dc/img/krooms/mapa-hero.jpg" alt="The K Rooms house map: week selector, three indicators for the day (5 staying, 3 arriving, 0 leaving) and a top-down plan with rooms by occupancy status" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Day to day</span><b>The house map</b><span>The top-down view they already used on paper, with the three indicators for the day: who is sleeping, who is arriving and who is leaving.</span></figcaption>
         </figure>
         <figure class="shot">
-          <div class="shot__media shot__media--video"><video autoplay muted loop playsinline preload="metadata" poster="assets/dc/img/krooms/kflow-poster.jpg" aria-label="Animation of the assignment step: pick a person, tap the room on the map and assign"><source src="assets/dc/video/krooms-flujo.mp4" type="video/mp4"></video></div>
+          <div class="shot__media shot__media--video"><video data-autoplay muted loop playsinline preload="none" poster="assets/dc/img/krooms/kflow-poster.jpg" aria-label="Animation of the assignment step: pick a person, tap the room on the map and assign"><source src="assets/dc/video/krooms-flujo.mp4" type="video/mp4"></video></div>
           <figcaption><span class="shot__tag">Residency</span><b>Assign in three taps</b><span>Pick the person, tap the room on the map and assign.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: new stay"><img src="assets/dc/img/krooms/tipologias-estada.jpg" alt="New stay screen with three cards to choose the stay type: Visit, Residency and Macro (not available), and the list of existing stays" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: new stay"><img decoding="async" src="assets/dc/img/krooms/tipologias-estada.jpg" alt="New stay screen with three cards to choose the stay type: Visit, Residency and Macro (not available), and the list of existing stays" loading="lazy" /></button>
           <figcaption><span class="shot__tag">New stay</span><b>Three types, one root</b><span>Visit and Residency already work; Macro will arrive in the next phase.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: visit form"><img src="assets/dc/img/krooms/formvisita.jpg" alt="Four-step Visit form (Person, Dates, Map, Details) with the question Who is staying? and counters for adults, children and babies" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: visit form"><img decoding="async" src="assets/dc/img/krooms/formvisita.jpg" alt="Four-step Visit form (Person, Dates, Map, Details) with the question Who is staying? and counters for adults, children and babies" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Visit</span><b>Who is coming?</b><span>Adults, children and babies are registered in the same flow, each with or without a bed.</span></figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: smart list"><img src="assets/dc/img/krooms/parse.jpg" alt="Smart list: a text box with five pasted names, some with dates, and below it the participants turned into records" loading="lazy" /></button>
+          <button type="button" class="shot__media js-zoom" aria-label="Enlarge: smart list"><img decoding="async" src="assets/dc/img/krooms/parse.jpg" alt="Smart list: a text box with five pasted names, some with dates, and below it the participants turned into records" loading="lazy" /></button>
           <figcaption><span class="shot__tag">Residency</span><b>The smart list</b><span>Names and dates are pasted, and each line becomes a participant.</span></figcaption>
         </figure>
       </div>
@@ -127,14 +125,14 @@
 <div class="body">
 <p>Two people were organizing two different events. One kept their part on paper; the other, in the Excel. The same room ended up assigned to two guests at once, and the error was discovered with both of them at the door, suitcase in hand.</p>
 <p>It was not an anecdote: it was the most visible symptom of fragmentation. For that reason, K Rooms proposes a single circuit: whoever manages enters or edits the information just once, and the data and the rooms update instantly.</p>
-<figure class="inbody"><button aria-label="Enlarge: the assignment circuit" class="js-zoom" type="button"><img alt="Three consecutive screens of the assignment step: the list of participants to place, a participant selected with the choose-a-room button, and a room selected on the map with the Assign button" loading="lazy" src="assets/dc/img/krooms/procesomapa.jpg"/></button><figcaption>In the product, the circuit looks like this: pick the person, tap the room on the map and assign.</figcaption></figure>
+<figure class="inbody"><button aria-label="Enlarge: the assignment circuit" class="js-zoom" type="button"><img decoding="async" alt="Three consecutive screens of the assignment step: the list of participants to place, a participant selected with the choose-a-room button, and a room selected on the map with the Assign button" loading="lazy" src="assets/dc/img/krooms/procesomapa.jpg"/></button><figcaption>In the product, the circuit looks like this: pick the person, tap the room on the map and assign.</figcaption></figure>
 </div>
 </section>
 <section class="row col">
 <h2 class="label">From a generic product to a tailored one</h2>
 <div class="body">
 <p>The first ideas followed generic patterns: as much data as possible was included so that usability tests could validate which of it was actually used. Three redesigns came out of that.</p>
-<figure class="inbody"><button aria-label="Enlarge: functional documentation" class="js-zoom" type="button"><img alt="A page of the K Rooms functional documentation next to the house map screen, with sections marked as current, proposed improvement and product principle" loading="lazy" src="assets/dc/img/krooms/documentacion.jpg"/></button><figcaption>Functional documentation of the map screen: current behavior and proposed improvements.</figcaption></figure>
+<figure class="inbody"><button aria-label="Enlarge: functional documentation" class="js-zoom" type="button"><img decoding="async" alt="A page of the K Rooms functional documentation next to the house map screen, with sections marked as current, proposed improvement and product principle" loading="lazy" src="assets/dc/img/krooms/documentacion.jpg"/></button><figcaption>Functional documentation of the map screen: current behavior and proposed improvements.</figcaption></figure>
 </div>
 </section>
 <section class="row col">
@@ -144,8 +142,8 @@
 </div>
 </section>
 <div class="media is-narrow cols-2 is-square">
-<figure><button aria-label="Enlarge: before" class="js-zoom" type="button"><img alt="General data summary with horizontal scroll, daily and weekly occupancy" loading="lazy" src="assets/dc/img/krooms/datosgenerales.jpg"/></button><span class="cap">Before · summary with horizontal scroll</span></figure>
-<figure><button aria-label="Enlarge: after" class="js-zoom" type="button"><img alt="Visual date selector and three indicators for the day" loading="lazy" src="assets/dc/img/krooms/datosconcretos.jpg"/></button><span class="cap">After · date selector and three indicators for the day</span></figure>
+<figure><button aria-label="Enlarge: before" class="js-zoom" type="button"><img decoding="async" alt="General data summary with horizontal scroll, daily and weekly occupancy" loading="lazy" src="assets/dc/img/krooms/datosgenerales.jpg"/></button><span class="cap">Before · summary with horizontal scroll</span></figure>
+<figure><button aria-label="Enlarge: after" class="js-zoom" type="button"><img decoding="async" alt="Visual date selector and three indicators for the day" loading="lazy" src="assets/dc/img/krooms/datosconcretos.jpg"/></button><span class="cap">After · date selector and three indicators for the day</span></figure>
 </div>
 <section class="row col">
 <div class="body">
@@ -154,8 +152,8 @@
 </div>
 </section>
 <div class="media is-narrow cols-2 is-square">
-<figure><button aria-label="Enlarge: before" class="js-zoom" type="button"><img alt="Assigning people to rooms with dropdowns by floor" loading="lazy" src="assets/dc/img/krooms/mapano.jpg"/></button><span class="cap">Before · dropdowns by floor</span></figure>
-<figure><button aria-label="Enlarge: after" class="js-zoom" type="button"><img alt="Top-down map of the house for assigning rooms" loading="lazy" src="assets/dc/img/krooms/mapasi.jpg"/></button><span class="cap">After · top-down map of the house</span></figure>
+<figure><button aria-label="Enlarge: before" class="js-zoom" type="button"><img decoding="async" alt="Assigning people to rooms with dropdowns by floor" loading="lazy" src="assets/dc/img/krooms/mapano.jpg"/></button><span class="cap">Before · dropdowns by floor</span></figure>
+<figure><button aria-label="Enlarge: after" class="js-zoom" type="button"><img decoding="async" alt="Top-down map of the house for assigning rooms" loading="lazy" src="assets/dc/img/krooms/mapasi.jpg"/></button><span class="cap">After · top-down map of the house</span></figure>
 </div>
 <section class="row col">
 <div class="body">
@@ -164,8 +162,8 @@
 </div>
 </section>
 <div class="media is-narrow cols-2 is-square">
-<figure><button aria-label="Enlarge: before" class="js-zoom" type="button"><img alt="Separate backoffice screen for managing room capacity" loading="lazy" src="assets/dc/img/krooms/backoffice.jpg"/></button><span class="cap">Before · capacity in a separate backoffice</span></figure>
-<figure><button aria-label="Enlarge: after" class="js-zoom" type="button"><img alt="Capacity settings from the room card" loading="lazy" src="assets/dc/img/krooms/configuracio.jpg"/></button><span class="cap">After · capacity edited from the room card</span></figure>
+<figure><button aria-label="Enlarge: before" class="js-zoom" type="button"><img decoding="async" alt="Separate backoffice screen for managing room capacity" loading="lazy" src="assets/dc/img/krooms/backoffice.jpg"/></button><span class="cap">Before · capacity in a separate backoffice</span></figure>
+<figure><button aria-label="Enlarge: after" class="js-zoom" type="button"><img decoding="async" alt="Capacity settings from the room card" loading="lazy" src="assets/dc/img/krooms/configuracio.jpg"/></button><span class="cap">After · capacity edited from the room card</span></figure>
 </div>
 <section class="row col">
 <h2 class="label">One root, different needs</h2>
@@ -186,7 +184,7 @@
 <p>The form works for one family. For a residency of 20 or 30 people, the list already exists in an email, an Excel or a message: you paste it, and each line becomes a record with its name and dates.</p>
 <h3>A product with no learning curve</h3>
 <p>Not everyone knows how to use an Excel, but almost everyone recognizes the vocabulary of any app: lists, buttons, selectors, icons. K Rooms is built with that vocabulary, and it works the same on mobile as on desktop.</p>
-<figure class="inbody"><button aria-label="Enlarge: residency form" class="js-zoom" type="button"><img alt="First step of the K Rooms Residency form: numbered steps, type selector, name field, date pickers with calendar and Continue button" loading="lazy" src="assets/dc/img/krooms/accesibilidad.jpg"/></button><figcaption>The Residency form uses patterns we already know: numbered steps, selectors, calendars and a clear button to continue.</figcaption></figure>
+<figure class="inbody"><button aria-label="Enlarge: residency form" class="js-zoom" type="button"><img decoding="async" alt="First step of the K Rooms Residency form: numbered steps, type selector, name field, date pickers with calendar and Continue button" loading="lazy" src="assets/dc/img/krooms/accesibilidad.jpg"/></button><figcaption>The Residency form uses patterns we already know: numbered steps, selectors, calendars and a clear button to continue.</figcaption></figure>
 </div>
 </section>
 <section class="row col">
@@ -216,7 +214,7 @@
 <div class="fig"><b>0</b><span>licenses and subscriptions</span></div>
 </div>
 <p>Before, the information lived scattered across a spreadsheet, a printed plan and door labels. Today it lives in one single place: whoever manages enters or edits once, and the data and the rooms update instantly for the 3 or 4 people who coordinate the work.</p>
-<figure class="inbody"><button aria-label="Enlarge: day summary" class="js-zoom" type="button"><img alt="Day summary over the house map: the Friday 2 October panel with 14 staying, 9 arriving and 0 leaving and the list of people arriving, next to the map with rooms colored by occupancy" loading="lazy" src="assets/dc/img/krooms/overlay.jpg"/></button><figcaption>The day summary over the house map: who is staying, who is arriving and who is leaving, without leaving the view.</figcaption></figure>
+<figure class="inbody"><button aria-label="Enlarge: day summary" class="js-zoom" type="button"><img decoding="async" alt="Day summary over the house map: the Friday 2 October panel with 14 staying, 9 arriving and 0 leaving and the list of people arriving, next to the map with rooms colored by occupancy" loading="lazy" src="assets/dc/img/krooms/overlay.jpg"/></button><figcaption>The day summary over the house map: who is staying, who is arriving and who is leaving, without leaving the view.</figcaption></figure>
 <h3>What was learned</h3>
 <ul>
 <li><b>The single source, first.</b> Before adding features, close off the possibility of two versions of the same information.</li>
@@ -229,7 +227,7 @@
 </section>
 <section class="next col">
 <a href="producto-pujobaixo.html">
-<span class="next__img"><img alt="From inside a car, a driver on a mountain road and three people waiting at the bus stop; on top, the Supabase query showing 111 registered profiles, as of 10 November 2026" loading="lazy" src="assets/dc/img/pujobaixo/pb-consulta.jpg"/></span>
+<span class="next__img"><img decoding="async" alt="From inside a car, a driver on a mountain road and three people waiting at the bus stop; on top, the Supabase query showing 111 registered profiles, as of 10 November 2026" loading="lazy" src="assets/dc/img/pujobaixo/pb-consulta.jpg"/></span>
 <span class="next__t"><small>Next<span>04 · Validation</span></small><strong>Understand to scale.</strong><em>At Pujo Baixo <span aria-hidden="true">→</span></em></span>
 </a>
 </section>
@@ -249,6 +247,6 @@
   <footer id="site-footer"></footer>
 
   <script src="js/components.js?v=20261211e"></script>
-  <script src="js/enhance.js?v=84"></script>
+  <script src="js/enhance.js?v=85"></script>
 </body>
 </html>
