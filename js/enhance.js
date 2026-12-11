@@ -767,34 +767,24 @@
 
   /* Recognition: a sticky panel where the laurels light up one after the other as you scroll */
   function initAwards() {
-    const sec = document.querySelector(".awards");
-    if (!sec) return;
-    const track = sec.querySelector(".awards__track");
-    const items = Array.from(sec.querySelectorAll(".laur"));
-    const bar = sec.querySelector(".how__rail i");
-    const count = sec.querySelector(".how__count b");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const short = window.matchMedia("(max-height: 600px)");
+    const items = Array.from(document.querySelectorAll(".awards .laur"));
+    if (!items.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { items.forEach((it) => it.classList.add("is-lit")); return; }
+    // each laurel lights when it reaches ~70% / ~55% of the viewport height, so they come on one after the other
     let tick = false;
-    function update() {
+    const update = () => {
       tick = false;
-      if (reduce || short.matches) {
-        sec.classList.add("is-static"); items.forEach((it) => it.classList.add("is-lit")); return;
-      }
-      sec.classList.remove("is-static");
-      const total = Math.max(1, track.offsetHeight - window.innerHeight);
-      const p = Math.max(0, Math.min(1, -track.getBoundingClientRect().top / total));
-      // first laurel lights at 15% of the way, the second at 55%; both stay lit
-      const lit = p >= 0.55 ? 2 : p >= 0.15 ? 1 : 0;
-      items.forEach((it, k) => it.classList.toggle("is-lit", k < lit));
-      items.forEach((it, k) => it.classList.toggle("is-current", k === lit - 1));
-      if (bar) bar.style.transform = `scaleX(${p})`;
-      if (count) count.textContent = "0" + Math.max(1, lit);
-    }
+      items.forEach((it, k) => {
+        const r = it.getBoundingClientRect();
+        const mark = innerHeight * (k === 0 ? 0.78 : 0.62);
+        it.classList.toggle("is-lit", r.top + r.height / 2 < mark);
+      });
+    };
     window.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
     window.addEventListener("resize", update);
     update();
   }
+
 
   /* Touch screens have no hover: the gallery shot nearest the centre shows its real colour */
   function initWallTouch() {

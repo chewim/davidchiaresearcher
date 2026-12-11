@@ -2962,53 +2962,35 @@ body[data-page="home"] .site-footer__inner { max-width: none; padding-inline: va
 .how__rail i { position: absolute; inset: 0; background: var(--c-accent); transform-origin: left; transform: scaleX(0); }
 
 /* Reconocimientos: panel fijo; al hacer scroll se ilumina un laurel y después el otro */
-.awards { position: relative; background: var(--c-bg); }
-.awards__track { height: 190svh; position: relative; }
-.awards__sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
-.awards__inner { width: 100%; display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: clamp(32px, 7vh, 72px); padding-top: var(--hdr-h, 64px); }
-.awards__title { grid-column: 1 / -1; }
-.awards__list { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
-.laur { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--sp-3); padding-inline: var(--sp-5); }
-.laur__mark { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 2.4vw, 40px); margin-bottom: var(--sp-4); }
+  .how__scroll { bottom: 18px; }
+/* Reconocimientos: compacto y centrado; cada premio enmarcado por sus laureles, la fecha pequeña arriba.
+   Se encienden uno tras otro a medida que la sección entra en pantalla. */
+.awards { background: var(--c-bg); padding-block: clamp(56px, 9vh, 96px); }
+.awards__inner { display: flex; flex-direction: column; align-items: center; gap: clamp(28px, 5vh, 48px); text-align: center; }
+.awards__title { font-size: clamp(1.6rem, 1.1rem + 1.2vw, 2.25rem); }
+.awards__list { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; align-items: stretch; gap: clamp(24px, 4vw, 64px); width: 100%; max-width: 980px; }
+.laur { flex: 1 1 0; max-width: 440px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: clamp(8px, 1.2vw, 16px); }
 .laur__leaf {
-  height: clamp(120px, 22svh, 220px); width: auto;
-  filter: grayscale(1) brightness(0.55); opacity: 0.35;
+  height: clamp(104px, 9vw, 136px); width: auto;
+  filter: grayscale(1) brightness(0.6); opacity: 0.4; transform: translateY(4px) scale(0.97);
   transition: filter 0.8s var(--ease-out), opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
-  transform: translateY(6px) scale(0.97);
 }
-.laur__leaf--r { transform: translateY(6px) scale(0.97) scaleX(-1); }
-.laur__year { font-family: var(--font-mono); font-size: clamp(1rem, 0.8rem + 0.6vw, 1.4rem); letter-spacing: 0.08em; color: var(--c-faint); transition: color 0.6s ease; }
-.laur__kind { color: var(--c-faint); transition: color 0.6s ease; }
-.laur__name { color: rgba(242, 240, 232, 0.28); transition: color 0.6s ease; max-width: 16ch; }
-.laur__sub { color: rgba(220, 215, 200, 0.3); transition: color 0.6s ease; max-width: 34ch; }
-/* encendido */
-.laur.is-lit .laur__leaf { filter: grayscale(0) brightness(1) drop-shadow(0 0 18px rgba(240, 210, 122, 0.35)); opacity: 1; transform: none; }
+.laur__leaf--r { transform: translateY(4px) scale(0.97) scaleX(-1); }
+.laur__body { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.laur__year { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--c-faint); transition: color 0.6s ease; }
+.laur__kind { font-size: 11px; color: var(--c-faint); transition: color 0.6s ease; }
+.laur__name { margin: 2px 0 0; font-size: clamp(1.15rem, 0.95rem + 0.6vw, 1.45rem); line-height: 1.15; font-weight: 400; letter-spacing: -0.02em; color: rgba(242, 240, 232, 0.4); transition: color 0.6s ease; text-wrap: balance; }
+.laur__sub { margin: 0; font-size: 13px; line-height: 1.4; color: rgba(220, 215, 200, 0.4); max-width: 30ch; transition: color 0.6s ease; text-wrap: balance; }
+.laur.is-lit .laur__leaf { filter: none; opacity: 1; transform: none; }
 .laur.is-lit .laur__leaf--r { transform: scaleX(-1); }
-.laur.is-lit .laur__year { color: var(--c-accent); }
-.laur.is-lit .laur__kind { color: var(--c-accent); }
+.laur.is-lit .laur__year, .laur.is-lit .laur__kind { color: var(--c-accent); }
 .laur.is-lit .laur__name { color: var(--c-text); }
 .laur.is-lit .laur__sub { color: var(--c-muted); }
-.laur.is-lit:not(.is-current) .laur__leaf { filter: grayscale(0) brightness(0.9); }
-.awards__scroll { position: absolute; left: var(--edge); bottom: clamp(20px, 4vh, 36px); }
-.awards.is-static .awards__track { height: auto; }
-.awards.is-static .awards__sticky { position: relative; height: auto; padding-block: var(--section-y); }
-.awards.is-static .awards__scroll { display: none; }
-
 @media (max-width: 720px) {
-  .how__scroll { bottom: 18px; }
-  .awards__track { height: 220svh; }
-  .awards__sticky { align-items: flex-start; }
-  .awards__inner { grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-5); padding-top: calc(var(--hdr-h, 58px) + var(--sp-5)); }
-  .awards__list { grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-6); }
-  .laur { padding-inline: 0; gap: var(--sp-2); }
-  .laur__mark { margin-bottom: var(--sp-1); }
-  .laur__leaf { height: clamp(72px, 12svh, 110px); }
+  .awards__list { flex-direction: column; align-items: center; gap: var(--sp-6); }
+  .laur { max-width: 360px; width: 100%; }
+  .laur__leaf { height: 104px; }
 }
-/* título de Reconocimientos centrado, con una pequeña cabecera de años */
-.awards__head { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: var(--sp-4); text-align: center; }
-.awards__kicker { display: inline-flex; align-items: center; gap: var(--sp-3); color: var(--c-accent); letter-spacing: 0.16em; }
-.awards__kicker i { display: block; width: 40px; height: 1px; background: rgba(240, 210, 122, 0.45); }
-.awards__title { font-size: clamp(2rem, 1rem + 2.4vw, 3.25rem); letter-spacing: -0.035em; }
 
 /* Pantallas bajas (móvil en horizontal): sin paneles fijos, todo a la vista */
 @media (max-height: 600px) {
@@ -3182,3 +3164,8 @@ body .hero.hero--pano .hero__title { font-size: clamp(2.1rem, 3.3vw, 3.3rem); li
 }
 .fab.is-hidden-how { opacity: 0; transform: translate(-50%, 24px); pointer-events: none; }
 .floating-actions.is-hidden-how { opacity: 0; pointer-events: none; }
+/* los laureles abrazan el texto de cada premio */
+.laur { flex: 0 1 auto; max-width: none; grid-template-columns: auto auto auto; justify-content: center; }
+.laur__body { max-width: 26ch; }
+.awards__list { gap: clamp(32px, 6vw, 96px); }
+@media (max-width: 720px) { .laur { width: auto; max-width: 100%; } .laur__body { max-width: 24ch; } }

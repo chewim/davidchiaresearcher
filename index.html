@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=124" />
+  <link rel="stylesheet" href="css/styles.css?v=126" />
   <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body data-page="home">
@@ -100,36 +100,31 @@
     </section>
 
     <!-- ============ RECOGNITION ============ -->
-    <section class="awards" aria-labelledby="recognition-title">
-      <div class="awards__track">
-        <div class="awards__sticky">
-          <div class="container awards__inner">
-            <div class="awards__head"><span class="t-label awards__kicker">2023 <i></i> 2025</span><h2 class="t-display awards__title" id="recognition-title">Recognition</h2></div>
-            <ol class="awards__list">
-              <li class="laur">
-                <div class="laur__mark" aria-hidden="true">
-                  <img class="laur__leaf" src="assets/laurel.svg?v=2" alt="" />
-                  <span class="laur__year">2023</span>
-                  <img class="laur__leaf laur__leaf--r" src="assets/laurel.svg?v=2" alt="" />
-                </div>
-                <span class="t-label laur__kind">Winner</span>
-                <h3 class="t-title laur__name">ECOhackathon</h3>
-                <p class="t-small laur__sub">ITAINNOVA · Zaragoza 2023</p>
-              </li>
-              <li class="laur">
-                <div class="laur__mark" aria-hidden="true">
-                  <img class="laur__leaf" src="assets/laurel.svg?v=2" alt="" />
-                  <span class="laur__year">2025</span>
-                  <img class="laur__leaf laur__leaf--r" src="assets/laurel.svg?v=2" alt="" />
-                </div>
-                <span class="t-label laur__kind">Nominee</span>
-                <h3 class="t-title laur__name">Premios Mencey Futurista</h3>
-                <p class="t-small laur__sub">The Wise Dreams, as Most Innovative Tech Company in Tourism · FITUR 2025</p>
-              </li>
-            </ol>
-          </div>
-          <div class="how__scroll awards__scroll" aria-hidden="true"><span class="t-label">Scroll</span><span class="how__rail"><i></i></span><span class="t-label how__count"><b>01</b> / 02</span></div>
-        </div>
+    <section class="section awards" aria-labelledby="recognition-title">
+      <div class="container awards__inner">
+        <h2 class="t-title awards__title" id="recognition-title">Recognition</h2>
+        <ol class="awards__list">
+          <li class="laur">
+            <img class="laur__leaf" src="assets/laurel.svg?v=2" alt="" aria-hidden="true" />
+            <div class="laur__body">
+              <span class="laur__year">2023</span>
+              <span class="t-label laur__kind">Winner</span>
+              <h3 class="laur__name">ECOhackathon</h3>
+              <p class="laur__sub">ITAINNOVA · Zaragoza</p>
+            </div>
+            <img class="laur__leaf laur__leaf--r" src="assets/laurel.svg?v=2" alt="" aria-hidden="true" />
+          </li>
+          <li class="laur">
+            <img class="laur__leaf" src="assets/laurel.svg?v=2" alt="" aria-hidden="true" />
+            <div class="laur__body">
+              <span class="laur__year">2025</span>
+              <span class="t-label laur__kind">Nominee</span>
+              <h3 class="laur__name">Premios Mencey Futurista</h3>
+              <p class="laur__sub">The Wise Dreams<br>Most Innovative Tech Company in Tourism, FITUR</p>
+            </div>
+            <img class="laur__leaf laur__leaf--r" src="assets/laurel.svg?v=2" alt="" aria-hidden="true" />
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -276,6 +271,6 @@
   <footer id="site-footer"></footer>
 
   <script src="js/components.js?v=20261211c"></script>
-  <script src="js/enhance.js?v=73"></script>
+  <script src="js/enhance.js?v=74"></script>
 </body>
 </html>
