@@ -3302,3 +3302,19 @@ body .nav__link--about:hover .nav__avatar { transform: scale(1.1); box-shadow: 0
 @media (max-width: 720px) and (max-height: 700px) {
   .how:not(.is-static) .how__cap { display: none; }
 }
+/* Móvil: el CTA de cada proyecto va al final, abajo a la derecha (al alcance del pulgar tras leer) */
+@media (max-width: 720px) {
+  .split__list .entry { display: flex; flex-direction: column; }
+  .split__list .entry__main, .split__list .entry__side { display: contents; }
+  .split__list .entry__meta { order: 1; }
+  .split__list .entry h3 { order: 2; }
+  .split__list .entry .pic { order: 3; }
+  .split__list .entry__desc { order: 4; }
+  .split__list .entry__main > .btn-duo { order: 5; align-self: flex-end; }
+  .split__list .entry > * , .split__list .entry__main > *, .split__list .entry__side > * { margin-block: 0; }
+  .split__list .entry { gap: var(--sp-4); }
+  .split__list .entry h3 { margin-top: calc(-1 * var(--sp-2)); }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .entry.is-cue.is-in .entry__main > .btn-duo { transition-delay: .85s; }
+}
