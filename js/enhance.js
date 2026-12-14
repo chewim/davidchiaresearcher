@@ -226,12 +226,7 @@
     canvas.className = "hero__mesh hero__city";
     canvas.setAttribute("aria-hidden", "true");
     hero.prepend(canvas);
-    // phase chip: the shared DS component (.chip-phase), positioned over the building
-    const chip = document.createElement("span");
-    chip.className = "chip-phase hero__chip";
-    chip.setAttribute("aria-hidden", "true");
-    hero.appendChild(chip);
-    let chipLabel = "", chipW = 0;
+
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -457,8 +452,6 @@
     const tBuild = U + D + PR;
     const buildEnd = (n) => tBuild + STAG * (n - 1) + RISE;
     const cycleLen = (n) => buildEnd(n) + HOLD + FADE;
-    // phase names come from the "How I work" section, so both always say the same thing
-    const phaseNames = Array.from(document.querySelectorAll(".how__t")).map((el) => el.textContent.trim());
     const NOISE_L = [[-3, -1], [4, -2], [-2, 4], [5, 2], [-4, 2], [3, 5], [1, -3], [-1, -3], [5, -1], [-3, 5]];
     const NOISE_S = [[-2, -1], [3, -1], [-1, 3], [3, 2], [-2, 1], [1, -2]];
 
@@ -599,23 +592,7 @@
         }
       }
 
-      // phase chip over the building (same names as "How I work")
-      if (phaseNames.length === 4) {
-        const ph = t < U ? 0 : t < U + D ? 1 : t < tBuild ? 2 : 3;
-        const segStart = [0, U, U + D, tBuild][ph];
-        const inA = clamp01((t - segStart) / 300);
-        const outA = ph < 3 ? 1 - clamp01((t - ([U, U + D, tBuild][ph] - 250)) / 250) : 1;
-        const al = (reduce ? 1 : inA * outA) * lit;
-        const label = `<b>0${ph + 1}</b>${phaseNames[ph]}`;
-        if (label !== chipLabel) { chip.innerHTML = label; chipLabel = label; chipW = chip.offsetWidth; }
-        // above the building: over its tallest point (and its ring), never under the navbar
-        const hi = edges.reduce((m, [[x1, y1], [x2, y2]]) => Math.min(m, P(x1, y1)[1], P(x2, y2)[1]), Infinity);
-        const maxH = Math.max(...cur.map((c) => c[2])) * UH;
-        const [cx] = P(cur.reduce((s, [a]) => s + a + 0.5, 0) / cur.length, cur.reduce((s, [, b]) => s + b + 0.5, 0) / cur.length);
-        const y = Math.max(hdrBottom + 14, hi - maxH - TW * 0.75 - chip.offsetHeight);
-        chip.style.transform = `translate(${Math.round(cx - chipW / 2)}px, ${Math.round(y)}px)`;
-        chip.style.opacity = al.toFixed(3);
-      }
+      // (no phase chip in the hero: the phases are named in "How I work", right below)
     }
 
     function drawBlock(it, t, lit) {
