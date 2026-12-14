@@ -409,9 +409,21 @@ export function initHeroCity() {
     drawBox({ i: it.i, j: it.j }, H, edge, faces, lit > 0.2 ? `rgba(255, 205, 100, ${0.45 * lit})` : null, 0.04);
   }
 
-  function start() { if (running || reduce) return; running = true; cycle.t0 = performance.now(); raf = requestAnimationFrame(frame); }
-  function stop() { running = false; cancelAnimationFrame(raf); }
+  // The first loop starts with the signals already found (no empty wait on arrival); when the hero
+  // leaves the screen and comes back, the story resumes where it was instead of starting over.
+  const LEAD = U;
+  let pausedAt = 0;
+  function start() {
+    if (running || reduce) return;
+    running = true;
+    const now = performance.now();
+    cycle.t0 = pausedAt ? cycle.t0 + (now - pausedAt) : now - LEAD;
+    pausedAt = 0;
+    raf = requestAnimationFrame(frame);
+  }
+  function stop() { if (running) pausedAt = performance.now(); running = false; cancelAnimationFrame(raf); }
 
+  cycle.t0 = performance.now() - LEAD;
   resize();
   render(performance.now());
   // Mobile browsers resize the viewport while scrolling (address bar);
