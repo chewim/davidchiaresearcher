@@ -43,7 +43,7 @@ body .nav__link--about:hover .nav__avatar { transform: scale(1.1); box-shadow: 0
   .split__list .entry__main, .split__list .entry__side { display: contents; }
   .split__list .entry__meta { order: 1; }
   .split__list .entry h3 { order: 2; }
-  .split__list .entry .pic { order: 3; }
+  .split__list .entry__media { order: 3; }
   .split__list .entry__desc { order: 4; }
   .split__list .entry__main > .btn-duo { order: 5; align-self: flex-end; margin-top: auto; }
   .split__list .entry > * , .split__list .entry__main > *, .split__list .entry__side > * { margin-block: 0; }

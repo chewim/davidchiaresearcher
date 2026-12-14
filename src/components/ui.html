@@ -35,7 +35,12 @@
               {{ btn_duo(cta) }}
             </div>
             <div class="entry__side">
-              <div class="pic{{ ' pic--slides' if item.slides }}"{% if item.slides %} data-slides="{{ item.slides|join(',') }}"{% endif %}><img src="{{ item.img }}" alt="{{ item.alt }}" style="object-position: {{ item.focus }}" loading="lazy" decoding="async" /></div>
+              <div class="entry__media">
+                <div class="pic{{ ' pic--slides' if item.slides }}"{% if item.slides %} data-slides="{{ item.slides|join(',') }}"{% endif %}><img src="{{ item.img }}" alt="{{ item.alt }}" style="object-position: {{ item.focus }}" loading="lazy" decoding="async" /></div>
+                {%- if item.slides %}
+                <span class="pic-bar" aria-hidden="true">{% for _ in range(item.slides|length + 1) %}<i{{ ' class="is-on"' if loop.first }}></i>{% endfor %}</span>
+                {%- endif %}
+              </div>
               <p class="t-small entry__desc">{{ item.desc }}</p>
             </div>
           </article>

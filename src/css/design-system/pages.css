@@ -211,10 +211,15 @@ body .hero.hero--pano .hero__title { font-size: var(--fs-hero); line-height: 1; 
 .pic--slides .pic__slide.is-on { opacity: 1; }
 .pic--slides > img:first-child { transition: opacity .45s ease, transform .9s var(--ease-out); }
 .pic--slides.is-moved > img:first-child { opacity: 0; }
-.pic__dots { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 5px; z-index: 2; pointer-events: none; }
-.pic__dots i { width: 14px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.35); transition: background .3s, width .3s; }
-.pic__dots i.is-on { background: #fff; width: 22px; }
-.pic__dots i { box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
+/* Indicador del pase de fotos: una línea por tramos bajo la foto, mismo lenguaje que la barra de Cómo trabajo.
+   Tramos vistos en dorado; el actual se llena durante el tiempo que se muestra (--dwell, lo pone media.js). */
+.entry__media { display: flex; flex-direction: column; gap: 12px; }
+.pic-bar { display: flex; gap: 6px; }
+.pic-bar i { position: relative; flex: 1; height: 3px; border-radius: 2px; background: rgba(242, 240, 232, 0.36); overflow: hidden; }
+.pic-bar i::after { content: ""; position: absolute; inset: 0; background: var(--c-accent); transform-origin: left; transform: scaleX(0); }
+.pic-bar i.is-done::after, .pic-bar i.is-on::after { transform: none; }
+.pic-bar.is-playing i.is-on::after { animation: pic-fill var(--dwell, 1.7s) linear both; }
+@keyframes pic-fill { from { transform: scaleX(0); } }
 /* cards con pase: mismo encuadre 5:4 también en móvil (las imágenes ya vienen encuadradas) */
 .pic.pic--slides { aspect-ratio: 5 / 4; }
 /* Móvil: entrada guiada de cada card (línea → número → título → botón → imagen → texto) */
@@ -223,12 +228,14 @@ body .hero.hero--pano .hero__title { font-size: var(--fs-hero); line-height: 1; 
   .entry.is-cue::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--c-accent); opacity: .7; transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease-out), opacity 1.2s ease .6s; }
   .entry.is-cue .entry__meta, .entry.is-cue h3, .entry.is-cue .entry__main > .btn-duo, .entry.is-cue .entry__desc { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .7s var(--ease-out); }
   .entry.is-cue .pic { clip-path: inset(0 0 100% 0 round var(--r-m)); transition: clip-path .9s var(--ease-out); }
+  .entry.is-cue .pic-bar { opacity: 0; transition: opacity .5s ease; }
   .entry.is-cue .pic > img:first-child { transform: scale(1.08); transition: transform 1.2s var(--ease-out), opacity .45s ease; }
   .entry.is-cue.is-in::before { transform: scaleX(1); opacity: .25; }
   .entry.is-cue.is-in .entry__meta { opacity: 1; transform: none; transition-delay: .15s; }
   .entry.is-cue.is-in h3 { opacity: 1; transform: none; transition-delay: .25s; }
   .entry.is-cue.is-in .entry__main > .btn-duo { opacity: 1; transform: none; }
   .entry.is-cue.is-in .pic { clip-path: inset(0 0 0 0 round var(--r-m)); transition-delay: .4s; }
+  .entry.is-cue.is-in .pic-bar { opacity: 1; transition-delay: 1.1s; }
   .entry.is-cue.is-in .pic > img:first-child { transform: none; transition-delay: .4s, 0s; }
   .entry.is-cue.is-in .entry__desc { opacity: 1; transform: none; transition-delay: .7s; }
   .entry.is-cue .entry__meta b { display: inline-block; transition: color .4s ease .9s; }
