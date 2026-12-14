@@ -226,6 +226,12 @@
     canvas.className = "hero__mesh hero__city";
     canvas.setAttribute("aria-hidden", "true");
     hero.prepend(canvas);
+    // phase chip: the shared DS component (.chip-phase), positioned over the building
+    const chip = document.createElement("span");
+    chip.className = "chip-phase hero__chip";
+    chip.setAttribute("aria-hidden", "true");
+    hero.appendChild(chip);
+    let chipLabel = "", chipW = 0;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -593,35 +599,22 @@
         }
       }
 
-      // caption under the plot: which phase we are in (same names as "How I work")
+      // phase chip over the building (same names as "How I work")
       if (phaseNames.length === 4) {
         const ph = t < U ? 0 : t < U + D ? 1 : t < tBuild ? 2 : 3;
         const segStart = [0, U, U + D, tBuild][ph];
         const inA = clamp01((t - segStart) / 300);
         const outA = ph < 3 ? 1 - clamp01((t - ([U, U + D, tBuild][ph] - 250)) / 250) : 1;
         const al = (reduce ? 1 : inA * outA) * lit;
-        if (al > 0.01) {
-          // above the building: over its tallest point (and its ring), never under the navbar
-          const hi = edges.reduce((m, [[x1, y1], [x2, y2]]) => Math.min(m, P(x1, y1)[1], P(x2, y2)[1]), Infinity);
-          const maxH = Math.max(...cur.map((c) => c[2])) * UH;
-          const [cx] = P(cur.reduce((s, [a]) => s + a + 0.5, 0) / cur.length, cur.reduce((s, [, b]) => s + b + 0.5, 0) / cur.length);
-          const label = `0${ph + 1}  ${phaseNames[ph].toUpperCase()}`;
-          const small = w < 720, fs = small ? 12 : 14, ph2 = small ? 30 : 36, padX = small ? 14 : 20;
-          ctx.save();
-          ctx.font = `500 ${fs}px "JetBrains Mono", monospace`;
-          ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          if (ctx.letterSpacing !== undefined) ctx.letterSpacing = "2px";
-          const tw = ctx.measureText(label).width;
-          const y = Math.max(hdrBottom + 14, hi - maxH - TW * 0.75 - ph2);
-          ctx.fillStyle = `rgba(16, 14, 11, ${0.7 * al})`;
-          ctx.beginPath();
-          if (ctx.roundRect) ctx.roundRect(cx - tw / 2 - padX, y, tw + padX * 2, ph2, ph2 / 2); else ctx.rect(cx - tw / 2 - padX, y, tw + padX * 2, ph2);
-          ctx.fill();
-          ctx.strokeStyle = `rgba(240, 210, 122, ${0.4 * al})`; ctx.stroke();
-          ctx.fillStyle = `rgba(240, 210, 122, ${0.95 * al})`;
-          ctx.fillText(label, cx, y + ph2 / 2 + 1);
-          ctx.restore();
-        }
+        const label = `<b>0${ph + 1}</b>${phaseNames[ph]}`;
+        if (label !== chipLabel) { chip.innerHTML = label; chipLabel = label; chipW = chip.offsetWidth; }
+        // above the building: over its tallest point (and its ring), never under the navbar
+        const hi = edges.reduce((m, [[x1, y1], [x2, y2]]) => Math.min(m, P(x1, y1)[1], P(x2, y2)[1]), Infinity);
+        const maxH = Math.max(...cur.map((c) => c[2])) * UH;
+        const [cx] = P(cur.reduce((s, [a]) => s + a + 0.5, 0) / cur.length, cur.reduce((s, [, b]) => s + b + 0.5, 0) / cur.length);
+        const y = Math.max(hdrBottom + 14, hi - maxH - TW * 0.75 - chip.offsetHeight);
+        chip.style.transform = `translate(${Math.round(cx - chipW / 2)}px, ${Math.round(y)}px)`;
+        chip.style.opacity = al.toFixed(3);
       }
     }
 

@@ -3478,3 +3478,23 @@ body .nav__link--about:hover .nav__avatar { transform: scale(1.1); box-shadow: 0
   .how__scroll { left: var(--edge); right: var(--edge); display: flex; }
   .how__rail { flex: 1 1 auto; width: auto; min-width: 0; }
 }
+
+/* ---------- Chip de fase (componente DS único) ----------
+   El mismo chip en el hero (fase actual de la ilustración) y en "Cómo trabajo" (lo que se ve en el dibujo). */
+.chip-phase, .how__cap > span {
+  display: inline-flex; align-items: center; gap: 14px; height: 36px; padding: 0 20px; border-radius: var(--r-pill);
+  border: 1px solid rgba(240, 210, 122, 0.4); background: rgba(16, 14, 11, 0.72);
+  font-family: var(--font-mono); font-weight: 500; font-size: 14px; line-height: 1; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--c-accent); white-space: nowrap;
+}
+.chip-phase b { font-weight: 500; }
+@media (max-width: 720px) { .chip-phase, .how__cap > span { height: 30px; padding: 0 14px; font-size: 12px; gap: 10px; } }
+/* hero: el chip lo coloca el script encima del edificio */
+.hero__chip { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+/* Cómo trabajo: el chip va arriba del dibujo, también en escritorio (sin el punto de antes) */
+.how__cap { top: 0; bottom: auto; z-index: 1; color: inherit; letter-spacing: 0; text-transform: none; }
+.how__cap > span { top: 0; bottom: auto; }
+.how__cap > span::before { display: none; }
+@media (max-width: 720px) and (max-height: 700px) { .how:not(.is-static) .how__cap { display: block; } }
+@media (max-width: 720px) and (max-height: 660px) { .how:not(.is-static) .how__cap { display: none; } }
+@media (min-width: 721px) { .how:not(.is-static) .how__cap { top: 13%; } }
