@@ -14,7 +14,7 @@ h1 strong, h2 strong, h1 .glow-word { font-weight: 400; }
 body[data-page="home"] .site-footer__inner { max-width: none; padding-inline: var(--edge); }
 
 /* Indicador de scroll de "Cómo trabajo": una línea corta con contador */
-.how__scroll { position: absolute; left: var(--edge); display: inline-flex; align-items: center; }
+.how__scroll { position: absolute; z-index: 2; left: var(--edge); display: inline-flex; align-items: center; }
 .how__scroll .t-label { color: var(--c-muted); }   /* AA 4.5:1, también sobre el fondo dorado */
 .how__count b { font-weight: 400; color: var(--c-accent); }
 .how__rail { position: relative; overflow: hidden; }
@@ -263,7 +263,4 @@ body .hero.hero--pano .hero__title { font-size: var(--fs-hero); line-height: 1; 
     mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 52%, rgba(0,0,0,.4) 72%, transparent 100%);
     pointer-events: none;
   }
-  .how:not(.is-static) .how__visual { z-index: 0; }
-  .how:not(.is-static) .how__text { position: relative; z-index: 1; }
-  .how:not(.is-static) .how__cap { z-index: 1; }
 }

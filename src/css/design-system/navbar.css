@@ -27,7 +27,6 @@
 }
 /* Barra superior sin color propio: un velo con el fondo del DS que va de más a menos opaco hacia abajo,
    con un desenfoque que también se desvanece. Se integra sobre cualquier fondo, en todas las páginas y estados. */
-body #site-header, body #site-header.is-scrolled { background: transparent; border-bottom: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
 #site-header::before {
   content: ""; position: absolute; inset: 0 0 -40px; z-index: -1; pointer-events: none;
   background: linear-gradient(to bottom,

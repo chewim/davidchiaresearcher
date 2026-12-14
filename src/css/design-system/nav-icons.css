@@ -52,11 +52,11 @@ body .nav__link--about:hover .nav__avatar { transform: scale(1.1); box-shadow: 0
 @media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
   .entry.is-cue.is-in .entry__main > .btn-duo { transition-delay: .85s; }
 }
-/* Móvil / táctil: sin desenfoques de fondo (se recalculan en cada fotograma del scroll y provocan tembleque);
-   las piezas fijas pasan a un fondo casi opaco, que se ve igual sobre el tono oscuro de la web */
+/* Móvil / táctil: sin desenfoques de fondo en las piezas que se mueven o se repiten (se recalculan en cada fotograma
+   del scroll y provocan tembleque); las fijas pasan a un fondo casi opaco. La barra superior conserva el suyo (una sola capa). */
 @media (hover: none) and (pointer: coarse) {
-  *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-  #site-header::before { -webkit-backdrop-filter: blur(10px) !important; backdrop-filter: blur(10px) !important; }   /* la barra sí: es una sola capa */
+  .glass-card, .fab, body .nav__link, .lightbox, .nda-veil b, .case-cover__tags li, .dc .stat.is-photo .sql { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  #site-header::before { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
   .fab { background: rgba(24, 22, 17, 0.97); }
   .glass-card { background: rgba(26, 24, 19, 0.92); }
 }
