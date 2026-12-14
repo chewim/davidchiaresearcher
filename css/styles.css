@@ -3462,3 +3462,12 @@ body .nav__link--about:hover .nav__avatar { transform: scale(1.1); box-shadow: 0
       linear-gradient(180deg, rgba(16, 14, 11, 0) 30%, rgba(16, 14, 11, 0.35) 62%, rgba(16, 14, 11, 0.55) 100%);
   }
 }
+/* Cómo trabajo: barra de progreso visible de un vistazo — 4px, más larga y con contraste ≥ 3:1 también en los tramos pendientes */
+.how__rail {
+  width: clamp(144px, 13vw, 208px); height: 4px; border-radius: 2px;
+  background: rgba(242, 240, 232, 0.36);
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(25% - 5px), transparent calc(25% - 5px) 25%);
+  mask-image: repeating-linear-gradient(90deg, #000 0 calc(25% - 5px), transparent calc(25% - 5px) 25%);
+}
+.how__rail i { border-radius: 2px; }
+.how__scroll { gap: 16px; }
