@@ -3535,3 +3535,7 @@ body .nav__link--about:hover .nav__avatar { transform: scale(1.1); box-shadow: 0
 .nda-veil b { font-family: var(--font-sans); font-weight: 300; }
 .evidence-flow__arrow { font-family: var(--font-sans); font-weight: 400; }
 .contact__email { font-weight: 400; }
+
+/* Cabecera: el nombre manda (rol Lead · 500) y el estado queda como etiqueta (Label · 400, gris) */
+.brand__t b { font-size: var(--fs-lead); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+.brand__st { font-weight: 400; color: var(--c-muted); margin-top: 4px; }
