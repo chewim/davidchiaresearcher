@@ -457,13 +457,22 @@
 
     // While the page is being scrolled the drawing holds still (and its clock
     // pauses), so the scroll gets the whole frame budget: no judder on phones
-    let scrollingUntil = 0, prevNow = 0;
-    window.addEventListener("scroll", () => { scrollingUntil = performance.now() + 180; }, { passive: true });
+    let scrollingUntil = 0, prevNow = 0, heroCovered = false;
+    const howEl = document.querySelector(".how");
+    // the hero stays pinned under "How I work" (it slides over it): pin it by its bottom edge
+    // when it is taller than the screen, and stop drawing while it is fully covered
+    const setPin = () => document.documentElement.style.setProperty("--hero-pin", Math.min(0, window.innerHeight - hero.offsetHeight) + "px");
+    setPin(); window.addEventListener("resize", setPin);
+    window.addEventListener("scroll", () => {
+      scrollingUntil = performance.now() + 180;
+      if (howEl) heroCovered = howEl.getBoundingClientRect().top <= 0;
+    }, { passive: true });
     function frame(now) {
       if (!running) return;
       raf = requestAnimationFrame(frame);
       const dt = prevNow ? now - prevNow : 0; prevNow = now;
       if (now < scrollingUntil) { cycle.t0 += dt; last = now; return; }
+      if (heroCovered) { cycle.t0 += dt; last = now; return; }   // tapado por la capa de Cómo trabajo
       if (now - last < 33) return;                  // ~30fps is plenty for this
       last = now;
       render(now);
@@ -696,7 +705,8 @@
         });
       }
       const vg = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R);
-      vg.addColorStop(0, "rgba(19, 17, 13, 0)"); vg.addColorStop(1, "rgba(19, 17, 13, 1)");
+      const bgm = (getComputedStyle(sec).backgroundColor.match(/\d+/g) || [19, 17, 13]).slice(0, 3).join(", ");
+      vg.addColorStop(0, `rgba(${bgm}, 0)`); vg.addColorStop(1, `rgba(${bgm}, 1)`);
       ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
 
       // 1 · understand: signals light up across the mesh. They start appearing while the

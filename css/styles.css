@@ -3547,3 +3547,29 @@ html.lenis { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: clip; }
 .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* ---------- Hero → Cómo trabajo: una capa que sube y un hero que se retira ----------
+   Cómo trabajo entra como un panel con las esquinas redondeadas que tapa el hero (asoma ya en la primera
+   pantalla). El hero se queda fijo detrás y se aleja (escala + opacidad, animado por el navegador con
+   scroll-timeline; sin soporte se queda solo la capa). Así no parece que la página se haya terminado. */
+.how {
+  z-index: 2; margin-top: -32px; overflow: clip;
+  border-radius: 28px 28px 0 0; background: #1b1915;
+  box-shadow: 0 -1px 0 rgba(242, 240, 232, .12), 0 -28px 64px rgba(0, 0, 0, .5);
+}
+.hero.hero--pano {
+  position: sticky; top: var(--hero-pin, 0px); z-index: 0;
+  padding-bottom: calc(clamp(24px, 4.6vh, 40px) + 32px);
+  border-radius: 0 0 28px 28px; transform-origin: 50% 35%;
+}
+@media (max-width: 720px) {
+  .hero.hero--pano { padding-bottom: 60px; }
+  .how { border-radius: 22px 22px 0 0; margin-top: -26px; }
+}
+@supports (animation-timeline: view()) {
+  .stage { timeline-scope: --how; }
+  .how { view-timeline: --how block; }
+  .hero.hero--pano { animation: hero-recede linear both; animation-timeline: --how; animation-range: entry 0% entry 100%; }
+}
+@keyframes hero-recede { to { transform: scale(.92); opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .hero.hero--pano { animation: none; } }
