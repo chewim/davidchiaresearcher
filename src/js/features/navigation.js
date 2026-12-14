@@ -99,7 +99,8 @@ export function initFloatingActions() {
     const mq = window.matchMedia("(max-width: 720px)");
     const check = () => {
       const r = how.getBoundingClientRect();
-      const inPanel = mq.matches && r.top <= 0 && r.bottom >= innerHeight;
+      // hidden while the panel fills the screen and until its end (the progress rail) has moved up out of their way
+      const inPanel = mq.matches && r.top <= 0 && r.bottom > innerHeight * 0.6;
       cta.classList.toggle("is-hidden-how", inPanel);
       wrap.classList.toggle("is-hidden-how", inPanel);
     };

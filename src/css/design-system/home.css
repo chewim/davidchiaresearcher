@@ -69,10 +69,11 @@
 @keyframes how-light { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .how__sticky::before { display: none; } }
 .how.is-static .how__sticky::before { display: none; }
-/* Final de Cómo trabajo: el velo termina igual en todo el borde inferior (5 % de dorado); la sección sigue 40 px más
-   con ese mismo tono y la siguiente arranca desde él con un degradado fijo hasta su fondo. Claroscuro, sin línea de corte. */
-main { --how-end: color-mix(in srgb, var(--c-accent) 5%, var(--c-bg-alt)); }
-.how { padding-bottom: 40px; background: linear-gradient(var(--c-bg-alt), var(--c-bg-alt)) top / 100% calc(100% - 40px) no-repeat, var(--how-end); }
+/* Final de Cómo trabajo: el velo termina igual en todo el borde inferior (5 % de dorado); la sección se alarga con ese
+   mismo tono un tramo proporcional a la altura de pantalla (cierre del flujo) y la siguiente arranca desde él con un
+   degradado fijo hasta su fondo. Claroscuro, sin línea de corte. */
+main { --how-end: color-mix(in srgb, var(--c-accent) 5%, var(--c-bg-alt)); --how-tail: clamp(56px, 10svh, 112px); }
+.how { padding-bottom: var(--how-tail); background: linear-gradient(var(--c-bg-alt), var(--c-bg-alt)) top / 100% calc(100% - var(--how-tail)) no-repeat, var(--how-end); }
 .stage + .section { background: linear-gradient(var(--how-end), var(--c-bg) clamp(180px, 26svh, 280px)) no-repeat, var(--c-bg); }
 @media (prefers-reduced-motion: reduce) { main { --how-end: var(--c-bg-alt); } }
 main:has(.how.is-static) { --how-end: var(--c-bg-alt); }
