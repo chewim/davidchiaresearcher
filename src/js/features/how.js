@@ -138,24 +138,21 @@ export function initHow() {
       }
     });
 
-    // 4 · build: one piece rises on priority 1 — the four cells of the first block, built as one
-    const r = ease(c01(p3 / 0.5));
-    if (r > 0) {
-      const [a, b] = QUADS[0], q = QUAD, m = 0.06, z = 5 * UH * r;
+    // 4 · build: each priority rises as one piece, as far as its priority allows — the first is built,
+    // the rest only started (prototype, research…). Drawn back to front.
+    const LEVEL = [5, 2.6, 1.4, 0.6], WEIGHT = [1, 0.8, 0.65, 0.5];
+    QUADS.map((c, k) => ({ c, k })).sort((p, q) => (p.c[0] + p.c[1]) - (q.c[0] + q.c[1])).forEach(({ c: [a, b], k }) => {
+      const r = ease(c01((p3 - k * 0.08) / 0.45));
+      if (r <= 0) return;
+      const q = QUAD, m = 0.06, z = LEVEL[k] * UH * r, wgt = WEIGHT[k];
       const N = iso(a + m, b + m), E = iso(a + q - m, b + m), S = iso(a + q - m, b + q - m), W = iso(a + m, b + q - m);
-      const edge = "rgba(255, 226, 150, 0.85)";
-      ctx.shadowColor = "rgba(255, 205, 100, 0.35)"; ctx.shadowBlur = 18;
-      poly([W, S, up(S, z), up(W, z)], "rgba(48, 40, 20, 0.97)", edge);
-      poly([S, E, up(E, z), up(S, z)], "rgba(38, 32, 16, 0.97)", edge);
-      poly([up(N, z), up(E, z), up(S, z), up(W, z)], "rgba(70, 58, 28, 0.97)", edge);
+      const edge = `rgba(255, 226, 150, ${0.85 * wgt})`;
+      if (k === 0) { ctx.shadowColor = "rgba(255, 205, 100, 0.35)"; ctx.shadowBlur = 18; }
+      poly([W, S, up(S, z), up(W, z)], `rgba(48, 40, 20, ${0.97 * wgt})`, edge);
+      poly([S, E, up(E, z), up(S, z)], `rgba(38, 32, 16, ${0.97 * wgt})`, edge);
+      poly([up(N, z), up(E, z), up(S, z), up(W, z)], `rgba(70, 58, 28, ${0.97 * wgt})`, edge);
       ctx.shadowBlur = 0;
-      // the seams of the four cells it is made of, barely there on the top face
-      const top = (i, j) => up(iso(i, j), z);
-      ctx.strokeStyle = `rgba(255, 226, 150, ${0.22 * r})`; ctx.beginPath();
-      ctx.moveTo(...top(a + q / 2, b + m)); ctx.lineTo(...top(a + q / 2, b + q - m));
-      ctx.moveTo(...top(a + m, b + q / 2)); ctx.lineTo(...top(a + q - m, b + q / 2));
-      ctx.stroke();
-    }
+    });
   }
   function update() {
     const r = track.getBoundingClientRect();
