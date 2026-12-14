@@ -29,11 +29,6 @@ body[data-page="home"] .site-footer__inner { max-width: none; padding-inline: va
   .how.is-static .how__text { padding-top: 0; }
   .how.is-static .how__visual { height: 70vh; }
 }
-/* Móviles muy estrechos: el dibujo de "Cómo trabajo" algo más bajo */
-@media (max-width: 360px) {
-  
-  .how__step { padding-left: 30px; }
-}
 
 /* Menú móvil con los mismos roles: enlaces en Title ligero, fondo sólido */
 @media (max-width: 720px) {
@@ -173,9 +168,13 @@ body .hero.hero--pano .hero__title { font-size: var(--fs-hero); line-height: 1; 
   padding: 5px 10px; border-radius: var(--r-pill); border: 1px solid var(--c-glass-line); background: var(--c-glass);
 }
 .how.is-static .how__n { color: var(--c-accent); }
+/* Móvil: el número va encima del título, como etiqueta (mismo patrón que "01 · En vivo" en las cards),
+   así el texto arranca en el margen de página igual que en el resto de secciones */
 @media (max-width: 720px) {
-  .how__step { grid-template-columns: 44px minmax(0, 1fr); column-gap: var(--sp-2); }
-  .how__n { font-size: var(--fs-title); }
+  .how__step { grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-2); }
+  .how__step > .how__t, .how__step > .how__body { grid-column: 1; }
+  .how__step > .how__t { grid-row: 2; }
+  .how__n { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.04em; line-height: 1.2; }
   .how__tags span { font-size: var(--fs-label); padding: 4px 8px; }
 }
 /* Móvil: solo la fase activa a la vista (las cuatro no caben con el texto completo); el contador marca el avance */
