@@ -3473,3 +3473,8 @@ body .nav__link--about:hover .nav__avatar { transform: scale(1.1); box-shadow: 0
 .how__scroll { gap: 16px; }
 .how__rail { height: 8px; border-radius: 4px; -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(25% - 6px), transparent calc(25% - 6px) 25%); mask-image: repeating-linear-gradient(90deg, #000 0 calc(25% - 6px), transparent calc(25% - 6px) 25%); }
 .how__rail i { border-radius: 4px; }
+/* móvil: el indicador ocupa todo el ancho (SCROLL · barra que se estira · 02 / 04) */
+@media (max-width: 720px) {
+  .how__scroll { left: var(--edge); right: var(--edge); display: flex; }
+  .how__rail { flex: 1 1 auto; width: auto; min-width: 0; }
+}
