@@ -1,7 +1,7 @@
 /* ==========================================================================
    Reconocimientos — carrusel 3D vertical guiado por el scroll
    Cada premio (laureles + texto, la fecha abajo) gira sobre el eje X en un cilindro: el activo
-   queda de frente e iluminado; los demás se alejan, se oscurecen y se desenfocan.
+   queda de frente e iluminado; los demás se alejan, se oscurecen, se desenfocan y desaparecen.
    El título y la lista quedan fijos (sticky) mientras dura el giro.
 
    Variables:
@@ -15,14 +15,19 @@
 .awards { background: var(--c-bg); padding-block: clamp(96px, 15vh, 168px); }
 .awards__inner { display: flex; flex-direction: column; align-items: center; gap: clamp(28px, 5vh, 48px); text-align: center; }
 .awards__title { font-size: var(--fs-title); }
-/* La malla isométrica del hero y de Cómo trabajo continúa aquí, muy tenue y fundida en los bordes (fondo fijo, sin JS) */
+/* La malla del hero continúa aquí, a la misma escala y con el mismo trazo, pero solo asoma en la esquina superior
+   derecha y se funde enseguida para dejar los premios limpios. Fondo fijo, sin JS. La sección recorta su propia
+   decoración, así que llega al borde de la pantalla sin provocar scroll horizontal. */
+.awards { overflow-x: clip; }
 .awards__inner { position: relative; isolation: isolate; }
 .awards__inner::before {
-  content: ""; position: absolute; inset: -12svh 0; z-index: -1; pointer-events: none;   /* solo crece en vertical: nunca desborda en horizontal */
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36'%3E%3Cpath d='M0 18 36 0l36 18-36 18z' fill='none' stroke='%23f2f0e8' stroke-opacity='.07'/%3E%3C/svg%3E") center / 72px 36px;
-  -webkit-mask-image: radial-gradient(ellipse 55% 55% at 50% 52%, #000 25%, transparent 75%);
-  mask-image: radial-gradient(ellipse 55% 55% at 50% 52%, #000 25%, transparent 75%);
+  --tw: clamp(60px, 4.4vw, 84px);             /* ancho de la celda, igual que el hero (hero-city.js) */
+  content: ""; position: absolute; top: -12svh; bottom: -12svh; left: 50%; width: 100vw; translate: -50% 0; z-index: -1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 36' preserveAspectRatio='none'%3E%3Cpath d='M0 18 36 0l36 18-36 18z' fill='none' stroke='%23f2f0e8' stroke-opacity='.16' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / var(--tw) calc(var(--tw) / 2);
+  -webkit-mask-image: radial-gradient(75vmax 60vmax at 100% 0%, #000, rgba(0, 0, 0, 0.35) 30%, transparent 60%);
+  mask-image: radial-gradient(75vmax 60vmax at 100% 0%, #000, rgba(0, 0, 0, 0.35) 30%, transparent 60%);
 }
+@media (max-width: 720px) { .awards__inner::before { --tw: 44px; } }
 .awards__list { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; align-items: stretch; gap: clamp(32px, 6vw, 96px); width: 100%; max-width: 980px; }
 
 /* Premio: los laureles abrazan el texto */
@@ -65,7 +70,7 @@
     grid-area: 1 / 1;
     transform-origin: 50% 50% calc(-1 * var(--r));
     transform: rotateX(calc(var(--d) * -50deg));
-    opacity: max(0, 1 - var(--ad) * 0.7);
+    opacity: max(0, 1 - var(--ad));             /* el premio que no está de frente desaparece del todo */
     filter: blur(calc(var(--ad) * 3px)) brightness(calc(1 - var(--ad) * 0.4));
     backface-visibility: hidden;
     will-change: transform, opacity, filter;
