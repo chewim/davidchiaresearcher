@@ -56,7 +56,7 @@
    del texto; solo cambia su opacidad. Lo mueve el navegador (scroll-timeline); sin soporte, how.js escribe --how-p. */
 .how__sticky::before {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(ellipse 75% 85% at 70% 58%, rgba(240, 210, 122, 0.17), rgba(240, 210, 122, 0.07) 70%, rgba(240, 210, 122, 0.05));
+  background: radial-gradient(ellipse 70% 50% at 70% 50%, rgba(240, 210, 122, 0.17), rgba(240, 210, 122, 0.07) 70%, rgba(240, 210, 122, 0.05));
   opacity: var(--how-p, 0);
 }
 @media (max-width: 720px) { .how__sticky::before { background: radial-gradient(ellipse 110% 70% at 50% 28%, rgba(240, 210, 122, 0.17), rgba(240, 210, 122, 0.07) 70%, rgba(240, 210, 122, 0.05)); } }
@@ -69,6 +69,13 @@
 @keyframes how-light { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .how__sticky::before { display: none; } }
 .how.is-static .how__sticky::before { display: none; }
+/* Final de Cómo trabajo: el velo termina igual en todo el borde inferior (5 % de dorado); la sección sigue 40 px más
+   con ese mismo tono y la siguiente arranca desde él con un degradado fijo hasta su fondo. Claroscuro, sin línea de corte. */
+main { --how-end: color-mix(in srgb, var(--c-accent) 5%, var(--c-bg-alt)); }
+.how { padding-bottom: 40px; background: linear-gradient(var(--c-bg-alt), var(--c-bg-alt)) top / 100% calc(100% - 40px) no-repeat, var(--how-end); }
+.stage + .section { background: linear-gradient(var(--how-end), var(--c-bg) clamp(180px, 26svh, 280px)) no-repeat, var(--c-bg); }
+@media (prefers-reduced-motion: reduce) { main { --how-end: var(--c-bg-alt); } }
+main:has(.how.is-static) { --how-end: var(--c-bg-alt); }
 .how__cap { position: absolute; left: 50%; transform: translateX(-50%); font-family: var(--font-mono); font-size: var(--fs-label); white-space: nowrap; }
 .how__cap > span { position: absolute; left: 50%; transform: translate(-50%, 6px); opacity: 0; transition: opacity 0.35s ease, transform 0.35s ease; }
 .how__cap > span.is-on { opacity: 1; transform: translate(-50%, 0); }

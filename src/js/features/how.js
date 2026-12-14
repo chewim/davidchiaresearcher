@@ -73,7 +73,9 @@ export function initHow() {
       });
     }
     const vg = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R);
-    const bgm = (getComputedStyle(sec).backgroundColor.match(/\d+/g) || [19, 17, 13]).slice(0, 3).join(", ");
+    // fade to the section's base colour (DS token), so the drawing has no visible edge
+    const hex = getComputedStyle(document.documentElement).getPropertyValue("--c-bg-alt").trim().replace("#", "");
+    const bgm = hex.length === 6 ? [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ") : "19, 17, 13";
     vg.addColorStop(0, `rgba(${bgm}, 0)`); vg.addColorStop(1, `rgba(${bgm}, 1)`);
     ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
 
