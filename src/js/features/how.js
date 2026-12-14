@@ -25,6 +25,8 @@ export function initHow() {
 
   // footprint [di, dj, height], from the hero building
   const SHAPE = [[0, 0, 6], [1, 0, 4], [0, 1, 4], [2, 0, 2], [1, 1, 2], [0, 2, 2], [2, 1, 1], [1, 2, 1]];
+  // define + prioritize: a 4×4 frame split into four 2×2 cells (priority 1 → 4)
+  const FRAME = 4, QUAD = 2, QUADS = [[0, 0], [QUAD, 0], [0, QUAD], [QUAD, QUAD]];
   const NOISE = [[-3, -1], [4, -2], [-2, 4], [5, 3], [-4, 2], [3, 5], [1, -3], [-1, -4], [6, 0], [-3, 6]];
   const sig = SHAPE.map(([a, b], k) => ({ a, b, at: 0.12 + k * 0.1, keep: true }))
     .concat(NOISE.map(([a, b], k) => ({ a, b, at: 0.06 + k * 0.085, keep: false })))
@@ -65,7 +67,7 @@ export function initHow() {
     ctx.lineWidth = 1;
     const p1 = c01(prog * 4), pD = c01(prog * 4 - 1), p2 = c01(prog * 4 - 2), p3 = c01(prog * 4 - 3);
     // mesh with a radial fade
-    const R = Math.max(bw, bh) * (w > bw + 1 ? 0.8 : 0.62), [cx, cy] = iso(1.5, 1.5);
+    const R = Math.max(bw, bh) * (w > bw + 1 ? 0.8 : 0.62), [cx, cy] = iso(FRAME / 2, FRAME / 2);
     const span = Math.ceil(Math.max(w, h) / TW) + 3;
     for (let k = -span; k <= span; k++) {
       [[iso(k, -span), iso(k, span)], [iso(-span, k), iso(span, k)]].forEach(([a, b]) => {
@@ -102,16 +104,13 @@ export function initHow() {
       ctx.beginPath(); ctx.arc(x, y, s.keep ? 3.2 : 2.6, 0, Math.PI * 2); ctx.fill();
     });
 
-    // 2 · define: the problem is framed — a dashed outline closes around the signals that matter
+    // 2 · define: the problem is framed — a dashed square closes around the signals that matter
     if (pD > 0) {
-      const set = new Set(SHAPE.map(([a, b]) => a + "," + b)), has = (a, b) => set.has(a + "," + b);
       const edges = [];
-      SHAPE.forEach(([a, b]) => {
-        if (!has(a, b - 1)) edges.push([[a, b], [a + 1, b]]);
-        if (!has(a + 1, b)) edges.push([[a + 1, b], [a + 1, b + 1]]);
-        if (!has(a, b + 1)) edges.push([[a + 1, b + 1], [a, b + 1]]);
-        if (!has(a - 1, b)) edges.push([[a, b + 1], [a, b]]);
-      });
+      for (let k = 0; k < FRAME; k++) edges.push([[k, 0], [k + 1, 0]]);
+      for (let k = 0; k < FRAME; k++) edges.push([[FRAME, k], [FRAME, k + 1]]);
+      for (let k = FRAME; k > 0; k--) edges.push([[k, FRAME], [k - 1, FRAME]]);
+      for (let k = FRAME; k > 0; k--) edges.push([[0, k], [0, k - 1]]);
       const shown = edges.length * c01((pD - 0.25) / 0.6);
       const fadeOut = 1 - c01(p3 * 1.5);
       ctx.save(); ctx.setLineDash([5, 5]); ctx.lineWidth = 1.2;
@@ -124,17 +123,18 @@ export function initHow() {
       ctx.restore();
     }
 
-    // 3 · prioritize: the cells inside the outline are numbered in order
-    SHAPE.forEach(([a, b], k) => {
-      const f = c01((p2 - 0.2 - k * 0.07) / 0.2);
+    // 3 · prioritize: the framed problem splits into four big cells, numbered 1–4 by priority
+    // (the first ones are brighter: that is where building starts)
+    QUADS.forEach(([a, b], k) => {
+      const f = c01((p2 - 0.2 - k * 0.12) / 0.2);
       if (f <= 0) return;
-      const fade = 1 - c01(p3 * 1.4);
-      poly([iso(a, b), iso(a + 1, b), iso(a + 1, b + 1), iso(a, b + 1)], `rgba(240, 210, 122, ${0.1 * f})`, `rgba(240, 210, 122, ${(0.15 + 0.35 * f) * (0.4 + 0.6 * fade)})`);
+      const fade = 1 - c01(p3 * 1.4), weight = 1 - k * 0.18, q = QUAD;
+      poly([iso(a, b), iso(a + q, b), iso(a + q, b + q), iso(a, b + q)], `rgba(240, 210, 122, ${0.12 * f * weight})`, `rgba(240, 210, 122, ${(0.2 + 0.4 * f) * weight * (0.4 + 0.6 * fade)})`);
       if (fade > 0.05) {
-        const [x, y] = iso(a + 0.5, b + 0.5);
-        ctx.fillStyle = `rgba(240, 210, 122, ${0.85 * f * fade})`;
-        ctx.font = `600 ${Math.round(TW * 0.2)}px "JetBrains Mono", monospace`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(String(k + 1), x, y + TW * 0.02);
+        const [x, y] = iso(a + q / 2, b + q / 2);
+        ctx.fillStyle = `rgba(240, 210, 122, ${0.95 * f * fade * weight})`;
+        ctx.font = `500 ${Math.round(TW * 0.5)}px "JetBrains Mono", monospace`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(String(k + 1), x, y + TW * 0.03);
       }
     });
 
