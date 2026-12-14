@@ -14,6 +14,8 @@ export function initHow() {
   const steps = Array.from(sec.querySelectorAll(".how__step"));
   const caps = Array.from(sec.querySelectorAll(".how__cap > span"));
   const bar = sec.querySelector(".how__rail i");
+  // background lightening: native scroll-timeline in CSS; this is only the fallback
+  const veil = !(window.CSS && CSS.supports("animation-timeline: view()")) && sec.querySelector(".how__sticky");
   const count = sec.querySelector(".how__count b");
   const canvas = sec.querySelector(".how__canvas");
   const ctx = canvas && canvas.getContext("2d");
@@ -164,6 +166,7 @@ export function initHow() {
       if (count) count.textContent = "0" + (ph + 1);
     }
     if (bar) bar.style.transform = `scaleX(${prog})`;
+    if (veil) veil.style.setProperty("--how-p", prog.toFixed(3));
     draw();
   }
   if (!reduce) onScroll(update, sec);
