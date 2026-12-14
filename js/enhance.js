@@ -239,13 +239,19 @@
 
     // Buildings that get "built" at the focal plot: [di, dj, height] per block.
     // A stepped footprint with different heights, not a single box.
+    // Built from a height map (rows = j, columns = i, 0 = empty). Priority order = tallest first.
+    const fromGrid = (g) => {
+      const out = [];
+      g.forEach((row, j) => row.forEach((hh, i) => { if (hh) out.push([i, j, hh]); }));
+      return out.sort((p, q) => q[2] - p[2] || (p[0] + p[1]) - (q[0] + q[1]));
+    };
     const SHAPES_L = [
-      [[0, 0, 6], [1, 0, 4], [0, 1, 4], [2, 0, 2], [1, 1, 2], [0, 2, 2], [2, 1, 1], [1, 2, 1]],
-      [[0, 0, 2], [1, 0, 2], [2, 0, 5], [0, 1, 3], [1, 1, 1], [0, 2, 4], [2, 1, 2]],
+      fromGrid([[3, 5, 7, 4, 2], [2, 4, 6, 3, 1], [1, 3, 4, 2, 0], [0, 1, 2, 1, 0]]),
+      fromGrid([[2, 2, 4, 6, 3], [3, 1, 2, 4, 2], [5, 2, 1, 2, 1], [2, 3, 1, 0, 0]]),
     ];
     const SHAPES_S = [
-      [[0, 0, 3], [1, 0, 2], [0, 1, 2], [1, 1, 1]],
-      [[0, 0, 1], [1, 0, 3], [0, 1, 2], [1, 1, 1]],
+      fromGrid([[3, 4, 2], [2, 3, 1], [1, 2, 1]]),
+      fromGrid([[1, 3, 2], [2, 4, 1], [3, 1, 2]]),
     ];
     let shapes = SHAPES_L, anchor = null;
 
@@ -262,7 +268,7 @@
       const top = hdr ? Math.max(0, hdr.offsetHeight - (canvas.getBoundingClientRect().top + window.scrollY)) : 0;
       // centre the building in the free band between the navbar and the text
       const fy = w < 720
-        ? top + Math.min((h - top) * 0.17, 170)
+        ? top + Math.min((h - top) * 0.24, 210)
         : Math.max(top + 6 * UH + 24, Math.min(top + (room - top) * 0.62, room - TW * 1.6));
       const cells = [];
       for (let j = -span; j < span; j++) for (let i = -span; i < span; i++) {
@@ -272,6 +278,10 @@
       }
       cells.sort((a, b) => a.d - b.d);
       anchor = cells.length ? { i: cells[0].i, j: cells[0].j } : { i: 0, j: 0 };
+      // the footprint grows from the anchor: shift it so its centre sits on the focal point
+      const all = shapes.flat();
+      anchor.i -= Math.round(all.reduce((m, c) => m + c[0], 0) / all.length);
+      anchor.j -= Math.round(all.reduce((m, c) => m + c[1], 0) / all.length);
       // keep the footprint (of every shape) and the cells in front of it clear
       const reserved = new Set();
       shapes.forEach((shape) => shape.forEach(([a, b]) => {
@@ -403,7 +413,7 @@
       w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      TW = w < 600 ? 44 : 62; UH = TW * 0.34;
+      TW = w < 600 ? 44 : Math.round(Math.min(84, Math.max(60, w * 0.044))); UH = TW * 0.34;   // scales up on large screens
       ox = w * 0.5; oy = -h * 0.35;
       build();
     }
@@ -436,7 +446,8 @@
     // The hero tells the same story as "How I work", on a loop:
     // 1 understand (signals on the mesh) → 2 define (noise drops, the plot is outlined)
     // → 3 prioritize (cells numbered) → 4 build (blocks rise in that order) → hold → fade.
-    const U = 1700, D = 1500, PR = 1500, STAG = 230, RISE = 800, HOLD = 2600, FADE = 900;
+    const U = 1700, D = 1500, PR = 1500, RISE = 800, HOLD = 2600, FADE = 900;
+    let STAG = 230;   // set per shape: bigger footprints rise faster, so the build stays ~2.5 s
     const tBuild = U + D + PR;
     const buildEnd = (n) => tBuild + STAG * (n - 1) + RISE;
     const cycleLen = (n) => buildEnd(n) + HOLD + FADE;
@@ -488,6 +499,7 @@
       let t = reduce ? buildEnd(shapes[cycle.plot].length) + 400 : now - cycle.t0;
       if (!reduce && t > cycleLen(shapes[cycle.plot % shapes.length].length)) { cycle.plot = (cycle.plot + 1) % shapes.length; cycle.t0 = now; t = 0; }
       const cur = shapes[cycle.plot % shapes.length];
+      STAG = Math.min(230, 1900 / Math.max(1, cur.length - 1));
       const total = cycleLen(cur.length);
       const lit = 1 - clamp01((t - (total - FADE)) / FADE);
       const pU = clamp01(t / U), pD = clamp01((t - U) / D), pP = clamp01((t - U - D) / PR);
@@ -534,11 +546,11 @@
         ctx.save();
         ctx.setLineDash([2, 5]);
         cur.forEach(([a, b], k) => {
-          const f = clamp01((pP - k * 0.07) / 0.25);
+          const f = clamp01((pP - k * (0.55 / cur.length)) / 0.25);
           if (f <= 0) return;
           const gone = clamp01((t - tBuild - k * STAG) / (RISE * 0.6));   // the number leaves as its block rises
           poly([P(a, b), P(a + 1, b), P(a + 1, b + 1), P(a, b + 1)], `rgba(240, 210, 122, ${0.07 * f * lit})`, `rgba(240, 210, 122, ${0.28 * f * lit})`);
-          if (gone < 1) {
+          if (gone < 1 && k < 5) {   // only the first ones carry a number: the priority reads without clutter
             const [x, y] = P(a + 0.5, b + 0.5);
             ctx.fillStyle = `rgba(240, 210, 122, ${0.9 * f * (1 - gone) * lit})`;
             ctx.font = `600 ${Math.round(TW * 0.21)}px "JetBrains Mono", monospace`;
