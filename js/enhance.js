@@ -928,6 +928,27 @@
   }
 
   // Offline / slow-network support: cache the site after the first visit
+
+  // Desktop con ratón o trackpad: scroll suave con Lenis (lerp 0.08, mismo "peso" en toda la web).
+  // Táctil, ahorro de datos y movimiento reducido se quedan con el scroll nativo; la librería solo
+  // se descarga cuando se va a usar.
+  function initSmoothScroll() {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || prefersReducedMotion) return;
+    if (document.documentElement.classList.contains("is-lite")) return;
+    const start = () => {
+      if (!window.Lenis || window.__lenis) return;
+      const hdr = document.getElementById("site-header");
+      window.__lenis = new Lenis({ lerp: 0.08, smoothWheel: true, autoRaf: true, allowNestedScroll: true,
+        anchors: { offset: -((hdr && hdr.offsetHeight) || 64) } });
+    };
+    if (window.Lenis) return start();
+    const sc = document.createElement("script");
+    sc.src = "js/lenis.min.js?v=1.3.30";
+    sc.async = true;
+    sc.onload = start;
+    document.head.appendChild(sc);
+  }
+
   function initServiceWorker() {
     if (!("serviceWorker" in navigator) || !(location.protocol === "https:" || location.hostname === "localhost")) return;
     window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
@@ -1033,6 +1054,7 @@
       box = null;
       document.removeEventListener("keydown", onKey);
       if (opener) opener.focus({ preventScroll: true });
+      if (window.__lenis) window.__lenis.start();
     };
     const onKey = (e) => { if (e.key === "Escape") close(); };
     document.querySelectorAll(".js-zoom").forEach((btn) => btn.addEventListener("click", () => {
@@ -1049,6 +1071,7 @@
       box.querySelector("img").alt = img.alt;
       box.addEventListener("click", close);
       document.body.appendChild(box);
+      if (window.__lenis) window.__lenis.stop();
       document.addEventListener("keydown", onKey);
       box.querySelector("button").focus({ preventScroll: true });
     }));
@@ -1214,7 +1237,7 @@
     backToTop.setAttribute("aria-label", strings.backToTop);
     backToTop.innerHTML = "&uarr;";
     backToTop.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      if (window.__lenis) window.__lenis.scrollTo(0); else window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
     });
 
     // Bottom capsule: book a 15-min call (+ View CV on the About page)
@@ -1396,6 +1419,7 @@
   initMediaFrames();
   initLazyVideos();
   initServiceWorker();
+  initSmoothScroll();
   initHeroCity();
   initHow();
   initBackLink();
