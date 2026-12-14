@@ -3325,7 +3325,7 @@ body .nav__link--about:hover .nav__avatar { transform: scale(1.1); box-shadow: 0
   .split__list .entry h3 { order: 2; }
   .split__list .entry .pic { order: 3; }
   .split__list .entry__desc { order: 4; }
-  .split__list .entry__main > .btn-duo { order: 5; align-self: flex-end; }
+  .split__list .entry__main > .btn-duo { order: 5; align-self: flex-end; margin-top: auto; }
   .split__list .entry > * , .split__list .entry__main > *, .split__list .entry__side > * { margin-block: 0; }
   .split__list .entry { gap: var(--sp-4); }
   .split__list .entry h3 { margin-top: calc(-1 * var(--sp-2)); }
@@ -3518,6 +3518,8 @@ body .nav__link--about:hover .nav__avatar { transform: scale(1.1); box-shadow: 0
     .split__list .entry, .split__list .entry.is-cue { position: sticky; top: var(--hdr-h, 64px); background: var(--c-bg); }
     .split + .split .split__list .entry, .split--flip .split__list .entry { background: var(--c-bg-alt); }
     .split__list .entry + .entry { box-shadow: 0 -28px 56px -24px rgba(0, 0, 0, .55); clip-path: inset(-80px 0 0 0); }
+    /* todas las cards de una lista miden lo que la más alta: la que sube tapa entera a la anterior */
+    .split__list { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
   }
 }
 /* El muro de imágenes: se desplaza algo más lento que el scroll y lo mueve el navegador (sin JS, sin tembleque) */
