@@ -23,7 +23,7 @@ export function initHow() {
   const short = window.matchMedia("(max-height: 600px)");      // landscape phones: no sticky panel
   const isStatic = () => reduce || short.matches;
 
-  // footprint [di, dj, height], from the hero building
+  // where the signals that matter appear (phase 1), inside the frame
   const SHAPE = [[0, 0, 6], [1, 0, 4], [0, 1, 4], [2, 0, 2], [1, 1, 2], [0, 2, 2], [2, 1, 1], [1, 2, 1]];
   // define + prioritize: a 4×4 frame split into four 2×2 cells (priority 1 → 4)
   const FRAME = 4, QUAD = 2, QUADS = [[0, 0], [QUAD, 0], [0, QUAD], [QUAD, QUAD]];
@@ -138,20 +138,24 @@ export function initHow() {
       }
     });
 
-    // 4 · build: blocks rise in priority order, back to front for drawing
-    const order = SHAPE.map((s, k) => ({ s, k })).sort((p, q) => (p.s[0] + p.s[1]) - (q.s[0] + q.s[1]) || p.s[0] - q.s[0]);
-    order.forEach(({ s: [a, b, hh], k }) => {
-      const r = ease(c01((p3 - k * 0.07) / 0.35));
-      if (r <= 0) return;
-      const z = hh * UH * r, m = 0.04;
-      const N = iso(a + m, b + m), E = iso(a + 1 - m, b + m), S = iso(a + 1 - m, b + 1 - m), W = iso(a + m, b + 1 - m);
+    // 4 · build: one piece rises on priority 1 — the four cells of the first block, built as one
+    const r = ease(c01(p3 / 0.5));
+    if (r > 0) {
+      const [a, b] = QUADS[0], q = QUAD, m = 0.06, z = 5 * UH * r;
+      const N = iso(a + m, b + m), E = iso(a + q - m, b + m), S = iso(a + q - m, b + q - m), W = iso(a + m, b + q - m);
       const edge = "rgba(255, 226, 150, 0.85)";
-      ctx.shadowColor = "rgba(255, 205, 100, 0.4)"; ctx.shadowBlur = 16;
+      ctx.shadowColor = "rgba(255, 205, 100, 0.35)"; ctx.shadowBlur = 18;
       poly([W, S, up(S, z), up(W, z)], "rgba(48, 40, 20, 0.97)", edge);
       poly([S, E, up(E, z), up(S, z)], "rgba(38, 32, 16, 0.97)", edge);
       poly([up(N, z), up(E, z), up(S, z), up(W, z)], "rgba(70, 58, 28, 0.97)", edge);
       ctx.shadowBlur = 0;
-    });
+      // the seams of the four cells it is made of, barely there on the top face
+      const top = (i, j) => up(iso(i, j), z);
+      ctx.strokeStyle = `rgba(255, 226, 150, ${0.22 * r})`; ctx.beginPath();
+      ctx.moveTo(...top(a + q / 2, b + m)); ctx.lineTo(...top(a + q / 2, b + q - m));
+      ctx.moveTo(...top(a + m, b + q / 2)); ctx.lineTo(...top(a + q - m, b + q / 2));
+      ctx.stroke();
+    }
   }
   function update() {
     const r = track.getBoundingClientRect();
