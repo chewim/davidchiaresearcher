@@ -18,7 +18,7 @@
 /* La malla isométrica del hero y de Cómo trabajo continúa aquí, muy tenue y fundida en los bordes (fondo fijo, sin JS) */
 .awards__inner { position: relative; isolation: isolate; }
 .awards__inner::before {
-  content: ""; position: absolute; inset: -12svh -10vw; z-index: -1; pointer-events: none;
+  content: ""; position: absolute; inset: -12svh 0; z-index: -1; pointer-events: none;   /* solo crece en vertical: nunca desborda en horizontal */
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36'%3E%3Cpath d='M0 18 36 0l36 18-36 18z' fill='none' stroke='%23f2f0e8' stroke-opacity='.07'/%3E%3C/svg%3E") center / 72px 36px;
   -webkit-mask-image: radial-gradient(ellipse 55% 55% at 50% 52%, #000 25%, transparent 75%);
   mask-image: radial-gradient(ellipse 55% 55% at 50% 52%, #000 25%, transparent 75%);
