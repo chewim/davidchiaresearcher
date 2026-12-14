@@ -3520,16 +3520,17 @@ body .nav__link--about:hover .nav__avatar { transform: scale(1.1); box-shadow: 0
     .split__list .entry + .entry { box-shadow: 0 -28px 56px -24px rgba(0, 0, 0, .55); clip-path: inset(-80px 0 0 0); }
   }
 }
-/* El muro de imágenes en móvil: se desplaza algo más lento que el scroll, en el compositor (sin tembleque) */
+/* El muro de imágenes: se desplaza algo más lento que el scroll y lo mueve el navegador (sin JS, sin tembleque) */
 @supports (animation-timeline: view()) {
-  @media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-    .parallax-wall { view-timeline: --wall block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax-wall { view-timeline: --wall block; --lag: 210px; }
     .parallax-wall__col { --s: 1; animation: wall-lag linear both; animation-timeline: --wall; }
     .parallax-wall__col[data-speed="0.5"] { --s: .5; }
     .parallax-wall__col[data-speed="0.8"] { --s: .8; }
   }
+  @media (hover: none) and (pointer: coarse) { .parallax-wall { --lag: 120px; } }
 }
-@keyframes wall-lag { from { transform: translate3d(0, calc(var(--s) * -120px), 0); } to { transform: translate3d(0, calc(var(--s) * 120px), 0); } }
+@keyframes wall-lag { from { transform: translate3d(0, calc(var(--s) * var(--lag) * -1), 0); } to { transform: translate3d(0, calc(var(--s) * var(--lag)), 0); } }
 
 /* ---------- Escala tipográfica: ajustes finales para que cada texto caiga en uno de los 7 roles ---------- */
 .nda-veil b { font-family: var(--font-sans); font-weight: 300; }
@@ -3559,4 +3560,5 @@ html.lenis { scroll-behavior: auto !important; }
   .hero.hero--pano { animation: hero-recede linear both; animation-timeline: --how; animation-range: entry 0% entry 100%; }
 }
 @keyframes hero-recede { to { transform: scale(.92); opacity: .3; } }
+.hero.hero--pano.is-covered { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .hero.hero--pano { animation: none; } }

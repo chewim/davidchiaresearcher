@@ -465,7 +465,8 @@
     setPin(); window.addEventListener("resize", setPin);
     window.addEventListener("scroll", () => {
       scrollingUntil = performance.now() + 180;
-      if (howEl) heroCovered = howEl.getBoundingClientRect().top <= 0;
+      const cov = !!howEl && howEl.getBoundingClientRect().top <= 0;
+      if (cov !== heroCovered) { heroCovered = cov; hero.classList.toggle("is-covered", cov); }   // hidden = not painted
     }, { passive: true });
     function frame(now) {
       if (!running) return;
@@ -1095,7 +1096,13 @@
   function initParallaxWall() {
     const wall = document.querySelector(".parallax-wall");
     if (!wall) return;
+    // decode the images ahead of time (once the page is idle), so reaching the wall
+    // from either direction never stalls the scroll
+    const warm = () => wall.querySelectorAll("img").forEach((im) => { im.loading = "eager"; if (im.decode) im.decode().catch(() => {}); });
+    window.addEventListener("load", () => ("requestIdleCallback" in window ? requestIdleCallback(warm, { timeout: 3000 }) : setTimeout(warm, 1500)));
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // the browser moves the columns itself (CSS scroll-timeline): nothing to do here
+    if (window.CSS && CSS.supports("animation-timeline: view()")) return;
     const cols = Array.from(wall.querySelectorAll(".parallax-wall__col"));
     const RANGE = 420, LAG = 210;
     // Touch screens: scroll runs on its own thread and a JS-driven parallax lags behind it
