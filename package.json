@@ -1,0 +1,15 @@
+{
+  "name": "davidchia.es",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of David Chia — static site built from src/ into dist/.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --serve"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "nunjucks": "^3.2.4"
+  }
+}

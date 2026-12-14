@@ -1,0 +1,67 @@
+/* =========================================================
+   BLUEPRINT — estética del banner: negro cálido, guías de
+   construcción y una palabra con luz por pantalla
+   ========================================================= */
+.hero { overflow: hidden; }
+
+/* palabra con glow (como "builder" en el banner) */
+.glow-word {
+  position: relative;
+  color: #fffaf0;
+  text-shadow: 0 0 14px rgba(255, 226, 150, 0.55), 0 0 36px rgba(255, 205, 100, 0.28), 0 0 80px rgba(255, 190, 80, 0.12);
+}
+.glow-word::before, .glow-word::after { position: absolute; pointer-events: none;
+  width: 1.02em; height: 1.02em; border-radius: 50%;
+  border: 1px dashed rgba(240, 210, 122, 0.32);
+  top: 50%; transform: translateY(-46%);
+}
+.glow-word::before { left: -0.2em; }
+.glow-word::after { right: -0.22em; }
+.hero__title.is-revealed .reveal-line-mask { overflow: visible; }
+
+/* guías horizontales del título (líneas de construcción) */
+.hero__title { position: relative; }
+.hero__title::before, .hero__title::after {
+  content: ""; position: absolute; left: -100vw; right: -100vw; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(242, 240, 232, 0) 0%, rgba(242, 240, 232, 0.07) 30%, rgba(242, 240, 232, 0.07) 70%, rgba(242, 240, 232, 0) 100%);
+}
+.hero__title::before { top: 0.12em; }
+.hero__title::after { bottom: 0.18em; }
+
+/* Ciudad isométrica: ocupa todo el hero, se funde hacia el texto */
+.hero__city {
+  inset: 0; width: 100%;
+  
+  
+  
+  
+}
+
+@media (max-width: 720px) {
+  .hero__city {
+    
+    
+      opacity: 0.8;
+  }
+}
+/* sin círculos punteados en "build" ni tras los laureles */
+.glow-word::before, .glow-word::after { content: none; display: none; }
+
+/* Cápsula inferior para agendar en Calendly (como en davidchia.es) */
+
+.fab {
+  position: fixed; z-index: 60; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%); display: flex; align-items: center; padding: 6px; border-radius: 999px;
+  background: rgba(21, 19, 15, 0.82); border: 1px solid rgba(242, 240, 232, 0.12);
+  backdrop-filter: blur(14px) saturate(120%); -webkit-backdrop-filter: blur(14px) saturate(120%);
+  box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.fab a { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 500; font-size: var(--fs-small); text-decoration: none; white-space: nowrap; }
+.fab__main { background: rgba(245, 233, 190, 0.95); color: #15130f; }
+.fab__main:hover { background: #fbf3d6; }
+.fab__main:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.fab svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fab.is-hidden, .fab.is-hidden-foot { opacity: 0; transform: translate(-50%, 24px); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) { .fab { transition: none; } }

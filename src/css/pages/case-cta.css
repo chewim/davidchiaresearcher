@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Case study — closing CTA
+   ========================================================================== */
+.case-cta {
+  background: var(--color-invert-bg);
+  color: var(--color-invert-text);
+  padding-block: var(--space-5);
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.case-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.5;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.case-cta h2 {
+  color: var(--color-invert-text);
+  max-width: 34ch;
+  margin-inline: auto;
+}
+
+.case-cta p {
+  color: var(--color-invert-muted);
+  max-width: 48ch;
+  margin: var(--space-2) auto 0;
+}
+
+.case-cta .btn-primary {
+  background: var(--color-invert-text);
+  color: var(--color-invert-bg);
+  border-color: var(--color-invert-text);
+  box-shadow: 4px 4px 0 var(--color-invert-muted);
+  margin-top: var(--space-3);
+}
+
+.case-cta .btn-primary:hover {
+  box-shadow: 7px 7px 0 var(--color-invert-muted);
+}

@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Home — project cards as full-width rows (image left, text right)
+   ========================================================================== */
+
+@media (max-width: 560px) {
+  .eyebrow:has(.eyebrow__text) { align-items: flex-start; }
+  .eyebrow:has(.eyebrow__text)::before { margin-top: 0.45em; }
+  .eyebrow__text { display: flex; flex-direction: column; gap: 0.2rem; }
+  .eyebrow__sep { display: none; }
+}
+.eyebrow:has(.eyebrow__text) { text-transform: none; letter-spacing: 0.02em; }
+
+/* Hero — 3D wireframe mesh replaces the DC monogram */
+
+.hero__mesh {
+  position: absolute;
+  inset: 0 0 0 30%;
+  width: 70%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(70% 62% at 62% 36%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(70% 62% at 62% 36%, #000 30%, transparent 100%);
+}
+@media (max-width: 720px) {
+  .hero__mesh { inset: 0; width: 100%; opacity: 0.55; }
+}
+
+/* About page (merged About + CV) */
+.cv-about__text { display: flex; flex-direction: column; gap: var(--space-2); max-width: 66ch; }
+.cv-about__text .lede { color: rgba(242, 240, 232, 0.84); max-width: none; }

@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Scroll reveal — 3 families only. Every animated entrance on the site
+   uses one of these three; do not add a fourth without strong reason.
+   ========================================================================== */
+
+/* A. Vertical reveal — titles, paragraphs, metadata, editorial content. */
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--motion-distance-md));
+  transition:
+    opacity var(--motion-duration-base) var(--motion-ease-standard),
+    transform var(--motion-duration-base) var(--motion-ease-standard);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smaller-hierarchy variant (metadata, tags, quick-read fragments):
+   shorter distance, faster settle. */
+.reveal--sm {
+  transform: translateY(var(--motion-distance-sm));
+  transition-duration: var(--motion-duration-fast);
+}
+
+/* B. Title mask reveal — hero H1, case H1, page H1 only. Each line is
+   wrapped by js/enhance.js in .reveal-line-mask > .reveal-line-inner. */
+.reveal-title .reveal-line-mask {
+  display: block;
+  
+}
+
+.reveal-title .reveal-line-inner {
+  display: block;
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    opacity var(--motion-duration-slow) var(--motion-ease-standard),
+    transform var(--motion-duration-slow) var(--motion-ease-standard);
+}
+
+.reveal-title.is-visible .reveal-line-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Fallback: if JS never splits the title into lines, treat it as a
+   plain vertical reveal so content is never permanently hidden. */
+.reveal-title:not(.is-split) {
+  opacity: 0;
+  transform: translateY(var(--motion-distance-md));
+  transition:
+    opacity var(--motion-duration-base) var(--motion-ease-standard),
+    transform var(--motion-duration-base) var(--motion-ease-standard);
+}
+
+.reveal-title:not(.is-split).is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* C. Visual reveal — images, mockups, diagrams, featured cards.
+   Opacity + minimal lift + a hint of scale. No zoom, no rotation. */
+.reveal-visual {
+  opacity: 0;
+  transform: translateY(var(--motion-distance-md)) scale(0.98);
+  transition:
+    opacity var(--motion-duration-slow) var(--motion-ease-standard),
+    transform var(--motion-duration-slow) var(--motion-ease-standard);
+}
+
+.reveal-visual.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Groups: stagger-item delay is set inline by js/enhance.js (index * a
+   per-context step), capped so a group never spans more than ~560ms. */
+
+/* Page-intro sequence — fixed delay bands for the above-the-fold entrance
+   shared by every page (hero / case-hero / cv-header). Order: eyebrow,
+   title, description, metadata, first visual. Total sequence stays
+   under ~350ms so the page is interactive well before 1.5s. */
+.page-intro__eyebrow {
+  transition-delay: 0ms;
+}
+
+.page-intro__title {
+  transition-delay: 100ms;
+}
+
+.page-intro__desc {
+  transition-delay: 160ms;
+}
+
+.page-intro__meta {
+  transition-delay: 220ms;
+}
+
+.page-intro__visual {
+  transition-delay: 300ms;
+}

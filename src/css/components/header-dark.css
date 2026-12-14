@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Dark spatial navbar — eucalyptus surface; nav links sit in a glass pill.
+   ========================================================================== */
+body {
+  
+  --sp-text: rgba(242, 240, 232, 0.93);
+  --sp-muted: rgba(220, 215, 200, 0.62);
+  --sp-line: rgba(242, 240, 232, 0.1);
+  --sp-glass: rgba(242, 240, 232, 0.04);
+}
+
+body .logo,
+body .logo span { color: var(--sp-text); }
+
+body .nav__list {
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: var(--sp-glass);
+  border: 1px solid var(--sp-line);
+}
+
+body .nav__link {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border: none;
+  border-radius: 999px;
+  color: var(--sp-muted);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+body .nav__link:hover {
+  color: var(--sp-text);
+  background: rgba(242, 240, 232, 0.06);
+}
+
+body .nav__link[aria-current="page"] {
+  color: var(--sp-text);
+  background: rgba(242, 240, 232, 0.1);
+}
+
+body .lang-switch,
+body .lang-switch a { color: var(--sp-muted); }
+body .lang-switch a:hover,
+body .lang-switch a[aria-current="page"] { color: var(--sp-text); }
+
+body .nav__toggle {
+  background: var(--sp-glass);
+  border: 1px solid var(--sp-line);
+  border-radius: 999px;
+}
+
+body .nav__toggle-icon,
+body .nav__toggle-icon::before,
+body .nav__toggle-icon::after { background: var(--sp-text); }
+
+body .nav__toggle[aria-expanded="true"] .nav__toggle-icon { background: transparent; }
+
+@media (max-width: 720px) {
+  
+  body .nav__list {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    gap: 0;
+  }
+  body .nav__link {
+    display: block;
+    border-radius: 0;
+    
+    
+  }
+  body .nav__link[aria-current="page"] { background: none; }
+}

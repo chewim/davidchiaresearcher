@@ -1,0 +1,4 @@
+/* ---------- 3 · RETÍCULA ---------- */
+body[data-page="home"] main .container { max-width: none; padding-inline: var(--edge); }
+.grid-12 { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+@media (max-width: 720px) { .grid-12 { grid-template-columns: minmax(0, 1fr); } }

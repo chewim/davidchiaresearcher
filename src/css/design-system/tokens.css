@@ -1,0 +1,54 @@
+/* ##########################################################################
+   DESIGN SYSTEM · David Chia
+   Una sola fuente de verdad para la home y los componentes compartidos.
+   1. Tokens  2. Tipografía (roles)  3. Retícula  4. Componentes
+   5. Navbar  6. Secciones de la home
+   ########################################################################## */
+
+/* ---------- 1 · TOKENS ---------- */
+:root {
+  /* color */
+  --c-bg: #15130f;            /* fondo base */
+  --c-bg-deep: #100e0b;       /* hero */
+  --c-bg-alt: #13110d;        /* secciones alternas */
+  --c-text: rgba(242, 240, 232, 0.93);
+  --c-muted: rgba(220, 215, 200, 0.62);
+  --c-faint: rgba(220, 215, 200, 0.42);
+  --c-line: rgba(242, 240, 232, 0.12);
+  --c-accent: #f0d27a;        /* amarillo suave */
+  --c-butter: rgba(245, 233, 190, 0.95);
+  --c-butter-hi: #fbf3d6;
+  --c-ink: #15130f;           /* texto sobre botón claro */
+  --c-glass: rgba(242, 240, 232, 0.045);
+  --c-glass-hi: rgba(242, 240, 232, 0.09);
+  --c-glass-line: rgba(242, 240, 232, 0.14);
+
+  /* escala tipográfica: 7 roles, nada fuera de aquí (fluida, ratio ≈ 1.33) */
+  --fs-hero:    clamp(2.375rem, 0.75rem + 3.9vw, 4.25rem);  /* 38 → 68 · H1 de portada */
+  --fs-display: clamp(2.25rem, 0.9rem + 2.9vw, 3.5rem);     /* 36 → 56 · H1 interior, H2 de sección */
+  --fs-title:   clamp(1.625rem, 1.05rem + 1.45vw, 2.5rem);  /* 26 → 40 · H3, nombres de proyecto */
+  --fs-lead:    clamp(1.0625rem, 0.95rem + 0.4vw, 1.375rem);/* 17 → 22 · entradillas, subtítulos */
+  --fs-body:    1rem;                                       /* 16 · texto */
+  --fs-small:   0.9375rem;                                  /* 15 · secundario, botones, navegación */
+  --fs-label:   clamp(0.75rem, 0.69rem + 0.2vw, 0.8125rem);  /* 12 → 13 · mono, mayúsculas */
+  /* pesos: Inter 300 · 400 · 500 — JetBrains Mono 400 · 500 */
+
+  /* espaciado (base 4) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px; --sp-10: 128px;
+  --section-y: clamp(64px, 11vh, 128px);
+
+  /* retícula */
+  --edge: clamp(20px, 2.2vw, 32px);       /* margen de página */
+  --gutter: clamp(12px, 1.6vw, 24px);     /* separación entre columnas */
+
+  /* forma y movimiento */
+   --r-m: 6px; --r-pill: 999px;
+  --blur: blur(12px) saturate(120%);
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+
+  /* alias para el CSS heredado */
+  --color-accent: var(--c-accent);
+  --sp-text: var(--c-text);
+  --sp-muted: var(--c-muted);
+}

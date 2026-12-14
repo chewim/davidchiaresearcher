@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Parallax wall — tilted wall of product screens between Research and Products
+   ========================================================================== */
+.parallax-wall {
+  position: relative;
+  height: clamp(560px, 92vh, 980px);
+  overflow: hidden;
+  
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+.parallax-wall::before,
+.parallax-wall::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 22%;
+  z-index: 2;
+  pointer-events: none;
+}
+.parallax-wall::before { top: 0;  }
+.parallax-wall::after { bottom: 0;  }
+.parallax-wall__rot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1480px, 128vw);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  transform: translate(-50%, -50%) rotate(18deg);
+}
+.parallax-wall__col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  will-change: transform;
+}
+.parallax-wall__col:nth-child(2) { margin-top: -18%; }
+.parallax-wall__col img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  
+  
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.6);
+}
+@media (max-width: 720px) {
+  .parallax-wall { height: 520px; }
+  .parallax-wall__rot { width: 165vw; gap: 14px; }
+  .parallax-wall__col { gap: 14px; }
+  .parallax-wall__col img { border-radius: 12px; }
+}
+
+/* Navbar: sin línea inferior, cristal con blur sutil */
+body #site-header { border-bottom: 0; background: rgba(21,19,15, 0.78); backdrop-filter: blur(14px) saturate(120%); -webkit-backdrop-filter: blur(14px) saturate(120%); }
+body #site-header.is-scrolled { background: rgba(21,19,15, 0.72); }
+body #site-header::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: none; background: linear-gradient(to bottom, rgba(21,19,15, 0.55), rgba(21,19,15, 0)); }
+/* Hero laurels (premios) */
+
+/* Laureles arriba a la derecha (desktop) */
+
+/* Recognition section (after hero) */
+
+/* Sin líneas divisorias entre secciones: solo cambio de color */
+.hero, .parallax-wall, .case-hero, #site-footer { border-top: 0; border-bottom: 0; }
+
+/* Hero → Recognition → Research: una sola superficie con transiciones suaves */
+.hero { background: linear-gradient(180deg, #100e0b 0%, #100e0b 72%, #13110d 100%); }
+
+/* Foto en Sobre mí (como en el CV de davidchia.es) */
+.cv-id { display: flex; align-items: center; gap: var(--space-4); margin-top: 0.75rem; }
+.cv-id__photo { flex: none; width: 5rem; height: 5rem; border-radius: 50%; object-fit: cover; object-position: 50% 30%; background: rgba(242, 240, 232, 0.06); }
+@media (min-width: 640px) { .cv-id__photo { width: 6rem; height: 6rem; } }
+@media (max-width: 480px) { .cv-id { gap: var(--space-3); } }
+@media (max-width: 600px) { .cv-id { flex-direction: column; align-items: flex-start; gap: var(--space-3); } }

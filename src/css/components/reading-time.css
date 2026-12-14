@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Reading time badge
+   ========================================================================== */
+.reading-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.reading-time::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--color-text);
+  border-radius: 50%;
+}
+
+@media print {
+  #site-header,
+  #site-footer,
+  .floating-actions,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

@@ -1,0 +1,112 @@
+{#- Home page body. Content lives in data/home.json (one entry per language). -#}
+{% import "components/ui.html" as ui %}
+{% set t = data.home[lang] %}
+  <main id="main">
+    {#- Hero + How I work share a stage: the hero stays pinned and recedes while "How I work" slides over it. #}
+    <div class="stage">
+    <section id="inicio" class="hero hero--pano">
+      <div class="container hero__grid">
+        <div class="hero__inner hero__copy">
+          <span class="eyebrow reveal reveal--sm page-intro__eyebrow"><span class="eyebrow__text">AI Product Builder &amp; Owner<span class="eyebrow__sep"> · </span><span class="eyebrow__more">XR, Spatial UX</span></span></span>
+          <h1 class="reveal-title page-intro__title hero__title t-display" data-glow="{{ t.hero.glow }}">{{ t.hero.title }}</h1>
+          <p class="hero__desc t-small reveal page-intro__desc">
+            {{ t.hero.desc|join('\n            ') }}
+          </p>
+        </div>
+
+        <aside class="glass-card hero__card hero__card--product reveal" aria-label="{{ t.hero.card_label }}">
+          <div class="hero__card-t">
+            <span class="t-label hero__card-lab">{{ t.hero.card_label }}</span>
+            <p>{{ t.hero.card_text }}</p>
+            <a class="btn btn--solid hero__card-btn" href="{{ t.hero.card_href }}">{{ t.hero.card_cta }}</a>
+          </div>
+          <img fetchpriority="high" decoding="async" class="hero__card-img" src="assets/triportation-portada-836.jpg" alt="{{ t.hero.card_alt }}" width="836" height="470" />
+        </aside>
+      </div>
+    </section>
+
+    <section class="how" id="como-trabajo" aria-labelledby="how-title">
+      <div class="how__track">
+        <div class="how__sticky">
+          <div class="container how__grid">
+            <div class="how__text">
+              <span class="eyebrow how__eyebrow" id="how-title">{{ t.how.eyebrow }}</span>
+              <ol class="how__steps">
+              {%- for s in t.how.steps %}
+              <li class="how__step{{ ' is-active' if loop.first }}">
+                <span class="how__n" aria-hidden="true">{{ loop.index|pad2 }}</span>
+                <h3 class="t-display how__t">{{ s.t }}</h3>
+                <div class="how__body"><div>
+                  <p class="t-lead how__lead">{{ s.lead }}</p>
+                  <p class="t-small how__d">{{ s.d }}</p>
+                  <p class="how__tags">{% for tag in s.tags %}<span>{{ tag }}</span>{% endfor %}</p>
+                </div></div>
+              </li>
+              {%- endfor %}
+              </ol>
+            </div>
+            <div class="how__visual" aria-hidden="true">
+              <canvas class="how__canvas"></canvas>
+              <div class="how__cap">{% for s in t.how.steps %}<span{{ ' class="is-on"' if loop.first }}>{{ s.cap }}</span>{% endfor %}</div>
+            </div>
+          </div>
+          <div class="how__scroll" aria-hidden="true"><span class="t-label">{{ t.how.scroll }}</span><span class="how__rail"><i></i></span><span class="t-label how__count"><b>01</b> / {{ t.how.steps|length|pad2 }}</span></div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+{{ ui.split('investigaciones', t.research) }}
+
+    <section class="section awards" aria-labelledby="recognition-title">
+      <div class="container awards__inner">
+        <h2 class="t-title awards__title" id="recognition-title">{{ t.awards.title }}</h2>
+        <ol class="awards__list">
+          {%- for a in t.awards['items'] %}
+          <li class="laur">
+            <img class="laur__leaf" src="assets/laurel.svg?v=2" alt="" aria-hidden="true" decoding="async" />
+            <div class="laur__body">
+              <span class="laur__year">{{ a.year }}</span>
+              <span class="t-label laur__kind">{{ a.kind }}</span>
+              <h3 class="laur__name">{{ a.name }}</h3>
+              <p class="laur__sub">{{ a.sub }}</p>
+            </div>
+            <img class="laur__leaf laur__leaf--r" src="assets/laurel.svg?v=2" alt="" aria-hidden="true" decoding="async" />
+          </li>
+          {%- endfor %}
+        </ol>
+      </div>
+    </section>
+
+    {#- Decorative wall of product screens (moved by CSS scroll-timeline). #}
+    <section class="parallax-wall parallax-wall--five" aria-hidden="true">
+      <div class="parallax-wall__rot">
+        {%- for col in data.home.wall %}
+        <div class="parallax-wall__col" data-speed="{{ data.home.wall_speed[loop.index0] }}">
+          {%- for img in col %}
+          <img src="assets/wall/{{ img }}.webp?v=4" alt="" loading="lazy" decoding="async" />
+          {%- endfor %}
+        </div>
+        {%- endfor %}
+      </div>
+    </section>
+
+{{ ui.split('productos', t.products, flip=true) }}
+
+    <section id="contacto" class="section contact">
+      <div class="container grid-12">
+        <div class="contact__head">
+          <span class="eyebrow">{{ t.contact.eyebrow }}</span>
+          <h2 class="t-display">{{ t.contact.title }}</h2>
+        </div>
+        <div class="contact__body">
+          <p class="t-lead">{{ t.contact.lead }}</p>
+          <div class="contact__mail">
+            <a class="t-title contact__email" href="mailto:{{ site.email }}">{{ site.email }}</a>
+            <button class="btn btn--glass copy-btn" type="button" data-copy="{{ site.email }}">{{ t.contact.copy }}</button>
+          </div>
+          <div class="contact__actions">{{ ui.btn_duo(t.contact.book, site.calendly, 'calendar', t.contact.newtab) }}{{ ui.btn_duo(t.contact.cta, site.linkedin, 'linkedin', t.contact.newtab, rel='noopener noreferrer') }}</div>
+        </div>
+      </div>
+    </section>
+  </main>

@@ -1,0 +1,40 @@
+/* ==========================================================================
+   Media frames — every image in one fixed size: 16:9 at the column width,
+   same radius, same hairline. Images fill the frame (object-fit: cover);
+   per-image focal points via --focus on the img.
+   ========================================================================== */
+.media-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-media);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  background: #100e0b;
+  isolation: isolate;
+}
+
+.media-frame > img,
+.case-figure .media-frame img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  border: none;
+  border-radius: 0;
+}
+
+.case-figure a { display: block; text-decoration: none; }
+.case-figure a .media-frame { transition: border-color 0.2s ease; }
+.case-figure a:hover .media-frame { border-color: rgba(242, 240, 232, 0.3); }
+.case-figure figcaption { font-style: normal; color: var(--color-text-muted); }
+
+/* The cover follows the same shape and border as every other image */
+.case-cover { border-radius: var(--radius-media); box-shadow: 0 40px 120px -40px rgba(214, 186, 104, 0.28); }
+.case-cover img { aspect-ratio: 16 / 9; }
+
+/* Home cards: image becomes a frame inset in the card */
+
+.case-hero > .container > .case-meta--rows:not(.case-project + .case-meta--rows) { margin-top: var(--space-5); }

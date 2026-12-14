@@ -1,0 +1,97 @@
+/* ==========================================================================
+   davidchia.es — stylesheet entry point
+   Bundled and minified by tools/build.mjs into dist/css/styles.css.
+
+   Import order IS the cascade order. Layers, from general to specific:
+     base/            fonts, foundation tokens, reset, a11y, typography, layout
+     components/      header, buttons, footer, reveal, floating actions…
+     sections/        home sections of the original layout
+     pages/           case studies, CV, product pages
+     themes/          site-wide dark themes (Eucalyptus, Blueprint)
+     design-system/   the current design system: tokens, 7 type roles, grid,
+                      components and home sections. It comes last, so it wins.
+   ========================================================================== */
+
+/* base */
+@import "./base/fonts.css";
+@import "./base/tokens.css";
+@import "./base/reset.css";
+@import "./base/a11y.css";
+@import "./base/typography.css";
+@import "./base/layout.css";
+
+/* components */
+@import "./components/header.css";
+@import "./components/buttons.css";
+
+/* sections */
+@import "./sections/hero.css";
+@import "./sections/projects-contact.css";
+
+/* components */
+@import "./components/footer.css";
+
+/* pages */
+@import "./pages/case.css";
+@import "./pages/cv.css";
+
+/* components */
+@import "./components/reveal.css";
+@import "./components/floating-actions.css";
+
+/* pages */
+@import "./pages/case-cta.css";
+
+/* components */
+@import "./components/copy-button.css";
+@import "./components/lang-switch.css";
+@import "./components/reading-time.css";
+
+/* base */
+@import "./base/responsive.css";
+@import "./base/view-transitions.css";
+
+/* pages */
+@import "./pages/case-hero-cover.css";
+
+/* components */
+@import "./components/header-dark.css";
+
+/* pages */
+@import "./pages/case-hero-facts.css";
+
+/* themes */
+@import "./themes/eucalyptus.css";
+
+/* components */
+@import "./components/media-frame.css";
+
+/* sections */
+@import "./sections/home-projects.css";
+
+/* components */
+@import "./components/gallery.css";
+
+/* sections */
+@import "./sections/parallax-wall.css";
+
+/* themes */
+@import "./themes/blueprint.css";
+
+/* pages */
+@import "./pages/product.css";
+
+/* design-system */
+@import "./design-system/tokens.css";
+@import "./design-system/typography.css";
+@import "./design-system/grid.css";
+@import "./design-system/components.css";
+@import "./design-system/navbar.css";
+@import "./design-system/home.css";
+@import "./design-system/pages.css";
+@import "./design-system/nav-icons.css";
+@import "./design-system/mega-menu.css";
+@import "./design-system/chip.css";
+@import "./design-system/stacked-cards.css";
+@import "./design-system/type-scale.css";
+@import "./design-system/hero-stage.css";

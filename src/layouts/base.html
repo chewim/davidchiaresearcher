@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="{{ site.theme_color }}" />
+  {%- if robots %}
+  <meta name="robots" content="{{ robots }}" />
+  {%- endif %}
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}" />
+  <link rel="canonical" href="{{ canonical }}" />
+  {%- if alternate %}
+  <link rel="alternate" hreflang="{{ 'en' if lang == 'es' else 'es' }}" href="{{ alternate }}" />
+  {%- endif %}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{ site.name }}" />
+  <meta property="og:title" content="{{ title }}" />
+  <meta property="og:description" content="{{ description }}" />
+  <meta property="og:url" content="{{ canonical }}" />
+  <meta property="og:locale" content="{{ 'es_ES' if lang == 'es' else 'en_GB' }}" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=4" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=4" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=4" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="{{ asset('css/styles.css') }}" />
+  {%- if styles %}
+  <link rel="stylesheet" href="{{ asset(styles) }}" />
+  {%- endif %}
+  <noscript><style>.reveal,.reveal-title,.reveal-visual{opacity:1 !important;transform:none !important}.reveal-title .reveal-line-inner{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body data-page="{{ page }}">
+  <a class="skip-link" href="#main">{{ site.skip[lang] }}</a>
+  <header id="site-header"></header>
+
+{{ content }}
+
+  <footer id="site-footer"></footer>
+
+  <script src="{{ asset('js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+/* estilos solo de esta página de documentación */
+.ds { padding-block: calc(var(--hdr-h, 64px) + var(--sp-8)) var(--sp-10); }
+.ds .container { max-width: none; padding-inline: var(--edge); }
+.ds-sec { padding-block: var(--sp-8); border-top: 1px solid var(--c-line); }
+.ds-sec__head { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: var(--sp-3); }
+.ds-sec__body { grid-column: 5 / -1; display: flex; flex-direction: column; gap: var(--sp-6); }
+.ds-note { max-width: 46ch; }
+.ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-4); }
+.ds-sw { display: flex; flex-direction: column; gap: var(--sp-2); }
+.ds-sw i { display: block; height: 72px; border-radius: var(--r-m); border: 1px solid var(--c-line); }
+.ds-sw code, .ds-row code { font-family: var(--font-mono); font-size: 11.5px; color: var(--c-faint); }
+.ds-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--sp-5); align-items: baseline; padding-block: var(--sp-4); border-bottom: 1px solid var(--c-line); }
+.ds-row:last-child { border-bottom: 0; }
+.ds-row__k { display: flex; flex-direction: column; gap: var(--sp-1); }
+.ds-grid-demo { position: relative; height: 140px; border-radius: var(--r-m); border: 1px dashed var(--c-glass-line); padding-inline: var(--edge); }
+.ds-grid-demo .grid-12 { height: 100%; }
+.ds-grid-demo span { background: rgba(240, 210, 122, 0.08); border-inline: 1px solid rgba(240, 210, 122, 0.25); display: grid; place-items: end center; padding-bottom: var(--sp-2); font-family: var(--font-mono); font-size: 11px; color: var(--c-faint); }
+.ds-bars { display: flex; flex-direction: column; gap: var(--sp-2); }
+.ds-bar { display: grid; grid-template-columns: 80px 60px minmax(0, 1fr); align-items: center; gap: var(--sp-3); }
+.ds-bar i { display: block; height: 10px; background: var(--c-accent); border-radius: 2px; }
+.ds-demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); padding: var(--sp-6); border-radius: var(--r-m); background: var(--c-bg-deep); border: 1px solid var(--c-line); }
+.ds-demo .hero__card { width: min(100%, 470px); }
+.ds-demo--entry { padding: 0; display: block; overflow: hidden; }
+.ds-demo--entry .entry { min-height: 0; padding-right: var(--sp-6); }
+@media (max-width: 720px) {
+  .ds-sec__head, .ds-sec__body { grid-column: 1; }
+  .ds-sec__body { margin-top: var(--sp-5); }
+  .ds-row { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+  .ds-grid-demo .grid-12 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ds-grid-demo span:nth-child(n+5) { display: none; }
+}

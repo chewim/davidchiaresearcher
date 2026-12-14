@@ -1,0 +1,24 @@
+/* ---------- Ritmo de scroll constante: las cards de proyecto se apilan ----------
+   Cada card se queda fija bajo el header mientras la siguiente sube y la tapa,
+   así Investigaciones y Productos tienen el mismo "peso" que Cómo trabajo y los laureles.
+   Solo sticky (CSS, sin JS), y solo si la card cabe entera en pantalla. */
+@media (prefers-reduced-motion: no-preference) {
+  @media (min-width: 721px) and (min-height: 700px), (max-width: 720px) and (min-height: 720px) {
+    .split__list .entry, .split__list .entry.is-cue { position: sticky; top: var(--hdr-h, 64px); background: var(--c-bg); }
+    .split + .split .split__list .entry, .split--flip .split__list .entry { background: var(--c-bg-alt); }
+    .split__list .entry + .entry { box-shadow: 0 -28px 56px -24px rgba(0, 0, 0, .55); clip-path: inset(-80px 0 0 0); }
+    /* todas las cards de una lista miden lo que la más alta: la que sube tapa entera a la anterior */
+    .split__list { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+  }
+}
+/* El muro de imágenes: se desplaza algo más lento que el scroll y lo mueve el navegador (sin JS, sin tembleque) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax-wall { view-timeline: --wall block; --lag: 210px; }
+    .parallax-wall__col { --s: 1; animation: wall-lag linear both; animation-timeline: --wall; }
+    .parallax-wall__col[data-speed="0.5"] { --s: .5; }
+    .parallax-wall__col[data-speed="0.8"] { --s: .8; }
+  }
+  @media (hover: none) and (pointer: coarse) { .parallax-wall { --lag: 120px; } }
+}
+@keyframes wall-lag { from { transform: translate3d(0, calc(var(--s) * var(--lag) * -1), 0); } to { transform: translate3d(0, calc(var(--s) * var(--lag)), 0); } }

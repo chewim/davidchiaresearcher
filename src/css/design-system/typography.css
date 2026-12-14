@@ -1,0 +1,10 @@
+/* ---------- 2 · TIPOGRAFÍA: 7 roles ---------- */
+.t-hero    { font-size: var(--fs-hero); line-height: 1; font-weight: 300; letter-spacing: -0.04em; margin: 0; }
+.t-body    { font-size: var(--fs-body); line-height: 1.6; font-weight: 400; margin: 0; }
+.t-display { font-size: var(--fs-display); line-height: 1; font-weight: 300; letter-spacing: -0.04em; margin: 0; }
+.t-title   { font-size: var(--fs-title); line-height: 1.05; font-weight: 300; letter-spacing: -0.035em; margin: 0; }
+.t-lead    { font-size: var(--fs-lead); line-height: 1.4; font-weight: 400; letter-spacing: -0.01em; color: rgba(242, 240, 232, 0.84); margin: 0; }
+
+.t-small   { font-size: var(--fs-small); line-height: 1.5; color: var(--c-muted); margin: 0; }
+.t-label   { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-muted); }
+.t-display .glow-word, .t-display strong { font-weight: 400; }

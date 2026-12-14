@@ -1,0 +1,168 @@
+/* ==========================================================================
+   THEME — "Eucalyptus" (site-wide)
+   Ultra-clean dark layer on top of the original brutalist base:
+   deep eucalyptus surface, sage-white text, hairline borders, soft radii,
+   pill controls, no hard offset shadows. Remove this block to revert.
+   ========================================================================== */
+:root {
+  --color-bg: #15130f;
+  
+  --color-surface: #1c1a15;
+  --color-text: rgba(242, 240, 232, 0.93);
+  --color-text-muted: rgba(220, 215, 200, 0.62);
+  
+  --color-border-soft: rgba(242, 240, 232, 0.1);
+  --color-invert-bg: #100e0b;
+  --color-invert-text: rgba(242, 240, 232, 0.93);
+  --color-invert-muted: rgba(220, 215, 200, 0.62);
+  
+  
+  --color-line: rgba(242, 240, 232, 0.12);
+  --color-glass: rgba(242, 240, 232, 0.035);
+  --radius-sm: 999px;
+  --radius-md: 24px;
+  --radius-media: 20px;
+  --shadow-sm: none;
+  --shadow-md: none;
+  
+  --cover-bg: #15130f;
+  --cover-text: rgba(242, 240, 232, 0.93);
+  --cover-muted: rgba(220, 215, 200, 0.62);
+  --cover-line: rgba(242, 240, 232, 0.12);
+  color-scheme: dark;
+}
+
+::selection { background: rgba(240, 210, 122, 0.3); color: #fff; }
+
+/* Typography: lighter weights, gradient on page titles */
+h1, h2 { font-weight: 500; letter-spacing: -0.025em; }
+h3 { font-weight: 500; }
+h1 { font-weight: 500; }
+h4 { color: var(--color-text-muted); }
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  h1 .reveal-line-inner {
+    background: radial-gradient(120% 900% at 0% 0%, #ffffff 0%, rgba(232, 220, 180, 0.5) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.eyebrow { color: var(--color-text-muted); }
+.eyebrow::before { width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); }
+
+/* Sections: one continuous surface, separated by hairlines, no noise */
+
+.hero, .case-cta { background: var(--color-invert-bg); }
+.hero::before, .case-cta::before { display: none; }
+
+.hero { border-bottom: 1px solid var(--color-line); }
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: -30% -10% auto auto;
+  width: 70%;
+  height: 90%;
+  background: radial-gradient(closest-side, rgba(224, 196, 112, 0.12), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.case-hero { border-bottom: 1px solid var(--color-line); }
+
+/* Buttons: pills, hairlines, pale-mint primary */
+.btn { border-width: 1px;  }
+.btn-primary, .hero .btn-primary, .case-cta .btn-primary {
+  background: rgba(245, 233, 190, 0.92);
+  border-color: rgba(242, 240, 232, 0.22);
+  color: #15130f;
+  box-shadow: none;
+}
+.btn-primary:hover, .hero .btn-primary:hover, .case-cta .btn-primary:hover {
+  transform: none;
+  background: #fbf3d6;
+  box-shadow: 0 0 24px -4px rgba(236, 208, 128, 0.55);
+}
+.btn-primary:active { box-shadow: none; }
+.btn-secondary, .hero .btn-secondary {
+  background: var(--color-glass);
+  border-color: var(--color-line);
+  color: var(--color-text);
+}
+.btn-secondary:hover, .hero .btn-secondary:hover {
+  background: rgba(242, 240, 232, 0.08);
+  border-color: rgba(242, 240, 232, 0.24);
+  color: var(--color-text);
+}
+
+/* Cards */
+.evidence-flow__step {
+  background: var(--color-glass);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.case-section li::before, .cv-item li::before {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* Tags: pills */
+.tag {
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-glass);
+  color: var(--color-text-muted);
+  padding: 0.3rem 0.75rem;
+}
+
+/* Contact + copy */
+.contact-links a { color: var(--color-text-muted); border-bottom: 1px solid var(--color-line); }
+.contact-links a:hover { color: var(--color-text); border-color: rgba(242, 240, 232, 0.4); }
+
+.copy-btn:hover { color: var(--color-text); }
+.copy-btn__check { color: var(--color-accent); }
+
+/* Footer */
+#site-footer { background: var(--color-invert-bg); border-top: 1px solid var(--color-line); }
+.site-footer__logo,
+.footer-nav a { color: var(--color-text); }
+.footer-nav a { color: var(--color-text-muted); }
+.footer-nav a:hover { color: var(--color-text); text-decoration: none; }
+.site-footer__bottom { color: var(--color-text-muted); }
+
+/* Case body */
+.case-toc a { border-left: 1px solid var(--color-line); }
+.case-toc a:hover { border-color: rgba(242, 240, 232, 0.4); }
+.case-toc a.is-active { border-left: 2px solid var(--color-accent); color: var(--color-text); }
+.case-section > p { color: rgba(242, 240, 232, 0.84); }
+.case-section h3 { color: var(--color-text); }
+.callout {
+  background: var(--color-glass);
+  border: 1px solid var(--color-line);
+  border-left: 2px solid var(--color-accent);
+  border-radius: 16px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+}
+.quote { border-left: 2px solid var(--color-accent); }
+.evidence-flow__step--decision {
+  background: rgba(240, 210, 122, 0.08);
+  border-color: rgba(240, 210, 122, 0.4);
+  color: var(--color-text);
+}
+.evidence-flow__step--decision .evidence-flow__label { color: var(--color-accent); }
+
+.case-nav { border-top: 1px solid var(--color-line); }
+.case-nav a:hover .case-nav__title { color: var(--color-accent); }
+
+/* CV */
+.cv-section { border-top: 1px solid var(--color-line); }
+.cv-item:not(:last-child) { border-bottom: 1px solid var(--color-line); }
+
+/* Skip link / focus */
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }

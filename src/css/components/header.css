@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Header / Nav
+   ========================================================================== */
+#site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-bg);
+  border-bottom: 2px solid var(--color-text);
+}
+
+/* Navbar entrance — animates the injected content wrapper, not the empty
+   #site-header shell, so it only ever plays once real nav content exists
+   (components.js sets .site-header__inner's innerHTML synchronously,
+   essentially immediately on load — never gated by scroll or a timer).
+   Max displacement is 8px so it reads as an instant presence. */
+#site-header .site-header__inner {
+  animation: nav-in var(--motion-duration-fast) var(--motion-ease-standard) both;
+}
+
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--motion-distance-sm) * -1));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #site-header .site-header__inner {
+    animation: none;
+  }
+}
+
+/* Scroll state — added by js/enhance.js once the page scrolls past a
+   small threshold. Shrinks the header slightly and adds a translucent
+   backdrop now that page content sits behind it. */
+#site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#site-header.is-scrolled .site-header__inner {
+  padding-block: 0.6rem;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-2);
+  max-width: var(--container-w);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+  transition: padding-block var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.logo {
+  font-weight: 500;
+  font-size: var(--fs-body);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--color-text);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.nav__link {
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  padding: 0.4rem 0.1rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav__link:hover {
+  color: var(--color-text);
+  border-color: var(--color-border-soft);
+}
+
+.nav__link[aria-current="page"] {
+  color: var(--color-text);
+  font-weight: 500;
+  border-color: var(--color-text);
+}
+
+.nav__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--color-text);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.nav__toggle-icon,
+.nav__toggle-icon::before,
+.nav__toggle-icon::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--color-text);
+  position: relative;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav__toggle-icon::before,
+.nav__toggle-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav__toggle-icon::before {
+  top: -6px;
+}
+
+.nav__toggle-icon::after {
+  top: 6px;
+}
+
+.nav__toggle[aria-expanded="true"] .nav__toggle-icon {
+  background: transparent;
+}
+
+.nav__toggle[aria-expanded="true"] .nav__toggle-icon::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.nav__toggle[aria-expanded="true"] .nav__toggle-icon::after {
+  top: 0;
+  transform: rotate(-45deg);
+}

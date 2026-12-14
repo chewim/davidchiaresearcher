@@ -1,0 +1,62 @@
+/* ==========================================================================
+   CV page
+   ========================================================================== */
+.cv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-block: var(--space-6) var(--space-4);
+}
+
+.cv-section {
+  padding-block: var(--space-4);
+  
+}
+
+.cv-item {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+
+.cv-item__period {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--color-text-muted);
+}
+
+.cv-item__role {
+  font-weight: 500;
+}
+
+.cv-item__org {
+  color: var(--color-text-muted);
+  margin-top: 0.15rem;
+}
+
+.cv-item ul {
+  margin-top: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cv-item li {
+  padding-left: 1.1rem;
+  position: relative;
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+}
+
+.cv-item li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  background: var(--color-text);
+}

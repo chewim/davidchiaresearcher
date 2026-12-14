@@ -1,0 +1,13 @@
+/* ---------- Hero → Cómo trabajo: el hero se queda fijo y se retira mientras Cómo trabajo lo tapa ----------
+   Mismo fondo, sin líneas: el corte solo se define a medida que el hero se aleja (escala + opacidad,
+   animado por el navegador con scroll-timeline; sin soporte, el hero simplemente queda tapado). */
+.how { z-index: 2; overflow: clip; border-radius: 28px 28px 0 0; }
+.hero.hero--pano { position: sticky; top: var(--hero-pin, 0px); z-index: 0; border-radius: 0 0 28px 28px; transform-origin: 50% 35%; }
+@supports (animation-timeline: view()) {
+  .stage { timeline-scope: --how; }
+  .how { view-timeline: --how block; }
+  .hero.hero--pano { animation: hero-recede linear both; animation-timeline: --how; animation-range: entry 0% entry 100%; }
+}
+@keyframes hero-recede { to { transform: scale(.92); opacity: .3; } }
+.hero.hero--pano.is-covered { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .hero.hero--pano { animation: none; } }

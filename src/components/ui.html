@@ -1,0 +1,62 @@
+{#- ============================================================================
+    UI components — the reusable pieces of the design system.
+    Import with: {% import "components/ui.html" as ui %}
+    ============================================================================ -#}
+
+{#- Arrow icon used inside every .btn-duo -#}
+{% macro arrow() -%}
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+{%- endmacro %}
+
+{% macro icon(name) -%}
+{%- if name == 'calendar' -%}
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+{%- elif name == 'linkedin' -%}
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.446-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.114 20.452H3.558V9h3.556v11.452z"/></svg>
+{%- endif -%}
+{%- endmacro %}
+
+{#- Double button: label pill + round arrow.
+    href → a real link (optionally new tab); no href → decorative (the whole card is the link). -#}
+{% macro btn_duo(label, href=false, icon_name=false, newtab=false, rel='noopener') -%}
+{%- if href -%}
+<a class="btn-duo" href="{{ href }}"{% if newtab %} target="_blank" rel="{{ rel }}"{% endif %}><span class="btn-duo__t">{{ icon(icon_name) if icon_name }}{{ label }}</span><span class="btn-duo__i">{{ arrow() }}</span>{% if newtab %}<span class="visually-hidden">{{ newtab }}</span>{% endif %}</a>
+{%- else -%}
+<span class="btn-duo" aria-hidden="true"><span class="btn-duo__t">{{ label }}</span><span class="btn-duo__i">{{ arrow() }}</span></span>
+{%- endif -%}
+{%- endmacro %}
+
+{#- Project card (.entry): shared by Research and Products. -#}
+{% macro entry(item, n, cta) %}
+          <article class="entry">
+            <div class="entry__main">
+              <span class="t-label entry__meta"><b>{{ n|pad2 }}</b>{{ item.meta }}</span>
+              <h3 class="t-title"><a class="entry__link" href="{{ item.href }}">{{ item.title }}</a></h3>
+              {{ btn_duo(cta) }}
+            </div>
+            <div class="entry__side">
+              <div class="pic{{ ' pic--slides' if item.slides }}"{% if item.slides %} data-slides="{{ item.slides|join(',') }}"{% endif %}><img src="{{ item.img }}" alt="{{ item.alt }}" style="object-position: {{ item.focus }}" loading="lazy" decoding="async" /></div>
+              <p class="t-small entry__desc">{{ item.desc }}</p>
+            </div>
+          </article>
+{%- endmacro %}
+
+{#- Split section: sticky intro + list of project cards. -#}
+{% macro split(id, d, flip=false) %}
+    <section id="{{ id }}" class="section split{{ ' split--flip' if flip }}">
+      <div class="container grid-12">
+        <div class="split__intro">
+          <div class="split__sticky">
+            <div>
+              <span class="eyebrow">{{ d.eyebrow }}</span>
+              <h2 class="t-display split__title">{{ d.title }}</h2>
+            </div>
+            <p class="t-lead split__lead">{{ d.lead }}</p>
+          </div>
+        </div>
+        <div class="split__list">
+          {%- for item in d['items'] %}{{ entry(item, loop.index, d.cta) }}{% endfor %}
+        </div>
+      </div>
+    </section>
+{%- endmacro %}

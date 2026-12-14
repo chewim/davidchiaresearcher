@@ -1,0 +1,16 @@
+/* ---------- Escala tipográfica: ajustes finales para que cada texto caiga en uno de los 7 roles ---------- */
+.nda-veil b { font-family: var(--font-sans); font-weight: 300; }
+.evidence-flow__arrow { font-family: var(--font-sans); font-weight: 400; }
+.contact__email { font-weight: 400; }
+
+/* Cabecera: el nombre gana volumen (peso, no tamaño) y el estado queda como etiqueta (Label · 400, gris) */
+.brand__t b { font-size: var(--fs-body); font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; color: var(--c-text); }  /* marca: única excepción de peso (600) */
+body .logo .brand__st, body .logo .brand__st span { font-weight: 400; color: rgba(242, 240, 232, 0.55); }
+body .logo .brand__st { margin-top: 4px; }
+
+/* Scroll suave (Lenis, solo escritorio) */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }

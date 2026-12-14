@@ -1,0 +1,16 @@
+/* ---------- Chip de fase (componente DS único) ----------
+   Lo usa "Cómo trabajo" para nombrar lo que se ve en el dibujo; reutilizable con la clase .chip-phase. */
+.how__cap > span {
+  display: inline-flex; align-items: center; gap: 14px; height: 36px; padding: 0 20px; border-radius: var(--r-pill);
+  border: 1px solid rgba(240, 210, 122, 0.4); background: rgba(16, 14, 11, 0.72);
+  font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-label); line-height: 1; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--c-accent); white-space: nowrap;
+}
+@media (max-width: 720px) { .how__cap > span { height: 30px; padding: 0 14px; font-size: var(--fs-label); gap: 10px; } }
+/* Cómo trabajo: el chip va arriba del dibujo, también en escritorio (sin el punto de antes) */
+.how__cap { top: 0; bottom: auto; z-index: 1; color: inherit; letter-spacing: 0; text-transform: none; }
+.how__cap > span { top: 0; bottom: auto; }
+.how__cap > span::before { display: none; }
+@media (max-width: 720px) and (max-height: 700px) { .how:not(.is-static) .how__cap { display: block; } }
+@media (max-width: 720px) and (max-height: 660px) { .how:not(.is-static) .how__cap { display: none; } }
+@media (min-width: 721px) { .how:not(.is-static) .how__cap { top: 13%; } }
