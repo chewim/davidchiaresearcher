@@ -815,45 +815,80 @@
   /* Recognition: a sticky panel where the laurels light up one after the other as you scroll */
   // Product cards: quick crossfade through several product images
   function initPicSlides() {
+    // The images only play when the visitor is paying attention to that card:
+    // desktop → while hovering it; touch → the card centred on screen, once scrolling stops.
+    // One card at a time, one loop, then back to the cover. Scrolling pauses it.
     const pics = Array.from(document.querySelectorAll(".pic--slides[data-slides]"));
     if (!pics.length || document.documentElement.classList.contains("is-lite") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const STEP = 1900;
-    pics.forEach((pic, n) => {
-      const first = pic.querySelector("img");
+    const STEP = 1700, FIRST = 450, IDLE = 650;
+    const hover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const cards = pics.map((pic) => {
       const srcs = pic.dataset.slides.split(",").filter(Boolean);
-      let built = false, idx = 0, timer = null, slides = [], dots = [];
-      const build = () => {
-        built = true;
-        slides = srcs.map((src) => {
+      const c = { pic, srcs, built: false, idx: 0, timer: null, slides: [], dots: [], left: 0 };
+      c.build = () => {
+        if (c.built) return; c.built = true;
+        c.slides = srcs.map((src) => {
           const im = new Image();
           im.className = "pic__slide"; im.alt = ""; im.decoding = "async"; im.src = src;
           im.setAttribute("aria-hidden", "true"); im.style.objectPosition = "50% 50%";
           pic.appendChild(im); return im;
         });
         const bar = document.createElement("span"); bar.className = "pic__dots"; bar.setAttribute("aria-hidden", "true");
-        for (let k = 0; k <= srcs.length; k++) { const d = document.createElement("i"); if (!k) d.className = "is-on"; bar.appendChild(d); dots.push(d); }
+        for (let k = 0; k <= srcs.length; k++) { const d = document.createElement("i"); if (!k) d.className = "is-on"; bar.appendChild(d); c.dots.push(d); }
         pic.appendChild(bar);
       };
-      const show = (k) => {
-        idx = k;
+      c.show = (k) => {
+        c.idx = k;
         pic.classList.toggle("is-moved", k > 0);
-        slides.forEach((im, j) => im.classList.toggle("is-on", j === k - 1));
-        dots.forEach((d, j) => d.classList.toggle("is-on", j === k));
+        c.slides.forEach((im, j) => im.classList.toggle("is-on", j === k - 1));
+        c.dots.forEach((d, j) => d.classList.toggle("is-on", j === k));
       };
-      const next = () => {
-        const k = (idx + 1) % (srcs.length + 1);
-        const im = slides[k - 1];
-        if (im && !im.complete) { im.addEventListener("load", next, { once: true }); return; }
-        show(k);
+      c.tick = () => {
+        const k = (c.idx + 1) % (srcs.length + 1);
+        const im = c.slides[k - 1];
+        if (im && !im.complete) { c.timer = setTimeout(c.tick, 200); return; }
+        c.show(k); c.left--;
+        if (c.left > 0) c.timer = setTimeout(c.tick, k === 0 ? STEP * 1.6 : STEP); else c.timer = null;
       };
-      const start = () => { if (!timer) timer = setTimeout(function tick() { next(); timer = setTimeout(tick, STEP); }, STEP * 0.6 + n * 450); };
-      const stop = () => { clearTimeout(timer); timer = null; };
-      if (!("IntersectionObserver" in window)) { build(); start(); return; }
-      new IntersectionObserver((es) => es.forEach((e) => {
-        if (e.isIntersecting) { if (!built) build(); start(); } else stop();
-      }), { rootMargin: "200px 0px" }).observe(pic);
-      first && (first.style.transformOrigin = "center");
+      c.play = () => { c.build(); if (c.timer) return; c.left = srcs.length + 1 - c.idx; c.timer = setTimeout(c.tick, FIRST); };
+      c.pause = () => { clearTimeout(c.timer); c.timer = null; };
+      c.reset = () => { c.pause(); if (c.idx) c.show(0); };
+      return c;
     });
+
+    if (hover) {
+      cards.forEach((c) => {
+        const entry = c.pic.closest(".entry") || c.pic;
+        entry.addEventListener("mouseenter", () => { c.build(); c.play(); });
+        entry.addEventListener("mouseleave", () => c.reset());
+        // preload when it comes near, so the first hover is instant
+        if ("IntersectionObserver" in window) new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { c.build(); io.disconnect(); } }), { rootMargin: "300px 0px" }).observe(c.pic);
+      });
+      return;
+    }
+    // touch: play the card nearest the centre of the screen once the scroll settles
+    let idleT = 0, active = null;
+    const pick = () => {
+      const mid = window.innerHeight / 2;
+      let best = null, bd = Infinity;
+      cards.forEach((c) => {
+        const r = c.pic.getBoundingClientRect();
+        if (r.bottom < window.innerHeight * 0.2 || r.top > window.innerHeight * 0.8) return;
+        const d = Math.abs(r.top + r.height / 2 - mid);
+        if (d < bd) { bd = d; best = c; }
+      });
+      return best;
+    };
+    const settle = () => {
+      const c = pick();
+      if (c !== active) { if (active) active.reset(); active = c; }
+      if (c) c.play();
+    };
+    window.addEventListener("scroll", () => {
+      if (active) active.pause();
+      clearTimeout(idleT); idleT = setTimeout(settle, IDLE);
+      cards.forEach((c) => { if (!c.built) { const r = c.pic.getBoundingClientRect(); if (r.top < window.innerHeight * 1.5 && r.bottom > -200) c.build(); } });
+    }, { passive: true });
   }
 
   // Mobile: each project card enters in reading order (line, number, title, button, image, text)
