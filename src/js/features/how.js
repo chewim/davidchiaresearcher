@@ -1,4 +1,5 @@
 /** Home "How I work": four phases narrated while the panel is pinned. */
+import { onScroll } from "../core.js";
 
 /* ---------------------------------------------------------------------
  * "How I work": a sticky panel that narrates the 3 phases as you scroll.
@@ -165,9 +166,7 @@ export function initHow() {
     if (bar) bar.style.transform = `scaleX(${prog})`;
     draw();
   }
-  let tick = false;
-  const onScroll = () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; update(); }); } };
-  if (!reduce) window.addEventListener("scroll", onScroll, { passive: true });
+  if (!reduce) onScroll(update, sec);
   window.addEventListener("resize", () => { phase = -1; update(); resize(); });
   resize(); update();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);

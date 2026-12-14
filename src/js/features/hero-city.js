@@ -1,5 +1,5 @@
 /** Home hero: the isometric "city" drawn on canvas, pinned under "How I work". */
-import { page } from "../core.js";
+import { page, onScroll } from "../core.js";
 
 /* ---------------------------------------------------------------------
  * Hero mesh — "research becomes product".
@@ -257,11 +257,11 @@ export function initHeroCity() {
   // when it is taller than the screen, and stop drawing while it is fully covered
   const setPin = () => document.documentElement.style.setProperty("--hero-pin", Math.min(0, window.innerHeight - hero.offsetHeight) + "px");
   setPin(); window.addEventListener("resize", setPin);
-  window.addEventListener("scroll", () => {
+  onScroll(() => {
     scrollingUntil = performance.now() + 180;
     const cov = !!howEl && howEl.getBoundingClientRect().top <= 0;
     if (cov !== heroCovered) { heroCovered = cov; hero.classList.toggle("is-covered", cov); }   // hidden = not painted
-  }, { passive: true });
+  }, hero.closest(".stage") || hero);
   function frame(now) {
     if (!running) return;
     raf = requestAnimationFrame(frame);

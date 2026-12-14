@@ -1,5 +1,5 @@
 /** Images and video: media frames, lazy autoplay, product galleries and card slideshows. */
-import { lang } from "../core.js";
+import { lang, onScroll } from "../core.js";
 
 /* ---------------------------------------------------------------------
  * Media frames: wraps every case figure and card image in one fixed 16:9
@@ -140,8 +140,12 @@ export function initPicSlides() {
   if (hover) {
     cards.forEach((c) => {
       const entry = c.pic.closest(".entry") || c.pic;
-      entry.addEventListener("mouseenter", () => { c.build(); c.play(); });
-      entry.addEventListener("mouseleave", () => c.reset());
+      // start on a real pointer movement over the card, not when the page scrolls under a still cursor
+      entry.addEventListener("pointermove", (e) => {
+        if (c.played || !(e.movementX || e.movementY) || document.documentElement.classList.contains("lenis-scrolling")) return;
+        c.played = true; c.play();
+      });
+      entry.addEventListener("pointerleave", () => { c.played = false; c.reset(); });
       // preload when it comes near, so the first hover is instant
       if ("IntersectionObserver" in window) new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { c.build(); io.disconnect(); } }), { rootMargin: "300px 0px" }).observe(c.pic);
     });
@@ -169,11 +173,11 @@ export function initPicSlides() {
     if (c !== active) { if (active) active.reset(); active = c; }
     if (c) c.play();
   };
-  window.addEventListener("scroll", () => {
+  onScroll(() => {
     if (active) active.pause();
     clearTimeout(idleT); idleT = setTimeout(settle, IDLE);
     cards.forEach((c) => { if (!c.built) { const r = c.pic.getBoundingClientRect(); if (r.top < window.innerHeight * 1.5 && r.bottom > -200) c.build(); } });
-  }, { passive: true });
+  }, pics[0].closest("section") || pics[0]);
 }
 
 // Mobile: each project card enters in reading order (line, number, title, button, image, text)

@@ -29,3 +29,26 @@ export function detectLiteMode() {
   const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) document.documentElement.classList.add("is-lite");
 }
+
+/* ---------------------------------------------------------------------
+ * One scroll loop for the whole site.
+ * A single passive listener schedules one animation frame; every feature
+ * that reacts to the scroll registers here instead of adding its own
+ * listener. With `near`, the callback only runs while that element is on
+ * screen or close to it (and once more when it leaves, to settle its final
+ * state), so off-screen sections cost nothing while you scroll elsewhere.
+ * ------------------------------------------------------------------- */
+const scrollSubs = new Set();
+let frameQueued = false;
+const runFrame = () => { frameQueued = false; scrollSubs.forEach((fn) => fn()); };
+const queueFrame = () => { if (!frameQueued) { frameQueued = true; requestAnimationFrame(runFrame); } };
+window.addEventListener("scroll", queueFrame, { passive: true });
+window.addEventListener("resize", queueFrame);
+
+export function onScroll(fn, near) {
+  if (!near || !("IntersectionObserver" in window)) { scrollSubs.add(fn); fn(); return; }
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) scrollSubs.add(fn); else scrollSubs.delete(fn);
+    fn();
+  }, { rootMargin: "25% 0px" }).observe(near);
+}

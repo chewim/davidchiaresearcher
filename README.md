@@ -48,6 +48,7 @@ tools/build.mjs            the build (esbuild + Nunjucks)
 - **Content** of the home lives in `src/data/home.json`; add a project by adding an item, not markup.
 - **Type**: only the 7 roles (`--fs-hero`, `display`, `title`, `lead`, `body`, `small`, `label`) and weights 300 · 400 · 500.
 - **Assets** get a content hash in their URL at build time — never version files by hand.
+- **Scroll**: features react to the scroll through `onScroll(fn, nearElement)` in `src/js/core.js` (one listener, one frame, only while the element is near the screen). Do not add scroll listeners of your own.
 - **Motion** is progressive: everything works without JavaScript and with reduced motion.
 - **Images**: WebP/JPEG sized for their display size, `loading="lazy"` and `decoding="async"` below the fold.
 

@@ -1,5 +1,5 @@
 /** Scroll-driven behaviour: smooth wheel scrolling, image wall, recognition pause, header state, scrollspy. */
-import { page, prefersReducedMotion } from "../core.js";
+import { page, prefersReducedMotion, onScroll } from "../core.js";
 
 // Offline / slow-network support: cache the site after the first visit
 
@@ -51,9 +51,7 @@ export function initParallaxWall() {
     });
     return;
   }
-  let ticking = false, visible = false;
   const update = () => {
-    ticking = false;
     const r = wall.getBoundingClientRect();
     const vh = window.innerHeight;
     const p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
@@ -63,17 +61,7 @@ export function initParallaxWall() {
       c.style.transform = `translate3d(0, ${((p - 0.5) * LAG * s * 2).toFixed(1)}px, 0)`;
     });
   };
-  const onScroll = () => {
-    if (!visible || ticking) return;
-    ticking = true;
-    requestAnimationFrame(update);
-  };
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) update(); }, { rootMargin: "200px 0px" }).observe(wall);
-  } else { visible = true; }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  update();
+  onScroll(update, wall);
 }
 
 /* Touch screens have no hover: the gallery shot nearest the centre shows its real colour */
@@ -82,16 +70,14 @@ export function initWallTouch() {
   const wall = document.querySelector(".parallax-wall");
   if (!wall || !window.matchMedia("(hover: none)").matches) return;
   const imgs = Array.from(wall.querySelectorAll(".parallax-wall__col img"));
-  let on = null, tick = false, visible = false;
+  let on = null;
   function update() {
-    tick = false;
     const cx = innerWidth / 2, cy = innerHeight / 2;
     let best = null, bd = Infinity;
     imgs.forEach((im) => { const r = im.getBoundingClientRect(); const d = Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy); if (d < bd) { bd = d; best = im; } });
     if (best !== on) { on && on.classList.remove("is-lit"); best && best.classList.add("is-lit"); on = best; }
   }
-  if ("IntersectionObserver" in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; if (visible) update(); }).observe(wall);
-  window.addEventListener("scroll", () => { if (visible && !tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+  onScroll(update, wall);
 }
 
 /* ---------------------------------------------------------------------
@@ -107,9 +93,7 @@ export function initAwards() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { items.forEach((it) => it.classList.add("is-lit")); return; }
   const inner = sec.querySelector(".awards__inner");
   const HOLD = 0.12;   // share of the pinned scroll spent still, at the start and at the end
-  let tick = false;
   const update = () => {
-    tick = false;
     if (getComputedStyle(inner).position === "sticky") {
       const r = sec.getBoundingClientRect();
       const span = Math.max(1, r.height - inner.offsetHeight);
@@ -122,8 +106,7 @@ export function initAwards() {
       items.forEach((it, k) => { const b = it.getBoundingClientRect(); it.classList.toggle("is-lit", b.top + b.height / 2 < innerHeight * (k === 0 ? 0.82 : 0.48)); });
     }
   };
-  window.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
-  window.addEventListener("resize", update); update();
+  onScroll(update, sec);
 }
 
 /* ---------------------------------------------------------------------
@@ -142,21 +125,7 @@ export function initHeaderScrollState() {
   window.addEventListener("resize", setHdr, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHdr);
 
-  let ticking = false;
-  function update() {
-    header.classList.toggle("is-scrolled", window.scrollY > 8);
-    ticking = false;
-  }
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(update);
-    },
-    { passive: true }
-  );
-  update();
+  onScroll(() => header.classList.toggle("is-scrolled", window.scrollY > 8));
 }
 
 /* ---------------------------------------------------------------------

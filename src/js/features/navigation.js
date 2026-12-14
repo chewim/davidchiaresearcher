@@ -1,5 +1,5 @@
 /** Navigation helpers: back link, floating actions (book a call / back to top), copy-to-clipboard. */
-import { page, lang, prefersReducedMotion, strings } from "../core.js";
+import { page, lang, prefersReducedMotion, strings, onScroll } from "../core.js";
 
 /* Inner pages: a "back" link at the top. Goes back in history when the visitor came from this site,
    otherwise to the matching section of the home. */
@@ -53,17 +53,7 @@ export function initFloatingActions() {
   document.body.appendChild(wrap);
   document.body.appendChild(cta);
 
-  let ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      backToTop.classList.toggle("is-visible", window.scrollY > 500);
-      ticking = false;
-    });
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  onScroll(() => backToTop.classList.toggle("is-visible", window.scrollY > 500));
 
   // Hide the CTA while a contact block is already on screen (avoid redundancy)
   const contactBlocks = document.querySelectorAll("#contacto, .case-cta, #site-footer");
@@ -107,17 +97,13 @@ export function initFloatingActions() {
   const how = document.querySelector(".how__track");
   if (how) {
     const mq = window.matchMedia("(max-width: 720px)");
-    let tick = false;
     const check = () => {
-      tick = false;
       const r = how.getBoundingClientRect();
       const inPanel = mq.matches && r.top <= 0 && r.bottom >= innerHeight;
       cta.classList.toggle("is-hidden-how", inPanel);
       wrap.classList.toggle("is-hidden-how", inPanel);
     };
-    window.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(check); } }, { passive: true });
-    window.addEventListener("resize", check);
-    check();
+    onScroll(check, how);
   }
 }
 
