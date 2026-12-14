@@ -5,7 +5,7 @@
 
 /* Cabecera: el nombre gana volumen (peso, no tamaño) y el estado queda como etiqueta (Label · 400, gris) */
 .brand__t b { font-size: var(--fs-body); font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; color: var(--c-text); }  /* marca: única excepción de peso (600) */
-body .logo .brand__st, body .logo .brand__st span { font-weight: 400; color: rgba(242, 240, 232, 0.55); }
+body .logo .brand__st, body .logo .brand__st span { font-weight: 400; color: var(--c-muted); }
 body .logo .brand__st { margin-top: 4px; }
 
 /* Scroll suave (Lenis, solo escritorio) */

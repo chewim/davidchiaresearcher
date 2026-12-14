@@ -56,7 +56,7 @@ body .nav__link--about:hover .nav__avatar { transform: scale(1.1); box-shadow: 0
    las piezas fijas pasan a un fondo casi opaco, que se ve igual sobre el tono oscuro de la web */
 @media (hover: none) and (pointer: coarse) {
   *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-  body #site-header, body #site-header.is-scrolled { background: rgba(21, 19, 15, 0.96); }
+  #site-header::before { -webkit-backdrop-filter: blur(10px) !important; backdrop-filter: blur(10px) !important; }   /* la barra sí: es una sola capa */
   .fab { background: rgba(24, 22, 17, 0.97); }
   .glass-card { background: rgba(26, 24, 19, 0.92); }
 }
