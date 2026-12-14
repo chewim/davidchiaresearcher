@@ -873,8 +873,12 @@
       let best = null, bd = Infinity;
       cards.forEach((c) => {
         const r = c.pic.getBoundingClientRect();
-        if (r.bottom < window.innerHeight * 0.2 || r.top > window.innerHeight * 0.8) return;
-        const d = Math.abs(r.top + r.height / 2 - mid);
+        // stacked cards: ignore the part hidden under the next card
+        const nx = c.pic.closest(".entry")?.nextElementSibling;
+        const bot = nx ? Math.min(r.bottom, nx.getBoundingClientRect().top) : r.bottom;
+        if (bot - r.top < r.height * 0.6) return;
+        if (bot < window.innerHeight * 0.2 || r.top > window.innerHeight * 0.8) return;
+        const d = Math.abs(r.top + (bot - r.top) / 2 - mid);
         if (d < bd) { bd = d; best = c; }
       });
       return best;
@@ -1060,7 +1064,7 @@
     if (!wall) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cols = Array.from(wall.querySelectorAll(".parallax-wall__col"));
-    const RANGE = 420;
+    const RANGE = 420, LAG = 210;
     // Touch screens: scroll runs on its own thread and a JS-driven parallax lags behind it
     // (that's the judder). Keep the staggered columns, but fixed.
     if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
@@ -1078,7 +1082,8 @@
       const p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
       cols.forEach((c) => {
         const s = parseFloat(c.dataset.speed || "1");
-        c.style.transform = `translate3d(0, ${((0.5 - p) * RANGE * s * 2).toFixed(1)}px, 0)`;
+        // the columns lag behind the scroll (≈0.75–0.9×), so the wall adds weight instead of rushing past
+        c.style.transform = `translate3d(0, ${((p - 0.5) * LAG * s * 2).toFixed(1)}px, 0)`;
       });
     };
     const onScroll = () => {
