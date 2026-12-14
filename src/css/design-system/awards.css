@@ -15,6 +15,14 @@
 .awards { background: var(--c-bg); padding-block: clamp(96px, 15vh, 168px); }
 .awards__inner { display: flex; flex-direction: column; align-items: center; gap: clamp(28px, 5vh, 48px); text-align: center; }
 .awards__title { font-size: var(--fs-title); }
+/* La malla isométrica del hero y de Cómo trabajo continúa aquí, muy tenue y fundida en los bordes (fondo fijo, sin JS) */
+.awards__inner { position: relative; isolation: isolate; }
+.awards__inner::before {
+  content: ""; position: absolute; inset: -12svh -10vw; z-index: -1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36'%3E%3Cpath d='M0 18 36 0l36 18-36 18z' fill='none' stroke='%23f2f0e8' stroke-opacity='.07'/%3E%3C/svg%3E") center / 72px 36px;
+  -webkit-mask-image: radial-gradient(ellipse 55% 55% at 50% 52%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 55% 55% at 50% 52%, #000 25%, transparent 75%);
+}
 .awards__list { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; align-items: stretch; gap: clamp(32px, 6vw, 96px); width: 100%; max-width: 980px; }
 
 /* Premio: los laureles abrazan el texto */
