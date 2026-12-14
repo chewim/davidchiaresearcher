@@ -94,24 +94,31 @@ export function initWallTouch() {
   window.addEventListener("scroll", () => { if (visible && !tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
 }
 
+/* ---------------------------------------------------------------------
+ * Recognition: vertical 3D carousel driven by the scroll. While the panel
+ * is pinned, writes the progress (--p, 0 … n-1) on the section; CSS turns it
+ * into the rotation. The award in front gets .is-lit. Without the pin
+ * (reduced motion, short screens) each award lights up as it comes into view.
+ * ------------------------------------------------------------------- */
 export function initAwards() {
-  const items = Array.from(document.querySelectorAll(".awards .laur"));
+  const sec = document.querySelector(".awards");
+  const items = sec ? Array.from(sec.querySelectorAll(".laur")) : [];
   if (!items.length) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { items.forEach((it) => it.classList.add("is-lit")); return; }
-  const sec = document.querySelector(".awards");
   const inner = sec.querySelector(".awards__inner");
-  const marks = [0.22, 0.62]; // share of the pause at which each laurel lights
+  const HOLD = 0.12;   // share of the pinned scroll spent still, at the start and at the end
   let tick = false;
   const update = () => {
     tick = false;
-    const pinned = getComputedStyle(inner).position === "sticky";
-    if (pinned) {
+    if (getComputedStyle(inner).position === "sticky") {
       const r = sec.getBoundingClientRect();
-      const top = parseFloat(getComputedStyle(inner).top) || 0;
       const span = Math.max(1, r.height - inner.offsetHeight);
-      const p = (top - r.top) / span;
-      items.forEach((it, k) => it.classList.toggle("is-lit", p >= marks[k % marks.length]));
+      const t = ((parseFloat(getComputedStyle(inner).top) || 0) - r.top) / span;
+      const p = Math.min(1, Math.max(0, (t - HOLD) / (1 - 2 * HOLD))) * (items.length - 1);
+      sec.style.setProperty("--p", p.toFixed(3));
+      items.forEach((it, k) => it.classList.toggle("is-lit", Math.round(p) === k));
     } else {
+      sec.style.removeProperty("--p");
       items.forEach((it, k) => { const b = it.getBoundingClientRect(); it.classList.toggle("is-lit", b.top + b.height / 2 < innerHeight * (k === 0 ? 0.82 : 0.48)); });
     }
   };

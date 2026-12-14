@@ -58,12 +58,12 @@
 
 {{ ui.split('investigaciones', t.research) }}
 
-    <section class="section awards" aria-labelledby="recognition-title">
+    <section class="section awards" aria-labelledby="recognition-title" style="--n: {{ t.awards['items']|length }}">
       <div class="container awards__inner">
         <h2 class="t-title awards__title" id="recognition-title">{{ t.awards.title }}</h2>
         <ol class="awards__list">
           {%- for a in t.awards['items'] %}
-          <li class="laur">
+          <li class="laur" style="--i: {{ loop.index0 }}">
             <img class="laur__leaf" src="assets/laurel.svg?v=2" alt="" aria-hidden="true" decoding="async" />
             <div class="laur__body">
               <span class="laur__year">{{ a.year }}</span>
