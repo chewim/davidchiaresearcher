@@ -15,7 +15,7 @@ body[data-page="home"] .site-footer__inner { max-width: none; padding-inline: va
 
 /* Indicador de scroll de "Cómo trabajo": una línea corta con contador */
 .how__scroll { position: absolute; left: var(--edge); display: inline-flex; align-items: center; }
-.how__scroll .t-label { color: var(--c-faint); }
+.how__scroll .t-label { color: var(--c-muted); }   /* AA 4.5:1, también sobre el fondo dorado */
 .how__count b { font-weight: 400; color: var(--c-accent); }
 .how__rail { position: relative; overflow: hidden; }
 .how__rail i { position: absolute; inset: 0; background: var(--c-accent); transform-origin: left; transform: scaleX(0); }
