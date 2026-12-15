@@ -1,10 +1,12 @@
 /* ==========================================================================
    Floating actions (contact CTA + back to top)
    ========================================================================== */
+/* volver arriba: siempre en la esquina inferior derecha, a la altura de la cápsula de agendar (centrada),
+   fuera del recorrido de los botones de la página */
 .floating-actions {
   position: fixed;
   right: var(--space-3);
-  bottom: var(--space-3);
+  bottom: calc(25px + env(safe-area-inset-bottom, 0px));
   z-index: 150;
   display: flex;
   flex-direction: column;
@@ -13,6 +15,16 @@
   opacity: 1;
   pointer-events: auto;
   transition: opacity 0.15s ease;
+}
+
+/* móvil: la cápsula se centra en el ancho que deja libre la flecha (se desplaza cuando aparece), así nunca se pisan;
+   en la cápsula doble (Sobre mí), «Ver CV» queda solo con su icono */
+@media (max-width: 600px) {
+  .fab { transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.3, 0.9, 0.3, 1), left 0.35s cubic-bezier(0.3, 0.9, 0.3, 1); }
+  body:has(.back-to-top.is-visible) .fab { left: calc(50% - 30px); }
+}
+@media (max-width: 420px) {
+  .fab__cv .fab__lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
 body.nav-open .floating-actions,
