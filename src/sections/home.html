@@ -48,7 +48,14 @@
               <canvas class="how__canvas"></canvas>
             </div>
           </div>
-          <div class="how__scroll"><span class="how__rail" aria-hidden="true"><i></i></span><button class="how__next" type="button" data-next="{{ t.how.next }}" data-end="{{ t.how.end }}" aria-label="{{ t.how.next }}: {{ t.how.steps[1].t }}">{{ ui.arrow() }}</button></div>
+          <nav class="how__scroll" aria-label="{{ t.how.eyebrow }}">
+            <ol class="how__nav">
+            {%- for s in t.how.steps %}
+              <li><button class="how__seg{{ ' is-active' if loop.first }}" type="button" data-k="{{ loop.index0 }}"{{ ' aria-current="step"' if loop.first }}><i aria-hidden="true"><b></b></i><span>{{ loop.index|pad2 }} {{ s.t }}</span></button></li>
+            {%- endfor %}
+            </ol>
+            <button class="how__next" type="button" data-next="{{ t.how.next }}" data-end="{{ t.how.end }}" aria-label="{{ t.how.next }}: {{ t.how.steps[1].t }}">{{ ui.arrow() }}</button>
+          </nav>
         </div>
       </div>
     </section>
