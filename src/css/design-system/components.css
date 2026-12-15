@@ -2,6 +2,12 @@
 /* eyebrow: punto + etiqueta */
 .eyebrow { font-family: var(--font-label); font-weight: var(--fw-label); font-size: var(--fs-label); letter-spacing: 0.08em; }
 
+/* línea por tramos: un tramo (i) por paso, que se llena en dorado de izquierda a derecha.
+   --f (0–1) marca el llenado; la usan el pase de fotos (por tiempo) y Cómo trabajo (por scroll). */
+.seg-line { display: flex; gap: 6px; }
+.seg-line i { position: relative; display: block; flex: 1; height: 3px; border-radius: 2px; background: rgba(242, 240, 232, 0.36); overflow: hidden; }   /* pendiente ≥ 3:1 */
+.seg-line i::after { content: ""; position: absolute; inset: 0; background: var(--c-accent); transform-origin: left; transform: scaleX(var(--f, 0)); }
+
 /* botones: una forma (píldora), tres pesos */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);

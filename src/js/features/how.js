@@ -12,11 +12,9 @@ export function initHow() {
   if (!sec) return;
   const track = sec.querySelector(".how__track");
   const steps = Array.from(sec.querySelectorAll(".how__step"));
-  const caps = Array.from(sec.querySelectorAll(".how__cap > span"));
-  const bar = sec.querySelector(".how__rail i");
+  const segs = Array.from(sec.querySelectorAll(".how__idx button"));
   // background lightening: native scroll-timeline in CSS; this is only the fallback
   const veil = !(window.CSS && CSS.supports("animation-timeline: view()")) && sec.querySelector(".how__sticky");
-  const count = sec.querySelector(".how__count b");
   const canvas = sec.querySelector(".how__canvas");
   const ctx = canvas && canvas.getContext("2d");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -165,14 +163,21 @@ export function initHow() {
       phase = ph;
       steps.forEach((s, k) => { s.classList.toggle("is-active", k === ph); s.classList.toggle("is-done", k < ph); });
       if (isStatic()) steps.forEach((s) => s.classList.add("is-active"));
-      caps.forEach((c, k) => c.classList.toggle("is-on", k === ph));
-      if (count) count.textContent = "0" + (ph + 1);
+      segs.forEach((s, k) => { if (k === ph) s.setAttribute("aria-current", "step"); else s.removeAttribute("aria-current"); });
     }
-    if (bar) bar.style.transform = `scaleX(${prog})`;
+    segs.forEach((s, k) => s.style.setProperty("--f", c01(prog * 4 - k).toFixed(3)));
     if (veil) veil.style.setProperty("--how-p", prog.toFixed(3));
     draw();
   }
   if (!reduce) onScroll(update, sec);
+  // phase index (segments on stacked screens, closed phase titles on desktop): each takes you to the middle of its phase
+  const goTo = (k) => {
+    const top = track.getBoundingClientRect().top + window.scrollY, total = track.offsetHeight - window.innerHeight;
+    const y = top + total * (k + 0.5) / 4;
+    if (window.__lenis) window.__lenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
+  };
+  segs.forEach((s, k) => s.addEventListener("click", () => goTo(k)));
+  sec.querySelectorAll(".how__go").forEach((b, k) => b.addEventListener("click", () => { if (!isStatic() && k !== phase) goTo(k); }));
   window.addEventListener("resize", () => { phase = -1; update(); resize(); });
   resize(); update();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);

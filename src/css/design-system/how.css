@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Cómo trabajo — un panel fijo que narra las cuatro fases con el scroll.
+   Todo lo de la sección vive aquí (la relación con el hero, en hero-stage.css).
+   Orden: sección · fases · dibujo · velo · barra · estático · móvil.
+   ========================================================================== */
+
+/* ---------- Sección y cierre ---------- */
+main { --how-tail: clamp(56px, 10svh, 112px); }
+.how { position: relative; padding-bottom: var(--how-tail); background: var(--c-bg-alt); }
+.how__track { position: relative; height: 330svh; }
+.how__sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.how__grid { width: 100%; display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+/* el final de la sección se alarga en su oscuro y la siguiente arranca desde ese tono: sin línea de corte */
+.stage + .section { background: linear-gradient(var(--c-bg-alt), var(--c-bg) clamp(180px, 26svh, 280px)) no-repeat, var(--c-bg); }
+
+/* ---------- Fases: número + título; la activa abre entradilla y texto (en estático se ven las cuatro) ---------- */
+.how__text { position: relative; z-index: 2; grid-column: 1 / span 5; display: flex; flex-direction: column; gap: clamp(18px, 3vh, 32px); }
+.how__eyebrow { margin: 0; }
+.how__eyebrow::before { display: none; }   /* rótulo limpio, sin marca */
+.how__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(6px, 1.4vh, 16px); }
+.how__step { position: relative; display: grid; grid-template-columns: clamp(64px, 6.4vw, 104px) minmax(0, 1fr); column-gap: var(--sp-3); }
+.how__n, .how__t { grid-row: 1; align-self: baseline; transition: color 0.45s ease; }
+.how__go { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; text-align: left; cursor: pointer; }
+.how__step.is-active .how__go { cursor: default; }
+.how__go:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 4px; border-radius: 2px; }
+.how__step:not(.is-active) .how__go:hover { color: rgba(242, 240, 232, 0.6); }
+.how__n {
+  grid-column: 1; font-family: var(--font-sans); font-size: var(--fs-display); font-weight: 300; line-height: 1; letter-spacing: var(--ls-display);
+  color: rgba(220, 215, 200, 0.22);
+}
+.how__t { grid-column: 2; color: rgba(242, 240, 232, 0.2); }
+.how__body { grid-column: 2; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease-out); }
+.how__body > div { overflow: hidden; }
+.how__lead { margin-top: var(--sp-3); color: var(--c-text); max-width: 30ch; }
+.how__d { margin: var(--sp-2) 0 var(--sp-1); max-width: 46ch; }
+.how__d em, .how__lead em { font-style: normal; color: var(--c-text); }
+.how__step.is-done .how__t { color: rgba(242, 240, 232, 0.38); }
+.how__step.is-done .how__n { color: rgba(240, 210, 122, 0.45); }
+.how__step.is-active .how__t { color: var(--c-text); }
+.how__step.is-active .how__n { color: var(--c-accent); }
+.how__step.is-active .how__body { grid-template-rows: 1fr; }
+
+@keyframes how-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (min-width: 1025px), (min-width: 721px) and (orientation: landscape) {
+  /* panel fijo en escritorio: carrusel vertical de fases. Las cerradas quedan en una línea pequeña (número + nombre,
+     pulsables) por encima y por debajo; la activa va en clave editorial: número grande arriba, título y texto debajo.
+     El propio carrusel hace de índice. */
+  .how:not(.is-static) .how__idx { display: none; }
+  .how:not(.is-static) .how__step:not(.is-active) :is(.how__n, .how__t) { font-size: var(--fs-lead); letter-spacing: var(--ls-lead); }
+  .how:not(.is-static) .how__step.is-active { grid-template-columns: minmax(0, 1fr); animation: how-in 0.5s var(--ease-out) both; }
+  .how:not(.is-static) .how__step.is-active .how__n { font-size: min(12vw, 22svh, 200px); line-height: 0.86; margin: var(--sp-3) 0 var(--sp-4); }
+  .how:not(.is-static) .how__step.is-active .how__t { grid-column: 1; grid-row: 2; }
+  .how:not(.is-static) .how__step.is-active .how__body { grid-column: 1; grid-row: 3; }
+  /* el rótulo de la sección se ancla arriba del panel, a 64 px de la barra superior; las fases y el dibujo se centran
+     en el espacio que queda debajo (--how-head: barra + 64 px + rótulo + aire), así nunca lo pisan */
+  .how:not(.is-static) .how__sticky { --how-head: calc(var(--hdr-h, 64px) + 64px + 40px); padding: var(--how-head) 0 32px; }
+  .how:not(.is-static) .how__visual { height: min(calc(100svh - var(--how-head) - 32px), 720px); }
+  .how:not(.is-static) .how__text { position: static; }
+  .how:not(.is-static) .how__steps { position: relative; z-index: 2; }
+  .how:not(.is-static) .how__eyebrow { position: absolute; z-index: 2; top: calc(var(--hdr-h, 64px) + 64px); }
+}
+
+/* ---------- Dibujo ---------- */
+.how__visual { grid-column: 6 / -1; position: relative; height: min(78svh, 720px); }
+.how__canvas { width: 100%; height: 100%; display: block; }
+
+/* ---------- Velo dorado: el fondo se dora con el progreso real del scroll (0–100 %) ----------
+   La luz vive arriba y en el centro y se apaga antes del borde inferior, así el final vuelve a su oscuro.
+   Por encima del dibujo y por debajo del texto; solo cambia su opacidad. Lo mueve el navegador (scroll-timeline);
+   sin soporte, how.js escribe --how-p. */
+.how__sticky::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse 75% 58% at 68% 38%, rgba(240, 210, 122, 0.17), rgba(240, 210, 122, 0.07) 60%, transparent);
+  opacity: var(--how-p, 0);
+}
+@supports (animation-timeline: view()) {
+  .how__track { view-timeline: --how-track block; }
+  .how__sticky::before { animation: how-light linear both; animation-timeline: --how-track; animation-range: contain; }
+}
+@keyframes how-light { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Índice de fases (pantallas apiladas): la línea por tramos del DS (.seg-line), pequeña, encima del número ----------
+   Cada tramo se llena con su fase (how.js escribe --f) y lleva a ella al tocarlo; zona de toque de 24 px.
+   En escritorio no hace falta: las fases cerradas, en línea pequeña, ya son el índice. */
+.how__idx { position: relative; z-index: 3; width: clamp(140px, 12vw, 200px); margin-bottom: calc(-1 * var(--sp-2)); }
+.how__idx button { flex: 1; padding: 10px 0; border: 0; background: none; cursor: pointer; }
+.how__idx button:hover i { background: rgba(242, 240, 232, 0.5); }
+.how__idx button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; border-radius: 2px; }
+/* mientras el panel ocupa la pantalla, las cápsulas flotantes se apartan (navigation.js) */
+.fab.is-hidden-how { opacity: 0; transform: translate(-50%, 24px); pointer-events: none; }
+.floating-actions.is-hidden-how { opacity: 0; pointer-events: none; }
+
+/* ---------- Estático: movimiento reducido o pantalla baja (how.js); las cuatro fases abiertas ---------- */
+.how.is-static .how__track { height: auto; }
+.how.is-static .how__sticky { position: relative; height: auto; padding: 72px 0; }
+.how.is-static .how__sticky::before, .how.is-static .how__idx { display: none; }
+.how.is-static .how__body { grid-template-rows: 1fr; }
+.how.is-static .how__t { color: var(--c-text); }
+.how.is-static .how__n { color: var(--c-accent); }
+@media (max-height: 600px) { .how.is-static .how__visual { height: 70vh; } }
+
+/* ---------- Apilado: móvil (≤ 720px) y tablet en vertical (misma consulta que HOW_STACKED en core.js) ----------
+   Dibujo arriba, fase debajo; número y título en la misma línea y el texto a todo el ancho.
+   Solo la fase activa a la vista: las cuatro se apilan en la misma celda (mide lo que la más larga), así nada salta. */
+@media (max-width: 720px), (max-width: 1024px) and (orientation: portrait) {
+  .how__track { height: 360svh; }
+  .how__grid { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .how__visual { grid-column: 1; grid-row: 1; height: 24svh; }
+  .how__text { grid-column: 1; grid-row: 2; gap: 10px; }
+  .how__step { grid-template-columns: auto minmax(0, 1fr); }
+  .how__step > .how__body { grid-column: 1 / -1; }
+  .how__sticky::before { background: radial-gradient(ellipse 110% 62% at 50% 26%, rgba(240, 210, 122, 0.17), rgba(240, 210, 122, 0.07) 60%, transparent); }
+
+  /* panel fijo: composición centrada en vertical; --how-top es el aire bajo la barra superior
+     y --how-bot el margen inferior; el dibujo crece con lo que queda */
+  .how:not(.is-static) .how__sticky {
+    --how-top: clamp(20px, 4svh, 40px); --how-bot: 28px;
+    justify-content: center; padding-top: calc(var(--hdr-h, 58px) + var(--how-top)); padding-bottom: var(--how-bot);
+  }
+  .how:not(.is-static) .how__steps { display: grid; }
+  .how:not(.is-static) .how__step { grid-area: 1 / 1; align-content: start; }
+  .how:not(.is-static) .how__step .how__body { grid-template-rows: 1fr; }
+  .how:not(.is-static) .how__step:not(.is-active) { visibility: hidden; }
+  .how:not(.is-static) .how__step.is-active { animation: how-in 0.45s var(--ease-out) both; }
+  .how:not(.is-static) .how__text { margin-top: clamp(20px, 5svh, 48px); }
+  .how:not(.is-static) .how__visual { height: clamp(72px, calc(100svh - var(--hdr-h, 58px) - var(--how-top) - var(--how-bot) - var(--how-tx, 420px) - clamp(20px, 5svh, 48px) - 48px), 56svh); }
+  /* la malla no va enmarcada: se funde con el fondo */
+  .how:not(.is-static) .how__canvas {
+    position: absolute; left: calc(-1 * var(--edge, 20px)); right: calc(-1 * var(--edge, 20px)); width: auto;
+    top: calc(-1 * (var(--hdr-h, 58px) + 8px)); height: calc(100% + var(--hdr-h, 58px) + 8px + 22svh);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 52%, rgba(0, 0, 0, 0.4) 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 52%, rgba(0, 0, 0, 0.4) 72%, transparent 100%);
+    pointer-events: none;
+  }
+}
+@media (max-width: 360px), (max-width: 720px) and (max-height: 680px) {
+  .how__visual { height: 19svh; }
+  .how__lead { font-size: var(--fs-body); }
+}

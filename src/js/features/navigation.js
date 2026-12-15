@@ -1,5 +1,5 @@
 /** Navigation helpers: back link, floating actions (book a call / back to top), copy-to-clipboard. */
-import { page, lang, prefersReducedMotion, strings, onScroll } from "../core.js";
+import { page, lang, prefersReducedMotion, strings, onScroll, HOW_STACKED } from "../core.js";
 
 /* Inner pages: a "back" link at the top. Goes back in history when the visitor came from this site,
    otherwise to the matching section of the home. */
@@ -93,10 +93,10 @@ export function initFloatingActions() {
     ).observe(pano);
   }
 
-  // On phones the "How I work" panel fills the screen: keep the capsule and back-to-top out of its way
+  // When "How I work" is stacked (phones, portrait tablets) the panel fills the screen: keep the capsule and back-to-top out of its way
   const how = document.querySelector(".how__track");
   if (how) {
-    const mq = window.matchMedia("(max-width: 720px)");
+    const mq = window.matchMedia(HOW_STACKED);
     const check = () => {
       const r = how.getBoundingClientRect();
       // hidden while the panel fills the screen and until its end (the progress rail) has moved up out of their way

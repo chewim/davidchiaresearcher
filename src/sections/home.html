@@ -31,15 +31,17 @@
           <div class="container how__grid">
             <div class="how__text">
               <span class="eyebrow how__eyebrow" id="how-title">{{ t.how.eyebrow }}</span>
+              <div class="seg-line how__idx" role="group" aria-label="{{ t.how.phases }}">
+              {%- for s in t.how.steps %}<button type="button" data-k="{{ loop.index0 }}" aria-label="{{ loop.index|pad2 }} {{ s.t }}"{{ ' aria-current="step"' if loop.first }}><i></i></button>{% endfor %}
+              </div>
               <ol class="how__steps">
               {%- for s in t.how.steps %}
               <li class="how__step{{ ' is-active' if loop.first }}">
                 <span class="how__n" aria-hidden="true">{{ loop.index|pad2 }}</span>
-                <h3 class="t-display how__t">{{ s.t }}</h3>
+                <h3 class="t-display how__t"><button class="how__go" type="button" data-k="{{ loop.index0 }}">{{ s.t }}</button></h3>
                 <div class="how__body"><div>
                   <p class="t-lead how__lead">{{ s.lead }}</p>
                   <p class="t-small how__d">{{ s.d }}</p>
-                  <p class="how__tags">{% for tag in s.tags %}<span>{{ tag }}</span>{% endfor %}</p>
                 </div></div>
               </li>
               {%- endfor %}
@@ -47,10 +49,8 @@
             </div>
             <div class="how__visual" aria-hidden="true">
               <canvas class="how__canvas"></canvas>
-              <div class="how__cap">{% for s in t.how.steps %}<span{{ ' class="is-on"' if loop.first }}>{{ s.cap }}</span>{% endfor %}</div>
             </div>
           </div>
-          <div class="how__scroll" aria-hidden="true"><span class="t-label">{{ t.how.scroll }}</span><span class="how__rail"><i></i></span><span class="t-label how__count"><b>01</b> / {{ t.how.steps|length|pad2 }}</span></div>
         </div>
       </div>
     </section>

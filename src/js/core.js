@@ -7,6 +7,8 @@ export function labelFont(px) {
   if (!labelCss) { const cs = getComputedStyle(document.documentElement); labelCss = [cs.getPropertyValue("--fw-label").trim() || "300", cs.getPropertyValue("--font-label").trim() || "sans-serif"]; }
   return `${labelCss[0]} ${px}px ${labelCss[1]}`;
 }
+/** "How I work" stacks (drawing on top, phase below) on phones and portrait tablets — same query as how.css. */
+export const HOW_STACKED = "(max-width: 720px), (max-width: 1024px) and (orientation: portrait)";
 export const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export const strings =
