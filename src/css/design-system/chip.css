@@ -3,7 +3,7 @@
 .how__cap > span {
   display: inline-flex; align-items: center; gap: 14px; height: 36px; padding: 0 20px; border-radius: var(--r-pill);
   border: 1px solid rgba(240, 210, 122, 0.4); background: rgba(16, 14, 11, 0.72);
-  font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-label); line-height: 1; letter-spacing: 2px; text-transform: uppercase;
+  font-family: var(--font-label); font-weight: var(--fw-label); font-size: var(--fs-label); line-height: 1; letter-spacing: 2px; text-transform: uppercase;
   color: var(--c-accent); white-space: nowrap;
 }
 @media (max-width: 720px) { .how__cap > span { height: 30px; padding: 0 14px; font-size: var(--fs-label); gap: 10px; } }

@@ -8,9 +8,9 @@
 }
 
 .case-project__label {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: var(--fs-label);
-  font-weight: 500;
+  font-weight: var(--fw-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--cover-muted, var(--color-text-muted));
@@ -21,7 +21,7 @@
   max-width: 46ch;
   font-size: var(--fs-lead);
   line-height: 1.35;
-  letter-spacing: -0.015em;
+  letter-spacing: var(--ls-body);
   color: var(--cover-text, var(--color-text));
 }
 
@@ -48,7 +48,7 @@
   font-size: var(--fs-display);
   font-weight: 300;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: var(--ls-title);
   color: var(--cover-text, var(--color-text));
 }
 

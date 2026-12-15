@@ -1,6 +1,6 @@
 /* ---------- 4 · COMPONENTES ---------- */
 /* eyebrow: punto + etiqueta */
-.eyebrow { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.08em; }
+.eyebrow { font-family: var(--font-label); font-weight: var(--fw-label); font-size: var(--fs-label); letter-spacing: 0.08em; }
 
 /* botones: una forma (píldora), tres pesos */
 .btn {

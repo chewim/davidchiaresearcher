@@ -200,7 +200,7 @@ export function initReveal() {
 
   // Line-splitting measures real text width, so it must run after web fonts
   // are loaded — otherwise it locks in line breaks based on the fallback
-  // font's metrics (visible as an awkward wrap/gap once Inter swaps in).
+  // font's metrics (visible as an awkward wrap/gap once the web font swaps in).
   // Race against a short timeout so a slow or unsupported fonts API never
   // blocks the reveal system. A resolved fonts.ready promise doesn't
   // guarantee the browser has already repainted with the new font at that

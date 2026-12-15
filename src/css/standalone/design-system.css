@@ -14,7 +14,7 @@
 .ds-row__k { display: flex; flex-direction: column; gap: var(--sp-1); }
 .ds-grid-demo { position: relative; height: 140px; border-radius: var(--r-m); border: 1px dashed var(--c-glass-line); padding-inline: var(--edge); }
 .ds-grid-demo .grid-12 { height: 100%; }
-.ds-grid-demo span { background: rgba(240, 210, 122, 0.08); border-inline: 1px solid rgba(240, 210, 122, 0.25); display: grid; place-items: end center; padding-bottom: var(--sp-2); font-family: var(--font-mono); font-size: 11px; color: var(--c-faint); }
+.ds-grid-demo span { background: rgba(240, 210, 122, 0.08); border-inline: 1px solid rgba(240, 210, 122, 0.25); display: grid; place-items: end center; padding-bottom: var(--sp-2); font-family: var(--font-label); font-weight: var(--fw-label); font-size: 11px; color: var(--c-faint); }
 .ds-bars { display: flex; flex-direction: column; gap: var(--sp-2); }
 .ds-bar { display: grid; grid-template-columns: 80px 60px minmax(0, 1fr); align-items: center; gap: var(--sp-3); }
 .ds-bar i { display: block; height: 10px; background: var(--c-accent); border-radius: 2px; }

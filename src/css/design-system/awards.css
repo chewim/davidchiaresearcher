@@ -39,9 +39,9 @@
 }
 .laur__leaf--r { transform: translateY(4px) scale(0.97) scaleX(-1); }
 .laur__body { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 26ch; }
-.laur__year { margin-top: 4px; font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.16em; color: var(--c-faint); transition: color 1s ease; }
+.laur__year { margin-top: 4px; font-family: var(--font-label); font-weight: var(--fw-label); font-size: var(--fs-label); letter-spacing: 0.16em; color: var(--c-faint); transition: color 1s ease; }
 .laur__kind { font-size: var(--fs-label); color: var(--c-faint); transition: color 1s ease; }
-.laur__name { margin: 2px 0 0; font-size: var(--fs-lead); line-height: 1.15; font-weight: 400; letter-spacing: -0.02em; color: rgba(242, 240, 232, 0.4); transition: color 1s ease; text-wrap: balance; }
+.laur__name { margin: 2px 0 0; font-size: var(--fs-lead); line-height: 1.15; font-weight: 400; letter-spacing: var(--ls-lead); color: rgba(242, 240, 232, 0.4); transition: color 1s ease; text-wrap: balance; }
 .laur__sub { margin: 0; font-size: var(--fs-small); line-height: 1.4; color: rgba(220, 215, 200, 0.4); max-width: 30ch; transition: color 1s ease; text-wrap: balance; }
 
 /* Encendido */

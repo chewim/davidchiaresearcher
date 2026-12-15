@@ -49,9 +49,9 @@
 .shot figcaption b { font-weight: 500; color: var(--color-text); }
 .shot figcaption span:not(.shot__tag) { color: var(--color-text-muted); }
 .shot__tag {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: var(--fs-label);
-  font-weight: 500;
+  font-weight: var(--fw-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-accent);

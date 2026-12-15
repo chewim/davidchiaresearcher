@@ -1,7 +1,7 @@
 /* ---------- 7 · PÁGINAS INTERIORES: mismos roles tipográficos ---------- */
-body h1, body .page-intro__title { font-size: var(--fs-display); line-height: 1.02; font-weight: 300; letter-spacing: -0.04em; }
-body h2 { font-size: var(--fs-title); line-height: 1.08; font-weight: 300; letter-spacing: -0.035em; }
-body h2.t-display { font-size: var(--fs-display); line-height: 1; letter-spacing: -0.04em; }
+body h1, body .page-intro__title { font-size: var(--fs-display); line-height: 1.02; font-weight: 300; letter-spacing: var(--ls-display); }
+body h2 { font-size: var(--fs-title); line-height: 1.08; font-weight: 300; letter-spacing: var(--ls-title); }
+body h2.t-display { font-size: var(--fs-display); line-height: 1; letter-spacing: var(--ls-display); }
 /* el botón de copiar email es un botón de vidrio en toda la web */
 .copy-btn {
   display: inline-flex; align-items: center; gap: var(--sp-2); height: 32px; padding: 0 var(--sp-4); border-radius: var(--r-pill);
@@ -34,7 +34,7 @@ body[data-page="home"] .site-footer__inner { max-width: none; padding-inline: va
 @media (max-width: 960px) {
   body .nav { background: var(--c-bg); border-bottom: 1px solid var(--c-line); padding-inline: var(--edge); }
   body .nav__link {
-    font-family: var(--font-sans); font-size: var(--fs-title); font-weight: 300; letter-spacing: -0.03em; text-transform: none;
+    font-family: var(--font-sans); font-size: var(--fs-title); font-weight: 300; letter-spacing: var(--ls-title); text-transform: none;
     color: var(--c-text); padding: 14px 0; border-bottom: 1px solid var(--c-line);
   }
   body .nav__link.is-active, body .nav__link[aria-current="page"] { color: var(--c-accent); }
@@ -96,7 +96,7 @@ body .nav__link--about[aria-current="page"] .nav__avatar { box-shadow: 0 0 0 1.5
 /* About: badge de último rol en la tarjeta de The Wise Dreams */
 .fcard__badge {
   display: inline-flex; align-self: flex-start; align-items: center; gap: var(--sp-2); margin: 2px 0 4px; padding: 5px 10px; border-radius: var(--r-pill);
-  font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.04em; text-transform: uppercase;
+  font-family: var(--font-label); font-weight: var(--fw-label); font-size: var(--fs-label); letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--c-accent); background: rgba(240, 210, 122, 0.08); border: 1px solid rgba(240, 210, 122, 0.28);
 }
 .fcard__badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #2fa866; }
@@ -131,7 +131,7 @@ body .hero.hero--pano .hero__title { font-size: var(--fs-hero); line-height: 1; 
   background: rgba(16, 14, 11, 0.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
 .nda-veil span {   max-width: 32ch; }
-.nda-veil span { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.08em; text-transform: uppercase; color: rgba(242, 240, 232, 0.7); }
+.nda-veil span { font-family: var(--font-label); font-weight: var(--fw-label); font-size: var(--fs-label); letter-spacing: 0.08em; text-transform: uppercase; color: rgba(242, 240, 232, 0.7); }
 .hero__card--product .hero__card-img { object-position: 58% 50%; }
 /* Flecha de los botones dobles: icono SVG de trazo grueso (legible en móvil) */
 .btn-duo__i svg { width: 20px; height: 20px; display: block; }
@@ -155,8 +155,8 @@ body .hero.hero--pano .hero__title { font-size: var(--fs-hero); line-height: 1; 
 .how__step > .how__t, .how__step > .how__body { grid-column: 2; }
 .how__n {
   position: static; grid-column: 1; grid-row: 1; align-self: baseline;
-  font-family: var(--font-sans); font-size: var(--fs-display); font-weight: 300; line-height: 1; letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums; text-transform: none; color: rgba(220, 215, 200, 0.22); transition: color 0.45s ease;
+  font-family: var(--font-sans); font-size: var(--fs-display); font-weight: 300; line-height: 1; letter-spacing: var(--ls-display);
+  text-transform: none; color: rgba(220, 215, 200, 0.22); transition: color 0.45s ease;
 }
 .how__step > .how__t { grid-row: 1; align-self: baseline; }
 .how__step.is-done .how__n { color: rgba(240, 210, 122, 0.45); }
@@ -164,7 +164,7 @@ body .hero.hero--pano .hero__title { font-size: var(--fs-hero); line-height: 1; 
 .how__d em, .how__lead em { font-style: normal; color: var(--c-text); }
 .how__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--sp-3) 0 var(--sp-1); }
 .how__tags span {
-  font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-muted);
+  font-family: var(--font-label); font-weight: var(--fw-label); font-size: var(--fs-label); letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-muted);
   padding: 5px 10px; border-radius: var(--r-pill); border: 1px solid var(--c-glass-line); background: var(--c-glass);
 }
 .how.is-static .how__n { color: var(--c-accent); }

@@ -71,7 +71,7 @@
    del flujo) y la siguiente arranca desde ese mismo tono con un degradado fijo hasta su fondo. Sin línea de corte. */
 main { --how-tail: clamp(56px, 10svh, 112px); }
 .stage + .section { background: linear-gradient(var(--c-bg-alt), var(--c-bg) clamp(180px, 26svh, 280px)) no-repeat, var(--c-bg); }
-.how__cap { position: absolute; left: 50%; transform: translateX(-50%); font-family: var(--font-mono); font-size: var(--fs-label); white-space: nowrap; }
+.how__cap { position: absolute; left: 50%; transform: translateX(-50%); font-family: var(--font-label); font-weight: var(--fw-label); font-size: var(--fs-label); white-space: nowrap; }
 .how__cap > span { position: absolute; left: 50%; transform: translate(-50%, 6px); opacity: 0; transition: opacity 0.35s ease, transform 0.35s ease; }
 .how__cap > span.is-on { opacity: 1; transform: translate(-50%, 0); }
 .how__cap > span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c-accent); margin-right: var(--sp-2); vertical-align: 1px; }

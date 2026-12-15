@@ -23,7 +23,7 @@
 }
 
 .cv-item__period {
-  font-family: var(--font-mono);
+  font-family: var(--font-label); font-weight: var(--fw-label);
   font-size: var(--fs-label);
   color: var(--color-text-muted);
 }

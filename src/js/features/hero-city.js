@@ -1,5 +1,5 @@
 /** Home hero: the isometric "city" drawn on canvas, pinned under "How I work". */
-import { page, onScroll } from "../core.js";
+import { page, onScroll, labelFont } from "../core.js";
 
 /* ---------------------------------------------------------------------
  * Hero mesh — "research becomes product".
@@ -356,7 +356,7 @@ export function initHeroCity() {
         if (gone < 1 && k < 5) {   // only the first ones carry a number: the priority reads without clutter
           const [x, y] = P(a + 0.5, b + 0.5);
           ctx.fillStyle = `rgba(240, 210, 122, ${0.9 * f * (1 - gone) * lit})`;
-          ctx.font = `600 ${Math.round(TW * 0.21)}px "JetBrains Mono", monospace`;
+          ctx.font = labelFont(Math.round(TW * 0.21));
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
           ctx.fillText(String(k + 1), x, y + 1);
         }

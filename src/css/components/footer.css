@@ -28,7 +28,7 @@
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: var(--fs-body);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--ls-lead);
   text-decoration: none;
   color: var(--color-invert-text);
 }
@@ -47,7 +47,7 @@
 }
 
 .site-footer__bottom {
-  font-family: var(--font-mono);
+  font-family: var(--font-label); font-weight: var(--fw-label);
   font-size: var(--fs-label);
   letter-spacing: 0.02em;
   

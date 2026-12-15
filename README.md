@@ -46,7 +46,7 @@ tools/build.mjs            the build (esbuild + Nunjucks)
 ## Conventions
 
 - **Content** of the home lives in `src/data/home.json`; add a project by adding an item, not markup.
-- **Type**: only the 7 roles (`--fs-hero`, `display`, `title`, `lead`, `body`, `small`, `label`) and weights 300 · 400 · 500.
+- **Type**: one family, Mona Sans (`--font-sans`). Only the 7 roles (`--fs-hero`, `display`, `title`, `lead`, `body`, `small`, `label`) and weights 300 · 400 · 500. Labels use `--font-label` + `--fw-label` (300, uppercase, tracked); tracking comes from `--ls-display` / `--ls-title` / `--ls-lead` / `--ls-body`. `--font-mono` (system mono) is for real code only.
 - **Assets** get a content hash in their URL at build time — never version files by hand.
 - **Scroll**: features react to the scroll through `onScroll(fn, nearElement)` in `src/js/core.js` (one listener, one frame, only while the element is near the screen). Do not add scroll listeners of your own.
 - **Breakpoints**: layout switches at `720px` (mobile ≤ 720). The header has its own: full pill menu from `961px`, hamburger menu up to `960px` (the full menu needs that width in Spanish). Header rules use `max-width: 960px` / `min-width: 961px`, in CSS and in `chrome.js`.
@@ -56,4 +56,4 @@ tools/build.mjs            the build (esbuild + Nunjucks)
 ## Third-party
 
 - [Lenis](https://github.com/darkroomengineering/lenis) 1.3.30 (MIT) — smooth wheel scrolling on desktop, loaded on demand.
-- Inter and JetBrains Mono (SIL OFL), self-hosted.
+- Mona Sans (SIL OFL), self-hosted.

@@ -35,7 +35,7 @@
 ::selection { background: rgba(240, 210, 122, 0.3); color: #fff; }
 
 /* Typography: lighter weights, gradient on page titles */
-h1, h2 { font-weight: 500; letter-spacing: -0.025em; }
+h1, h2 { font-weight: 500; letter-spacing: var(--ls-lead); }
 h3 { font-weight: 500; }
 h1 { font-weight: 500; }
 h4 { color: var(--color-text-muted); }

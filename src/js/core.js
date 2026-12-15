@@ -1,6 +1,12 @@
 /** Shared page context, read once. */
 export const page = document.body.dataset.page;
 export const lang = document.documentElement.lang === "en" ? "en" : "es";
+/** Canvas text in the label role (same family and weight as the CSS labels): labelFont(14) → "300 14px Mona Sans, …". */
+let labelCss;
+export function labelFont(px) {
+  if (!labelCss) { const cs = getComputedStyle(document.documentElement); labelCss = [cs.getPropertyValue("--fw-label").trim() || "300", cs.getPropertyValue("--font-label").trim() || "sans-serif"]; }
+  return `${labelCss[0]} ${px}px ${labelCss[1]}`;
+}
 export const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export const strings =

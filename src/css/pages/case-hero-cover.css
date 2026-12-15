@@ -35,7 +35,7 @@
 .case-hero--cover h1 {
   color: var(--cover-text);
   font-weight: 500;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--ls-lead);
 }
 
 @supports (-webkit-background-clip: text) or (background-clip: text) {
@@ -90,9 +90,9 @@
 .case-cover__tags li {
   padding: 0.4rem 0.85rem;
   border-radius: 999px;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: var(--fs-label);
-  font-weight: 500;
+  font-weight: var(--fw-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #fff;

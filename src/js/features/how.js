@@ -1,5 +1,5 @@
 /** Home "How I work": four phases narrated while the panel is pinned. */
-import { onScroll } from "../core.js";
+import { onScroll, labelFont } from "../core.js";
 
 /* ---------------------------------------------------------------------
  * "How I work": a sticky panel that narrates the 3 phases as you scroll.
@@ -133,7 +133,7 @@ export function initHow() {
       if (fade > 0.05) {
         const [x, y] = iso(a + q / 2, b + q / 2);
         ctx.fillStyle = `rgba(240, 210, 122, ${0.95 * f * fade * weight})`;
-        ctx.font = `500 ${Math.round(TW * 0.5)}px "JetBrains Mono", monospace`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.font = labelFont(Math.round(TW * 0.5)); ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText(String(k + 1), x, y + TW * 0.03);
       }
     });
