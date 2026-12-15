@@ -218,7 +218,7 @@ body .hero.hero--pano .hero__title { font-size: var(--fs-hero); line-height: 1; 
 .pic-bar { display: flex; gap: 6px; }
 .pic-bar i { position: relative; flex: 1; height: 3px; border-radius: 2px; background: rgba(242, 240, 232, 0.36); overflow: hidden; }
 .pic-bar i::after { content: ""; position: absolute; inset: 0; background: var(--c-accent); transform-origin: left; transform: scaleX(0); }
-.pic-bar.is-playing i.is-done::after { transform: none; }
+.pic-bar i.is-done::after { transform: none; }
 .pic-bar.is-playing i.is-on::after { animation: pic-fill var(--dwell) linear both; }
 @keyframes pic-fill { to { transform: none; } }
 /* cards con pase: mismo encuadre 5:4 también en móvil (las imágenes ya vienen encuadradas) */
