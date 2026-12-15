@@ -114,16 +114,21 @@ main { --how-tail: clamp(56px, 10svh, 112px); }
   /* panel fijo: composición centrada en vertical; --how-top es el aire bajo la barra superior
      y --how-bot el margen inferior; el dibujo crece con lo que queda */
   .how:not(.is-static) .how__sticky {
-    --how-top: clamp(20px, 4svh, 40px); --how-bot: 28px;
-    justify-content: center; padding-top: calc(var(--hdr-h, 58px) + var(--how-top)); padding-bottom: var(--how-bot);
+    --how-top: clamp(20px, 4svh, 40px); --how-lab: 64px; --how-bot: 28px;
+    justify-content: center; padding-top: calc(var(--hdr-h, 58px) + var(--how-top) + var(--how-lab)); padding-bottom: var(--how-bot);
   }
+  /* rótulo y línea de fases arriba a la izquierda, bajo la barra superior: encabezan la sección (--how-lab es su sitio) */
+  .how:not(.is-static) .how__text { position: static; }
+  .how:not(.is-static) .how__steps { position: relative; z-index: 2; }
+  .how:not(.is-static) .how__eyebrow { position: absolute; z-index: 2; top: calc(var(--hdr-h, 58px) + var(--how-top)); }
+  .how:not(.is-static) .how__idx { position: absolute; z-index: 3; top: calc(var(--hdr-h, 58px) + var(--how-top) + 24px); margin: 0; }
   .how:not(.is-static) .how__steps { display: grid; }
   .how:not(.is-static) .how__step { grid-area: 1 / 1; align-content: start; }
   .how:not(.is-static) .how__step .how__body { grid-template-rows: 1fr; }
   .how:not(.is-static) .how__step:not(.is-active) { visibility: hidden; }
   .how:not(.is-static) .how__step.is-active { animation: how-in 0.45s var(--ease-out) both; }
   .how:not(.is-static) .how__text { margin-top: clamp(20px, 5svh, 48px); }
-  .how:not(.is-static) .how__visual { height: clamp(72px, calc(100svh - var(--hdr-h, 58px) - var(--how-top) - var(--how-bot) - var(--how-tx, 420px) - clamp(20px, 5svh, 48px) - 48px), 56svh); }
+  .how:not(.is-static) .how__visual { height: clamp(72px, calc(100svh - var(--hdr-h, 58px) - var(--how-top) - var(--how-lab) - var(--how-bot) - var(--how-tx, 420px) - clamp(20px, 5svh, 48px) - 48px), 56svh); }
   /* la malla no va enmarcada: se funde con el fondo */
   .how:not(.is-static) .how__canvas {
     position: absolute; left: calc(-1 * var(--edge, 20px)); right: calc(-1 * var(--edge, 20px)); width: auto;
