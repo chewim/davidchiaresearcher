@@ -101,7 +101,7 @@ export function initPicSlides() {
   // One card at a time, one loop, then back to the cover. Scrolling pauses it.
   const pics = Array.from(document.querySelectorAll(".pic--slides[data-slides]"));
   if (!pics.length || document.documentElement.classList.contains("is-lite") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const STEP = 1700, FIRST = 450, IDLE = 650;
+  const STEP = 1700, IDLE = 650;   // every photo, the cover included, stays STEP ms: its line fills in that time
   const hover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const cards = pics.map((pic) => {
     const srcs = pic.dataset.slides.split(",").filter(Boolean);
@@ -122,15 +122,16 @@ export function initPicSlides() {
       c.slides.forEach((im, j) => im.classList.toggle("is-on", j === k - 1));
       c.dots.forEach((d, j) => { d.classList.toggle("is-on", j === k); d.classList.toggle("is-done", j < k); });
     };
-    const playing = (on, k = c.idx) => { if (!bar) return; bar.classList.toggle("is-playing", on); if (on) bar.style.setProperty("--dwell", (k === 0 ? STEP * 1.6 : STEP) + "ms"); };
+    if (bar) bar.style.setProperty("--dwell", STEP + "ms");
+    const playing = (on) => bar && bar.classList.toggle("is-playing", on);
     c.tick = () => {
       const k = (c.idx + 1) % (srcs.length + 1);
       const im = c.slides[k - 1];
       if (im && !im.complete) { c.timer = setTimeout(c.tick, 200); return; }
       c.show(k); c.left--;
-      if (c.left > 0) { c.timer = setTimeout(c.tick, k === 0 ? STEP * 1.6 : STEP); playing(true, k); } else { c.timer = null; playing(false); }
+      if (c.left > 0) c.timer = setTimeout(c.tick, STEP); else { c.timer = null; playing(false); }
     };
-    c.play = () => { c.build(); if (c.timer) return; c.left = srcs.length + 1 - c.idx; c.timer = setTimeout(c.tick, FIRST); };
+    c.play = () => { c.build(); if (c.timer) return; c.left = srcs.length + 1 - c.idx; c.timer = setTimeout(c.tick, STEP); playing(true); };
     c.pause = () => { clearTimeout(c.timer); c.timer = null; playing(false); };
     c.reset = () => { c.pause(); if (c.idx) c.show(0); };
     return c;

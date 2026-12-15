@@ -212,14 +212,15 @@ body .hero.hero--pano .hero__title { font-size: var(--fs-hero); line-height: 1; 
 .pic--slides > img:first-child { transition: opacity .45s ease, transform .9s var(--ease-out); }
 .pic--slides.is-moved > img:first-child { opacity: 0; }
 /* Indicador del pase de fotos: una línea por tramos bajo la foto, mismo lenguaje que la barra de Cómo trabajo.
-   Tramos vistos en dorado; el actual se llena durante el tiempo que se muestra (--dwell, lo pone media.js). */
+   Cada tramo es una foto y su tiempo: mientras suena el pase, el tramo actual se llena en --dwell (lo pone media.js)
+   y los vistos quedan en dorado. En reposo, todos vacíos. */
 .entry__media { display: flex; flex-direction: column; gap: 12px; }
 .pic-bar { display: flex; gap: 6px; }
 .pic-bar i { position: relative; flex: 1; height: 3px; border-radius: 2px; background: rgba(242, 240, 232, 0.36); overflow: hidden; }
 .pic-bar i::after { content: ""; position: absolute; inset: 0; background: var(--c-accent); transform-origin: left; transform: scaleX(0); }
-.pic-bar i.is-done::after, .pic-bar i.is-on::after { transform: none; }
-.pic-bar.is-playing i.is-on::after { animation: pic-fill var(--dwell, 1.7s) linear both; }
-@keyframes pic-fill { from { transform: scaleX(0); } }
+.pic-bar.is-playing i.is-done::after { transform: none; }
+.pic-bar.is-playing i.is-on::after { animation: pic-fill var(--dwell) linear both; }
+@keyframes pic-fill { to { transform: none; } }
 /* cards con pase: mismo encuadre 5:4 también en móvil (las imágenes ya vienen encuadradas) */
 .pic.pic--slides { aspect-ratio: 5 / 4; }
 /* Móvil: entrada guiada de cada card (línea → número → título → botón → imagen → texto) */
