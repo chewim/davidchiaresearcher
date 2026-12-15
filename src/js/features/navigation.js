@@ -46,7 +46,7 @@ export function initFloatingActions() {
   cta.className = "fab no-print";
   const cvHref = lang === "es" ? "cv-es.html" : "cv.html";
   const onAbout = document.body.dataset.page === "about";
-  cta.innerHTML = (onAbout ? `<a class="fab__sec fab__cv" href="${cvHref}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M9.5 12.5h5M9.5 16h5"/></svg>${strings.cv}</a>` : "") +
+  cta.innerHTML = (onAbout ? `<a class="fab__sec fab__cv" href="${cvHref}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M9.5 12.5h5M9.5 16h5"/></svg><span class="fab__lbl">${strings.cv}</span></a>` : "") +
     `<a class="fab__main" href="https://calendly.com/dcbediciones/new-meeting?background_color=fafaf7&amp;text_color=111111&amp;primary_color=7a5f00" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${strings.book}</a>`;
 
   wrap.appendChild(backToTop);

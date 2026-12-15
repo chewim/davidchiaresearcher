@@ -186,7 +186,6 @@
 @media (max-width: 420px) { .fab a { padding: 0 14px; font-size: var(--fs-small); } .fab__sec img { margin-left: -8px; } }
 .rot { transition: none; }
 @media (max-width: 600px) {
-  .floating-actions { bottom: calc(var(--space-3) + 72px); }
   .fab { padding: 5px; gap: 4px; }
   .fab a { height: 44px; padding: 0 14px; font-size: var(--fs-small); gap: 7px; }
   .fab__sec img { width: 28px; height: 28px; margin-left: -8px; }
