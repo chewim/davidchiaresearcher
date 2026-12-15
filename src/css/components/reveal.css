@@ -28,7 +28,6 @@
    wrapped by js/enhance.js in .reveal-line-mask > .reveal-line-inner. */
 .reveal-title .reveal-line-mask {
   display: block;
-  
 }
 
 .reveal-title .reveal-line-inner {

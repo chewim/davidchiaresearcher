@@ -9,7 +9,7 @@ h1, h2, h3, h4 {
 
 h1 {
   font-size: var(--fs-display);
-  
+
   letter-spacing: var(--ls-title);
 }
 
@@ -19,7 +19,6 @@ h2 {
 
 h3 {
   font-size: var(--fs-lead);
-  
 }
 
 h4 {
@@ -27,7 +26,7 @@ h4 {
   font-family: var(--font-label);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  
+
   font-weight: var(--fw-label);
 }
 
@@ -39,24 +38,19 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  
-  
+
   font-weight: 500;
-  
+
   text-transform: uppercase;
-  
 }
 
 .eyebrow::before {
   content: "";
-  
-  
-  
+
   flex-shrink: 0;
 }
 
 .lede {
-  
   color: var(--color-text-muted);
   max-width: 60ch;
 }

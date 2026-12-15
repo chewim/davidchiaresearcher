@@ -25,7 +25,6 @@
 
 .case-hero {
   padding-block: var(--space-5) var(--space-6);
-  
 }
 
 .case-hero__client {
@@ -94,7 +93,7 @@
   font-family: var(--font-label); font-weight: var(--fw-label);
   font-size: var(--fs-label);
   color: var(--color-text-muted);
-  
+
   padding-left: 0.75rem;
   line-height: 1.4;
   transition: color 0.15s ease, border-color 0.15s ease;
@@ -102,11 +101,9 @@
 
 .case-toc a:hover {
   color: var(--color-text);
-  
 }
 
 .case-toc a.is-active {
-  
   border-color: var(--color-text);
   font-weight: 500;
 }
@@ -155,8 +152,6 @@
 .case-figure figcaption {
   margin-top: var(--space-2);
   font-size: var(--fs-small);
-  
-  
 }
 
 .case-section ul {
@@ -182,18 +177,12 @@
 }
 
 .callout {
-  
-  
-  
-  
   padding: var(--space-3);
-  
-  
+
   color: var(--color-text);
 }
 
 .quote {
-  
   padding-left: var(--space-3);
   font-size: var(--fs-lead);
   font-style: italic;
@@ -231,9 +220,6 @@
 }
 
 .evidence-flow__step--decision {
-  
-  
-  
   box-shadow: var(--shadow-sm);
 }
 
@@ -268,7 +254,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding-block: var(--space-5);
-  
+
   flex-wrap: wrap;
 }
 

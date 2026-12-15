@@ -43,7 +43,6 @@
 
 /* tarjeta de vidrio */
 .glass-card {
-   
   background: rgba(21, 19, 15, 0.6); border: 1px solid var(--c-line);
   backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
 }

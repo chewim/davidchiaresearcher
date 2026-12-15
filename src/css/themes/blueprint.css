@@ -31,16 +31,10 @@
 /* Ciudad isométrica: ocupa todo el hero, se funde hacia el texto */
 .hero__city {
   inset: 0; width: 100%;
-  
-  
-  
-  
 }
 
 @media (max-width: 720px) {
   .hero__city {
-    
-    
       opacity: 0.8;
   }
 }

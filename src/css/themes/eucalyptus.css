@@ -6,17 +6,16 @@
    ========================================================================== */
 :root {
   --color-bg: #15130f;
-  
+
   --color-surface: #1c1a15;
   --color-text: rgba(242, 240, 232, 0.93);
   --color-text-muted: rgba(220, 215, 200, 0.62);
-  
+
   --color-border-soft: rgba(242, 240, 232, 0.1);
   --color-invert-bg: #100e0b;
   --color-invert-text: rgba(242, 240, 232, 0.93);
   --color-invert-muted: rgba(220, 215, 200, 0.62);
-  
-  
+
   --color-line: rgba(242, 240, 232, 0.12);
   --color-glass: rgba(242, 240, 232, 0.035);
   --radius-sm: 999px;
@@ -24,7 +23,7 @@
   --radius-media: 20px;
   --shadow-sm: none;
   --shadow-md: none;
-  
+
   --cover-bg: #15130f;
   --cover-text: rgba(242, 240, 232, 0.93);
   --cover-muted: rgba(220, 215, 200, 0.62);

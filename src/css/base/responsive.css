@@ -2,10 +2,6 @@
    Responsive
    ========================================================================== */
 @media (max-width: 900px) {
-  
-
-  
-
   .case-body {
     grid-template-columns: 1fr;
   }
@@ -71,8 +67,6 @@
     border-radius: 0;
   }
 
-  
-
   .nav .lang-switch {
     margin-top: var(--space-3);
     justify-content: center;
@@ -94,13 +88,9 @@
     gap: 0.6rem;
   }
 
-  
-
   .case-meta {
     grid-template-columns: 1fr 1fr;
   }
-
-  
 
   .cv-item {
     grid-template-columns: 1fr;

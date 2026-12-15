@@ -2,22 +2,9 @@
    Copy-to-clipboard button
    ========================================================================== */
 .copy-btn {
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .copy-btn__check {
-  
   font-weight: 500;
 }

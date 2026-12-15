@@ -5,7 +5,7 @@
   position: relative;
   height: clamp(560px, 92vh, 980px);
   overflow: hidden;
-  
+
   border-top: 1px solid var(--color-line);
   border-bottom: 1px solid var(--color-line);
 }
@@ -43,8 +43,7 @@
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  
-  
+
   box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.6);
 }
 @media (max-width: 720px) {

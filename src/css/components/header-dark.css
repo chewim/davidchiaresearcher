@@ -2,7 +2,6 @@
    Dark spatial navbar — eucalyptus surface; nav links sit in a glass pill.
    ========================================================================== */
 body {
-  
   --sp-text: rgba(242, 240, 232, 0.93);
   --sp-muted: rgba(220, 215, 200, 0.62);
   --sp-line: rgba(242, 240, 232, 0.1);
@@ -67,8 +66,6 @@ body .nav__toggle[aria-expanded="true"] .nav__toggle-icon { background: transpar
   body .nav__link {
     display: block;
     border-radius: 0;
-    
-    
   }
   body .nav__link[aria-current="page"] { background: none; }
 }

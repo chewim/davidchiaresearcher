@@ -99,7 +99,7 @@ export function initFloatingActions() {
     const mq = window.matchMedia(HOW_STACKED);
     const check = () => {
       const r = how.getBoundingClientRect();
-      // hidden while the panel fills the screen and until its end (the progress rail) has moved up out of their way
+      // hidden while the panel fills the screen and until the phase text at its foot has moved up out of their way
       const inPanel = mq.matches && r.top <= 0 && r.bottom > innerHeight * 0.6;
       cta.classList.toggle("is-hidden-how", inPanel);
       wrap.classList.toggle("is-hidden-how", inPanel);

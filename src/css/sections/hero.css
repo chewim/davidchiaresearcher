@@ -3,11 +3,9 @@
    ========================================================================== */
 .hero {
   position: relative;
-  
+
   color: var(--color-invert-text);
-  
-  
-  
+
   isolation: isolate;
 }
 
@@ -23,11 +21,8 @@
 }
 
 .hero__inner {
-  
   display: flex;
   flex-direction: column;
-  
-  
 }
 
 .hero h1 {
@@ -38,5 +33,4 @@
 .hero__desc {
   font-size: var(--fs-lead);
   color: var(--color-invert-muted);
-  
 }

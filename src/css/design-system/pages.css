@@ -26,7 +26,6 @@ body[data-page="home"] .site-footer__inner { max-width: none; padding-inline: va
     color: var(--c-text); padding: 14px 0; border-bottom: 1px solid var(--c-line);
   }
   body .nav__link.is-active, body .nav__link[aria-current="page"] { color: var(--c-accent); }
-  
 }
 .contact__head .t-display { max-width: 18ch; text-wrap: balance; }
 

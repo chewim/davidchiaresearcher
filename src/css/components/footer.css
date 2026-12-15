@@ -3,7 +3,7 @@
    ========================================================================== */
 #site-footer {
   display: block;
-  
+
   color: var(--color-invert-muted);
 }
 
@@ -41,7 +41,7 @@
 
 .footer-nav a {
   text-decoration: none;
-  
+
   font-size: var(--fs-small);
   transition: color 0.15s ease;
 }
@@ -50,5 +50,4 @@
   font-family: var(--font-label); font-weight: var(--fw-label);
   font-size: var(--fs-label);
   letter-spacing: 0.02em;
-  
 }

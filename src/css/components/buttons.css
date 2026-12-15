@@ -2,21 +2,7 @@
    Buttons
    ========================================================================== */
 .btn {
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   border: 2px solid var(--color-text);
-  
-  
 }
 
 .btn-primary {
@@ -32,7 +18,6 @@
 
 .btn-primary:active {
   transform: translate(0, 0);
-  
 }
 
 .btn-secondary {

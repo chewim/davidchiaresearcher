@@ -52,16 +52,15 @@
 .case-cover {
   position: relative;
   margin: var(--space-4) 0 0;
-  
+
   overflow: hidden;
-  
 }
 
 .case-cover img {
   display: block;
   width: 100%;
   height: auto;
-  
+
   object-fit: cover;
 }
 

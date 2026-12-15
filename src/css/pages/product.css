@@ -3,7 +3,7 @@
    con la estética del portfolio
    ========================================================= */
 .dc {
-  --col: calc(var(--container-w) - 2 * var(--space-3)); --gut: var(--space-3); 
+  --col: calc(var(--container-w) - 2 * var(--space-3)); --gut: var(--space-3);
   --ink: rgba(242, 240, 232, 0.93); --muted: rgba(220, 215, 200, 0.62); --line: rgba(242, 240, 232, 0.12);
   --paper: #1c1a15; --bg: #15130f; --accent: var(--color-accent, #f0d27a);
   color: var(--ink); font-size: var(--fs-body); line-height: 1.6; padding-bottom: var(--space-6);
