@@ -11,6 +11,7 @@ export function initHow() {
   const sec = document.querySelector(".how");
   if (!sec) return;
   const track = sec.querySelector(".how__track");
+  const list = sec.querySelector(".how__steps");
   const steps = Array.from(sec.querySelectorAll(".how__step"));
   const segs = Array.from(sec.querySelectorAll(".how__idx button"));
   // background lightening: native scroll-timeline in CSS; this is only the fallback
@@ -166,11 +167,20 @@ export function initHow() {
     const ph = Math.min(3, Math.floor(prog * 4 + 0.0001));
     if (ph !== phase) {
       phase = ph;
-      steps.forEach((s, k) => { s.classList.toggle("is-active", k === ph); s.classList.toggle("is-done", k < ph); });
+      steps.forEach((s, k) => s.classList.toggle("is-active", k === ph));
       if (isStatic()) steps.forEach((s) => s.classList.add("is-active"));
       segs.forEach((s, k) => { if (k === ph) s.setAttribute("aria-current", "step"); else s.removeAttribute("aria-current"); });
     }
     segs.forEach((s, k) => s.style.setProperty("--f", c01(prog * 4 - k).toFixed(3)));
+    // desktop wheel (DS .is-wheel): it rests on each phase and turns around the change, so the phase in front can be read
+    const wheel = !isStatic() && !stacked.matches;
+    list.classList.toggle("is-wheel", wheel);
+    if (wheel) {
+      const v = Math.min(3, Math.max(0, prog * 4 - 0.5)), k = Math.min(2, Math.floor(v)), f = c01((v - k - 0.2) / 0.6);
+      const p = k + f * f * (3 - 2 * f);
+      list.style.setProperty("--p", p.toFixed(3));
+      steps.forEach((s, i) => s.classList.toggle("is-far", Math.abs(i - p) > 1.5));   // out of sight: not clickable either
+    } else list.style.removeProperty("--p");
     if (veil) veil.style.setProperty("--how-p", prog.toFixed(3));
     draw();
   }

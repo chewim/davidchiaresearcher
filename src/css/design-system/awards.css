@@ -7,7 +7,7 @@
    Variables:
      --n   número de premios (en la sección, desde la plantilla)
      --i   posición de cada premio (en cada .laur, desde la plantilla)
-     --p   progreso del giro, de 0 a n-1 (lo escribe js/features/scroll.js)
+     --p   progreso del giro, de 0 a n-1 (lo escribe js/features/scroll.js, que activa la rueda del DS con .is-wheel)
    Sin movimiento reducido ni en pantallas bajas: lista estática, todo encendido.
    ========================================================================== */
 
@@ -63,16 +63,8 @@
 @media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
   .awards { --step: 60svh; padding-block: 0; height: calc(80svh + 30svh + (var(--n, 1) - 1) * var(--step)); }
   .awards__inner { position: sticky; top: 10svh; height: 80svh; justify-content: center; }
-  .awards__list { --r: clamp(150px, 16vw, 230px); display: grid; perspective: 1100px; }
-  .laur {
-    --d: calc(var(--i, 0) - var(--p, 0));     /* distancia al premio activo (con signo) */
-    --ad: max(var(--d), -1 * var(--d));       /* … y sin signo */
-    grid-area: 1 / 1;
-    transform-origin: 50% 50% calc(-1 * var(--r));
-    transform: rotateX(calc(var(--d) * -50deg));
-    opacity: max(0, 1 - var(--ad));             /* el premio que no está de frente desaparece del todo */
-    filter: blur(calc(var(--ad) * 3px)) brightness(calc(1 - var(--ad) * 0.4));
-    backface-visibility: hidden;
-    will-change: transform, opacity, filter;
-  }
+  /* rueda 3D del DS (.is-wheel, la pone scroll.js): el premio que no está de frente desaparece del todo */
+  .awards__list { --r: clamp(150px, 16vw, 230px); --a: 50deg; --fade: 1; display: grid; perspective: 1100px; }
+  .laur { grid-area: 1 / 1; }
+  .awards__list.is-wheel .laur { filter: blur(calc(var(--ad) * 3px)) brightness(calc(1 - var(--ad) * 0.4)); will-change: transform, opacity, filter; }
 }

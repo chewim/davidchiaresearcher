@@ -37,8 +37,10 @@
               <ol class="how__steps">
               {%- for s in t.how.steps %}
               <li class="how__step{{ ' is-active' if loop.first }}">
-                <span class="how__n" aria-hidden="true">{{ loop.index|pad2 }}</span>
-                <h3 class="t-display how__t"><button class="how__go" type="button" data-k="{{ loop.index0 }}">{{ s.t }}</button></h3>
+                <div class="how__head wheel-item" style="--i: {{ loop.index0 }}">
+                  <span class="how__n" aria-hidden="true">{{ loop.index|pad2 }}</span>
+                  <h3 class="t-display how__t"><button class="how__go" type="button" data-k="{{ loop.index0 }}">{{ s.t }}</button></h3>
+                </div>
                 <div class="how__body"><div>
                   <p class="t-lead how__lead">{{ s.lead }}</p>
                   <p class="t-small how__d">{{ s.d }}</p>
@@ -63,7 +65,7 @@
         <h2 class="t-title awards__title" id="recognition-title">{{ t.awards.title }}</h2>
         <ol class="awards__list">
           {%- for a in t.awards['items'] %}
-          <li class="laur" style="--i: {{ loop.index0 }}">
+          <li class="laur wheel-item" style="--i: {{ loop.index0 }}">
             <img class="laur__leaf" src="assets/laurel.svg?v=2" alt="" aria-hidden="true" decoding="async" />
             <div class="laur__body">
               <span class="t-label laur__kind">{{ a.kind }}</span>

@@ -8,6 +8,20 @@
 .seg-line i { position: relative; display: block; flex: 1; height: 3px; border-radius: 2px; background: rgba(242, 240, 232, 0.36); overflow: hidden; }   /* pendiente ≥ 3:1 */
 .seg-line i::after { content: ""; position: absolute; inset: 0; background: var(--c-accent); transform-origin: left; transform: scaleX(var(--f, 0)); }
 
+/* rueda 3D: elementos apilados en una misma celda que giran sobre el eje X de un cilindro, como un selector de iOS.
+   El JS de cada sección pone .is-wheel en el contenedor solo cuando la rueda está activa (si no, lista normal).
+   Cada .wheel-item lleva --i (su índice); el contenedor define --p (posición, la escribe el JS), --r (radio),
+   --a (ángulo por paso) y --fade (opacidad que pierde por paso). La perspectiva la pone quien la usa. */
+.is-wheel .wheel-item {
+  --d: calc(var(--i, 0) - var(--p, 0));     /* distancia al elemento de frente (con signo) */
+  --ad: max(var(--d), -1 * var(--d));       /* … y sin signo */
+  transform-origin: 50% 50% calc(-1 * var(--r));
+  transform: rotateX(calc(var(--d) * -1 * var(--a)));
+  opacity: max(0, 1 - var(--ad) * var(--fade));
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
 /* botones: una forma (píldora), tres pesos */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);

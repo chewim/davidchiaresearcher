@@ -92,6 +92,7 @@ export function initAwards() {
   if (!items.length) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { items.forEach((it) => it.classList.add("is-lit")); return; }
   const inner = sec.querySelector(".awards__inner");
+  const list = sec.querySelector(".awards__list");
   const HOLD = 0.12;   // share of the pinned scroll spent still, at the start and at the end
   const update = () => {
     if (getComputedStyle(inner).position === "sticky") {
@@ -100,9 +101,11 @@ export function initAwards() {
       const t = ((parseFloat(getComputedStyle(inner).top) || 0) - r.top) / span;
       const p = Math.min(1, Math.max(0, (t - HOLD) / (1 - 2 * HOLD))) * (items.length - 1);
       sec.style.setProperty("--p", p.toFixed(3));
+      list.classList.add("is-wheel");
       items.forEach((it, k) => it.classList.toggle("is-lit", Math.round(p) === k));
     } else {
       sec.style.removeProperty("--p");
+      list.classList.remove("is-wheel");
       items.forEach((it, k) => { const b = it.getBoundingClientRect(); it.classList.toggle("is-lit", b.top + b.height / 2 < innerHeight * (k === 0 ? 0.82 : 0.48)); });
     }
   };
