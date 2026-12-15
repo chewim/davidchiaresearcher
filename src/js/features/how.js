@@ -1,5 +1,5 @@
 /** Home "How I work": four phases narrated while the panel is pinned. */
-import { onScroll, labelFont } from "../core.js";
+import { onScroll, labelFont, HOW_STACKED } from "../core.js";
 
 /* ---------------------------------------------------------------------
  * "How I work": a sticky panel that narrates the 3 phases as you scroll.
@@ -19,6 +19,7 @@ export function initHow() {
   const ctx = canvas && canvas.getContext("2d");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const short = window.matchMedia("(max-height: 600px)");      // landscape phones: no sticky panel
+  const stacked = window.matchMedia(HOW_STACKED);              // drawing on top, phase below
   const isStatic = () => reduce || short.matches;
 
   // where the signals that matter appear (phase 1), inside the frame
@@ -56,7 +57,11 @@ export function initHow() {
     bw = box.clientWidth || w; bh = box.clientHeight || h;
     const bx = -canvas.offsetLeft, by = -canvas.offsetTop;
     TW = Math.max(18, Math.min(bw / 9, bh / 6.2)); UH = TW * 0.34;
-    ox = bx + bw / 2; oy = by + bh * 0.7 - TW * 0.75;     // footprint centred, room above for the tallest block
+    if (stacked.matches) { ox = bx + bw / 2; oy = by + bh * 0.7 - TW * 0.75; }   // footprint centred, room above for the tallest block
+    else {   // beside the text: pulled towards it (never under it: the widest phase-1 signal stays clear) and up to its height
+      const clear = txt ? txt.getBoundingClientRect().right - box.getBoundingClientRect().left + 3 * TW : 0;
+      ox = bx + Math.min(bw * 0.6, Math.max(bw * 0.42, clear)); oy = by + bh * 0.5 - TW * 0.5;
+    }
     draw();
   }
   function draw() {
