@@ -50,7 +50,20 @@
               </ol>
             </div>
             <div class="how__visual" aria-hidden="true">
-              <canvas class="how__canvas"></canvas>
+              <svg class="how__art" viewBox="0 0 640 520" preserveAspectRatio="xMinYMid meet">
+                <g class="how__art-legend">
+                  <circle cx="46" cy="486" r="6" class="is-fill" /><text x="60" y="490">{{ t.how.art.user }}</text>
+                  <rect x="170" y="480" width="12" height="12" rx="1.5" class="is-line" /><text x="190" y="490">{{ t.how.art.business }}</text>
+                  <rect x="300" y="483" width="20" height="6" rx="1" class="is-ivory" /><text x="328" y="490">{{ t.how.art.tech }}</text>
+                </g>
+                <text class="how__art-problem" x="208" y="186">{{ t.how.art.problem }}</text>
+                <g class="how__art-ranks">{% for y in [180, 232, 284, 336] %}<text x="214" y="{{ y }}" text-anchor="end">P{{ loop.index }}</text>{% endfor %}</g>
+                <g class="how__art-loop">
+                  <g class="how__art-arc"><path d="M560 226A34 34 0 1 1 530.6 243" pathLength="1" stroke-dasharray="1" /><path d="M523.7 247L530.6 243L530.6 251" /></g>
+                  <text x="560" y="318" text-anchor="middle">{% for w in t.how.art.loop %}<tspan x="560" dy="{{ 0 if loop.first else '1.4em' }}">{{ w }}</tspan>{% endfor %}</text>
+                  <path class="how__art-check" d="M304 200l11 11l22-24" pathLength="1" stroke-dasharray="1" />
+                </g>
+              </svg>
             </div>
           </div>
         </div>
