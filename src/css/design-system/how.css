@@ -72,29 +72,12 @@ main { --how-tail: clamp(56px, 10svh, 112px); }
 }
 @keyframes how-light { from { opacity: 0; } to { opacity: 1; } }
 
-/* ---------- Barra: índice de las cuatro fases (cada tramo se llena con su fase) + botón a la siguiente ---------- */
-.how__scroll { position: absolute; z-index: 2; left: var(--edge); bottom: 18px; display: flex; align-items: flex-end; gap: 16px; }
-.how__nav { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; width: min(640px, 52vw); }
-.how__nav li { flex: 1; min-width: 0; }
-.how__seg {
-  display: grid; gap: 10px; width: 100%; padding: 6px 0 0; border: 0; background: none; cursor: pointer; text-align: left;
-  font-family: var(--font-label); font-weight: var(--fw-label); font-size: var(--fs-label); line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--c-muted); transition: color 0.3s ease;
-}
-.how__seg i { display: block; height: 6px; border-radius: 3px; overflow: hidden; background: rgba(242, 240, 232, 0.36); }   /* pendiente ≥ 3:1 */
-.how__seg b { display: block; height: 100%; background: var(--c-accent); transform-origin: left; transform: scaleX(var(--f, 0)); }
-.how__seg span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.how__seg.is-done { color: rgba(240, 210, 122, 0.8); }
-.how__seg.is-active, .how__seg:hover { color: var(--c-text); }
-.how__seg:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 4px; border-radius: 2px; }
-.how__next {
-  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; cursor: pointer;
-  border: 1px solid var(--c-line); background: var(--c-glass); color: var(--c-text);
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-.how__next svg { width: 18px; height: 18px; transform: rotate(90deg); }
-.how__next:hover { color: var(--c-accent); border-color: rgba(240, 210, 122, 0.5); }
-.how__next:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+/* ---------- Índice de fases: la línea por tramos del DS (.seg-line), pequeña, justo encima del número ----------
+   Cada tramo se llena con su fase (how.js escribe --f) y lleva a ella al pulsarlo; zona de toque de 24 px. */
+.how__idx { position: relative; z-index: 3; width: clamp(140px, 12vw, 200px); margin-bottom: calc(-1 * var(--sp-2)); }
+.how__idx button { flex: 1; padding: 10px 0; border: 0; background: none; cursor: pointer; }
+.how__idx button:hover i { background: rgba(242, 240, 232, 0.5); }
+.how__idx button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; border-radius: 2px; }
 /* mientras el panel ocupa la pantalla, las cápsulas flotantes se apartan (navigation.js) */
 .fab.is-hidden-how { opacity: 0; transform: translate(-50%, 24px); pointer-events: none; }
 .floating-actions.is-hidden-how { opacity: 0; pointer-events: none; }
@@ -102,7 +85,7 @@ main { --how-tail: clamp(56px, 10svh, 112px); }
 /* ---------- Estático: movimiento reducido o pantalla baja (how.js); las cuatro fases abiertas ---------- */
 .how.is-static .how__track { height: auto; }
 .how.is-static .how__sticky { position: relative; height: auto; padding: 72px 0; }
-.how.is-static .how__sticky::before, .how.is-static .how__scroll { display: none; }
+.how.is-static .how__sticky::before, .how.is-static .how__idx { display: none; }
 .how.is-static .how__body { grid-template-rows: 1fr; }
 .how.is-static .how__t { color: var(--c-text); }
 .how.is-static .how__n { color: var(--c-accent); }
@@ -119,16 +102,11 @@ main { --how-tail: clamp(56px, 10svh, 112px); }
   .how__step { grid-template-columns: auto minmax(0, 1fr); }
   .how__step > .how__body { grid-column: 1 / -1; }
   .how__sticky::before { background: radial-gradient(ellipse 110% 62% at 50% 26%, rgba(240, 210, 122, 0.17), rgba(240, 210, 122, 0.07) 60%, transparent); }
-  .how__scroll { left: var(--edge); right: var(--edge); bottom: 12px; align-items: center; }
-  .how__nav { width: auto; flex: 1 1 auto; }
-  .how__seg { padding: 12px 0; }
-  .how__seg span { display: none; }
-  .how__next { width: 40px; height: 40px; }
 
   /* panel fijo: composición centrada en vertical; --how-top es el aire bajo la barra superior
-     y --how-bot el sitio de la barra de progreso; el dibujo crece con lo que queda */
+     y --how-bot el margen inferior; el dibujo crece con lo que queda */
   .how:not(.is-static) .how__sticky {
-    --how-top: clamp(20px, 4svh, 40px); --how-bot: 60px;
+    --how-top: clamp(20px, 4svh, 40px); --how-bot: 28px;
     justify-content: center; padding-top: calc(var(--hdr-h, 58px) + var(--how-top)); padding-bottom: var(--how-bot);
   }
   .how:not(.is-static) .how__steps { display: grid; }

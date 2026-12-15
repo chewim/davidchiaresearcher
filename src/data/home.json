@@ -41,8 +41,7 @@
           "d": "I build with AI without losing judgment or direction: specs before code (<em>spec-driven</em>), a test <em>harness</em> that scopes and checks what the AI produces, and user validation at every release."
         }
       ],
-      "next": "Next phase",
-      "end": "Keep scrolling"
+      "phases": "Phases"
     },
     "awards": {
       "title": "Recognition",
@@ -195,8 +194,7 @@
           "d": "Construyo con IA sin perder el criterio ni la dirección: especificaciones antes del código (<em>spec-driven</em>), un <em>harness</em> de pruebas que acota y comprueba lo que genera la IA, y validación con usuarios en cada entrega."
         }
       ],
-      "next": "Siguiente fase",
-      "end": "Seguir bajando"
+      "phases": "Fases"
     },
     "awards": {
       "title": "Reconocimientos",

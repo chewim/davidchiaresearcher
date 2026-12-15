@@ -12,11 +12,9 @@ export function initHow() {
   if (!sec) return;
   const track = sec.querySelector(".how__track");
   const steps = Array.from(sec.querySelectorAll(".how__step"));
-  const segs = Array.from(sec.querySelectorAll(".how__seg"));
+  const segs = Array.from(sec.querySelectorAll(".how__idx button"));
   // background lightening: native scroll-timeline in CSS; this is only the fallback
   const veil = !(window.CSS && CSS.supports("animation-timeline: view()")) && sec.querySelector(".how__sticky");
-  const next = sec.querySelector(".how__next");
-  const titles = steps.map((s) => s.querySelector(".how__t").textContent.trim());
   const canvas = sec.querySelector(".how__canvas");
   const ctx = canvas && canvas.getContext("2d");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -165,22 +163,20 @@ export function initHow() {
       phase = ph;
       steps.forEach((s, k) => { s.classList.toggle("is-active", k === ph); s.classList.toggle("is-done", k < ph); });
       if (isStatic()) steps.forEach((s) => s.classList.add("is-active"));
-      segs.forEach((s, k) => { s.classList.toggle("is-active", k === ph); s.classList.toggle("is-done", k < ph); if (k === ph) s.setAttribute("aria-current", "step"); else s.removeAttribute("aria-current"); });
-      if (next) next.setAttribute("aria-label", ph < 3 ? `${next.dataset.next}: ${titles[ph + 1]}` : next.dataset.end);
+      segs.forEach((s, k) => { if (k === ph) s.setAttribute("aria-current", "step"); else s.removeAttribute("aria-current"); });
     }
     segs.forEach((s, k) => s.style.setProperty("--f", c01(prog * 4 - k).toFixed(3)));
     if (veil) veil.style.setProperty("--how-p", prog.toFixed(3));
     draw();
   }
   if (!reduce) onScroll(update, sec);
-  // index and next button: a phase k opens at its middle (its drawing well under way); past the last, the section ends
+  // phase index: each segment takes you to the middle of its phase (its drawing well under way)
   const goTo = (k) => {
     const top = track.getBoundingClientRect().top + window.scrollY, total = track.offsetHeight - window.innerHeight;
-    const y = k < 4 ? top + total * (k + 0.5) / 4 : sec.getBoundingClientRect().bottom + window.scrollY;
+    const y = top + total * (k + 0.5) / 4;
     if (window.__lenis) window.__lenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
   };
   segs.forEach((s, k) => s.addEventListener("click", () => goTo(k)));
-  if (next) next.addEventListener("click", () => goTo(phase + 1));
   window.addEventListener("resize", () => { phase = -1; update(); resize(); });
   resize(); update();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);

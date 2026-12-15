@@ -149,14 +149,11 @@ body .hero.hero--pano .hero__title { font-size: var(--fs-hero); line-height: 1; 
 .pic--slides .pic__slide.is-on { opacity: 1; }
 .pic--slides > img:first-child { transition: opacity .45s ease, transform .9s var(--ease-out); }
 .pic--slides.is-moved > img:first-child { opacity: 0; }
-/* Indicador del pase de fotos: una línea por tramos bajo la foto, mismo lenguaje que la barra de Cómo trabajo.
+/* Indicador del pase de fotos: la línea por tramos del DS (.seg-line) bajo la foto.
    Cada tramo es una foto y su tiempo: mientras suena el pase, el tramo actual se llena en --dwell (lo pone media.js)
    y los vistos quedan en dorado. En reposo, todos vacíos. */
 .entry__media { display: flex; flex-direction: column; gap: 12px; }
-.pic-bar { display: flex; gap: 6px; }
-.pic-bar i { position: relative; flex: 1; height: 3px; border-radius: 2px; background: rgba(242, 240, 232, 0.36); overflow: hidden; }
-.pic-bar i::after { content: ""; position: absolute; inset: 0; background: var(--c-accent); transform-origin: left; transform: scaleX(0); }
-.pic-bar i.is-done::after { transform: none; }
+.pic-bar i.is-done { --f: 1; }
 .pic-bar.is-playing i.is-on::after { animation: pic-fill var(--dwell) linear both; }
 @keyframes pic-fill { to { transform: none; } }
 /* cards con pase: mismo encuadre 5:4 también en móvil (las imágenes ya vienen encuadradas) */
