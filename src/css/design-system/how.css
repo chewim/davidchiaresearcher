@@ -19,7 +19,11 @@ main { --how-tail: clamp(56px, 10svh, 112px); }
 .how__eyebrow::before { display: none; }   /* rótulo limpio, sin marca */
 .how__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(6px, 1.4vh, 16px); }
 .how__step { position: relative; display: grid; grid-template-columns: clamp(64px, 6.4vw, 104px) minmax(0, 1fr); column-gap: var(--sp-3); }
-.how__n, .how__t { grid-row: 1; align-self: baseline; transition: color 0.45s ease, font-size 0.45s var(--ease-out); }
+.how__n, .how__t { grid-row: 1; align-self: baseline; transition: color 0.45s ease; }
+.how__go { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; text-align: left; cursor: pointer; }
+.how__step.is-active .how__go { cursor: default; }
+.how__go:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 4px; border-radius: 2px; }
+.how__step:not(.is-active) .how__go:hover { color: rgba(242, 240, 232, 0.6); }
 .how__n {
   grid-column: 1; font-family: var(--font-sans); font-size: var(--fs-display); font-weight: 300; line-height: 1; letter-spacing: var(--ls-display);
   color: rgba(220, 215, 200, 0.22);
@@ -38,16 +42,19 @@ main { --how-tail: clamp(56px, 10svh, 112px); }
 
 @keyframes how-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (min-width: 1025px), (min-width: 721px) and (orientation: landscape) {
-  /* panel fijo en escritorio: una fase a la vez, en clave editorial (número grande arriba, título y texto debajo);
-     el índice de la barra inferior da el conjunto de las cuatro. Se apilan en la misma celda: nada salta al cambiar. */
-  .how:not(.is-static) .how__steps { display: grid; }
-  .how:not(.is-static) .how__step { grid-area: 1 / 1; grid-template-columns: minmax(0, 1fr); align-content: start; }
-  .how:not(.is-static) .how__step:not(.is-active) { visibility: hidden; }
-  .how:not(.is-static) .how__step.is-active { animation: how-in 0.5s var(--ease-out) both; }
-  .how:not(.is-static) .how__n { grid-column: 1; grid-row: 1; font-size: clamp(112px, 12vw, 200px); line-height: 0.86; margin-bottom: var(--sp-5); }
-  .how:not(.is-static) .how__t { grid-column: 1; grid-row: 2; }
-  .how:not(.is-static) .how__body { grid-column: 1; grid-row: 3; grid-template-rows: 1fr; }
-  /* el rótulo de la sección se ancla arriba del panel, a 64 px de la barra superior; la fase queda centrada sola */
+  /* panel fijo en escritorio: carrusel vertical de fases. Las cerradas quedan en una línea pequeña (número + nombre,
+     pulsables) por encima y por debajo; la activa va en clave editorial: número grande arriba, título y texto debajo.
+     El propio carrusel hace de índice. */
+  .how:not(.is-static) .how__idx { display: none; }
+  .how:not(.is-static) .how__step:not(.is-active) :is(.how__n, .how__t) { font-size: var(--fs-lead); letter-spacing: var(--ls-lead); }
+  .how:not(.is-static) .how__step.is-active { grid-template-columns: minmax(0, 1fr); animation: how-in 0.5s var(--ease-out) both; }
+  .how:not(.is-static) .how__step.is-active .how__n { font-size: min(12vw, 22svh, 200px); line-height: 0.86; margin: var(--sp-3) 0 var(--sp-4); }
+  .how:not(.is-static) .how__step.is-active .how__t { grid-column: 1; grid-row: 2; }
+  .how:not(.is-static) .how__step.is-active .how__body { grid-column: 1; grid-row: 3; }
+  /* el rótulo de la sección se ancla arriba del panel, a 64 px de la barra superior; las fases y el dibujo se centran
+     en el espacio que queda debajo (--how-head: barra + 64 px + rótulo + aire), así nunca lo pisan */
+  .how:not(.is-static) .how__sticky { --how-head: calc(var(--hdr-h, 64px) + 64px + 40px); padding: var(--how-head) 0 32px; }
+  .how:not(.is-static) .how__visual { height: min(calc(100svh - var(--how-head) - 32px), 720px); }
   .how:not(.is-static) .how__text { position: static; }
   .how:not(.is-static) .how__steps { position: relative; z-index: 2; }
   .how:not(.is-static) .how__eyebrow { position: absolute; z-index: 2; top: calc(var(--hdr-h, 64px) + 64px); }
@@ -72,8 +79,9 @@ main { --how-tail: clamp(56px, 10svh, 112px); }
 }
 @keyframes how-light { from { opacity: 0; } to { opacity: 1; } }
 
-/* ---------- Índice de fases: la línea por tramos del DS (.seg-line), pequeña, justo encima del número ----------
-   Cada tramo se llena con su fase (how.js escribe --f) y lleva a ella al pulsarlo; zona de toque de 24 px. */
+/* ---------- Índice de fases (pantallas apiladas): la línea por tramos del DS (.seg-line), pequeña, encima del número ----------
+   Cada tramo se llena con su fase (how.js escribe --f) y lleva a ella al tocarlo; zona de toque de 24 px.
+   En escritorio no hace falta: las fases cerradas, en línea pequeña, ya son el índice. */
 .how__idx { position: relative; z-index: 3; width: clamp(140px, 12vw, 200px); margin-bottom: calc(-1 * var(--sp-2)); }
 .how__idx button { flex: 1; padding: 10px 0; border: 0; background: none; cursor: pointer; }
 .how__idx button:hover i { background: rgba(242, 240, 232, 0.5); }

@@ -170,13 +170,14 @@ export function initHow() {
     draw();
   }
   if (!reduce) onScroll(update, sec);
-  // phase index: each segment takes you to the middle of its phase (its drawing well under way)
+  // phase index (segments on stacked screens, closed phase titles on desktop): each takes you to the middle of its phase
   const goTo = (k) => {
     const top = track.getBoundingClientRect().top + window.scrollY, total = track.offsetHeight - window.innerHeight;
     const y = top + total * (k + 0.5) / 4;
     if (window.__lenis) window.__lenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
   };
   segs.forEach((s, k) => s.addEventListener("click", () => goTo(k)));
+  sec.querySelectorAll(".how__go").forEach((b, k) => b.addEventListener("click", () => { if (!isStatic() && k !== phase) goTo(k); }));
   window.addEventListener("resize", () => { phase = -1; update(); resize(); });
   resize(); update();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
