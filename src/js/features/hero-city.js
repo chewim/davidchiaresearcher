@@ -358,7 +358,7 @@ export function initHeroCity() {
           ctx.fillStyle = `rgba(240, 210, 122, ${0.9 * f * (1 - gone) * lit})`;
           ctx.font = labelFont(Math.round(TW * 0.21));
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillText(String(k + 1), x, y + 1);
+          ctx.fillText(`P${k + 1}`, x, y + 1);
         }
       });
       ctx.restore();
