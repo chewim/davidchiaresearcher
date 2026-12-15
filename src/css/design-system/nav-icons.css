@@ -5,13 +5,17 @@ body .nav__link::before { display: none; }
 body .nav__link:hover .nav__ico, body .nav__link:focus-visible .nav__ico, body .nav__link[aria-current="page"] .nav__ico { color: var(--c-accent); }
 /* Investigaciones: la aguja de la brújula encuentra el rumbo */
 .ico-needle { transform-origin: 50% 50%; }
+body .nav__link--investigaciones:is(:hover, :focus-visible, .is-mega) .ico-needle { transform: rotate(-45deg); }
 /* Productos: la cara superior del cubo se levanta (como los bloques de la malla) */
 .ico-top { transform-origin: 50% 100%; }
+body .nav__link--productos:is(:hover, :focus-visible, .is-mega) .ico-top { transform: translateY(-3px); }
+body .nav__link--productos:is(:hover, :focus-visible, .is-mega) .ico-base { transform: translateY(1px); }
 /* Contacto: el avión de papel sale hacia arriba */
 .ico-plane { transform-origin: 50% 50%; }
+body .nav__link--contacto:is(:hover, :focus-visible) .ico-plane { transform: translate(2.5px, -2.5px) rotate(-8deg); }
 /* Sobre mí: el retrato gana un aro oro */
 .nav__avatar { transition: transform .45s var(--ease-out), box-shadow .3s ease; }
-body .nav__link--about:hover .nav__avatar { transform: scale(1.1); box-shadow: 0 0 0 1.5px var(--c-accent); }
+body .nav__link--about:is(:hover, :focus-visible) .nav__avatar { transform: scale(1.1); box-shadow: 0 0 0 1.5px var(--c-accent); }
 @media (min-width: 721px) { body .nav__link { gap: 8px; } }
 @media (max-width: 720px) {
   body .nav__link:not(.nav__link--about) { display: flex; align-items: center; gap: 14px; }
