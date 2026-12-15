@@ -31,7 +31,7 @@ main { --how-tail: clamp(56px, 10svh, 112px); }
 .how__t { grid-column: 2; color: rgba(242, 240, 232, 0.2); }
 .how__body { grid-column: 2; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease-out); }
 .how__body > div { overflow: hidden; }
-.how__lead { margin-top: var(--sp-3); color: var(--c-text); max-width: 30ch; }
+.how__lead { margin-top: var(--sp-3); color: var(--c-text); max-width: 30ch; text-wrap: balance; }   /* líneas de longitud pareja */
 .how__d { margin: var(--sp-2) 0 var(--sp-1); max-width: 46ch; }
 .how__d em, .how__lead em { font-style: normal; color: var(--c-text); }
 .how__step.is-done .how__t { color: rgba(242, 240, 232, 0.38); }
