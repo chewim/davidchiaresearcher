@@ -1,53 +1,22 @@
 /* ==========================================================================
-   Footer
+   Footer — una sola línea: identidad (nombre · © año · rol) y la navegación.
+   En móvil, dos líneas cortas. Alturas en --foot-* (las usa también el cierre de la home).
    ========================================================================== */
-#site-footer {
-  display: block;
-
-  color: var(--color-invert-muted);
-}
-
+:root { --foot-t: 40px; --foot-b: 40px; --foot-h: calc(var(--foot-t) + var(--foot-b) + 24px); }
+#site-footer { display: block; padding-block: var(--foot-t) var(--foot-b); color: var(--color-invert-muted); }
 .site-footer__inner {
-  display: flex;
-  flex-direction: column;
-  max-width: var(--container-w);
-  margin-inline: auto;
-  padding-inline: var(--space-3);
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px var(--space-4);
+  max-width: var(--container-w); margin-inline: auto; padding-inline: var(--space-3);
 }
-
-.site-footer__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.site-footer__logo {
-  display: inline-block;
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: var(--fs-body);
-  letter-spacing: var(--ls-lead);
-  text-decoration: none;
-  color: var(--color-invert-text);
-}
-
-.footer-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.footer-nav a {
-  text-decoration: none;
-
-  font-size: var(--fs-small);
-  transition: color 0.15s ease;
-}
-
-.site-footer__bottom {
-  font-family: var(--font-label); font-weight: var(--fw-label);
-  font-size: var(--fs-label);
-  letter-spacing: 0.02em;
+.site-footer__meta { margin: 0; font-size: var(--fs-small); }
+.site-footer__logo { margin-right: 10px; font-weight: 500; letter-spacing: var(--ls-lead); text-decoration: none; color: var(--color-invert-text); }
+.footer-nav { display: flex; flex-wrap: wrap; gap: 6px var(--space-3); }
+.footer-nav a { text-decoration: none; font-size: var(--fs-small); transition: color 0.15s ease; }
+/* móvil: la cápsula flotante queda abajo; el pie le deja sitio */
+@media (max-width: 720px) {
+  :root { --foot-t: 32px; --foot-b: 104px; }
+  .site-footer__inner { flex-direction: column; }
+  .site-footer__role { display: block; margin-top: 4px; }
+  .site-footer__sep { display: none; }
+  .footer-nav { display: grid; grid-template-columns: repeat(2, max-content); gap: 8px 32px; }
 }

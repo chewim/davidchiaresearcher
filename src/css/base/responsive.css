@@ -78,16 +78,6 @@
 }
 
 @media (max-width: 720px) {
-  .site-footer__row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .footer-nav {
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-
   .case-meta {
     grid-template-columns: 1fr 1fr;
   }

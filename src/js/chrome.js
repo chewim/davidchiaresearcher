@@ -260,13 +260,8 @@ export function renderChrome() {
 
     mount.innerHTML = `
       <div class="site-footer__inner">
-        <div class="site-footer__row">
-          <a class="site-footer__logo" href="${HOME_PAGE}">${SITE_NAME}<span>.</span></a>
-          <nav class="footer-nav" aria-label="${t.footerNav}">${navLinks}</nav>
-        </div>
-        <div class="site-footer__bottom">
-          <p>&copy; ${new Date().getFullYear()} ${SITE_NAME}. ${t.role}.</p>
-        </div>
+        <p class="site-footer__meta"><a class="site-footer__logo" href="${HOME_PAGE}">${SITE_NAME}<span>.</span></a> &copy; ${new Date().getFullYear()}<span class="site-footer__role"><span class="site-footer__sep" aria-hidden="true"> · </span>${t.role}</span></p>
+        <nav class="footer-nav" aria-label="${t.footerNav}">${navLinks}</nav>
       </div>
     `;
   }
