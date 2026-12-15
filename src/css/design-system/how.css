@@ -49,7 +49,9 @@ main { --how-tail: clamp(56px, 10svh, 112px); }
   /* el rótulo de la sección se ancla arriba del panel, a 64 px de la barra superior; las fases y el dibujo se centran
      en el espacio que queda debajo (--how-head: barra + 64 px + rótulo + aire), así nunca lo pisan */
   .how:not(.is-static) .how__sticky { --how-eyebrow: calc(var(--hdr-h, 64px) + 64px); --how-head: calc(var(--how-eyebrow) + 40px); padding: var(--how-head) 0 32px; }
-  .how:not(.is-static) .how__visual { height: min(calc(100svh - var(--how-head) - 32px), 720px); }
+  /* el dibujo se centra en la pantalla: en el espacio a la derecha del texto y a media altura (sube lo que baja el rótulo) */
+  .how:not(.is-static) .how__visual { --how-vh: min(calc(100svh - var(--how-head) - 32px), 720px); grid-column: 5 / -1; height: var(--how-vh); translate: 0 calc((32px - var(--how-head)) / 2); }
+  .how:not(.is-static) .how__art { width: min(100%, var(--how-vh) * 640 / 520); margin-inline: auto; }
 }
 
 /* ---------- Rueda de fases (escritorio) ----------
