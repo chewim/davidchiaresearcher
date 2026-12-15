@@ -16,6 +16,7 @@ main { --how-tail: clamp(56px, 10svh, 112px); }
 /* ---------- Fases: número + título; la activa abre entradilla y texto (en estático se ven las cuatro) ---------- */
 .how__text { position: relative; z-index: 2; grid-column: 1 / span 5; display: flex; flex-direction: column; gap: clamp(18px, 3vh, 32px); }
 .how__eyebrow { margin: 0; }
+.how__eyebrow::before { display: none; }   /* rótulo limpio, sin marca */
 .how__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(6px, 1.4vh, 16px); }
 .how__step { position: relative; display: grid; grid-template-columns: clamp(64px, 6.4vw, 104px) minmax(0, 1fr); column-gap: var(--sp-3); }
 .how__n, .how__t { grid-row: 1; align-self: baseline; transition: color 0.45s ease, font-size 0.45s var(--ease-out); }
@@ -46,6 +47,10 @@ main { --how-tail: clamp(56px, 10svh, 112px); }
   .how:not(.is-static) .how__n { grid-column: 1; grid-row: 1; font-size: clamp(112px, 12vw, 200px); line-height: 0.86; margin-bottom: var(--sp-5); }
   .how:not(.is-static) .how__t { grid-column: 1; grid-row: 2; }
   .how:not(.is-static) .how__body { grid-column: 1; grid-row: 3; grid-template-rows: 1fr; }
+  /* el rótulo de la sección se ancla arriba del panel, a 64 px de la barra superior; la fase queda centrada sola */
+  .how:not(.is-static) .how__text { position: static; }
+  .how:not(.is-static) .how__steps { position: relative; z-index: 2; }
+  .how:not(.is-static) .how__eyebrow { position: absolute; z-index: 2; top: calc(var(--hdr-h, 64px) + 64px); }
 }
 
 /* ---------- Dibujo ---------- */
