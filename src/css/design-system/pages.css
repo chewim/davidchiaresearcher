@@ -30,8 +30,8 @@ body[data-page="home"] .site-footer__inner { max-width: none; padding-inline: va
   .how.is-static .how__visual { height: 70vh; }
 }
 
-/* Menú móvil con los mismos roles: enlaces en Title ligero, fondo sólido */
-@media (max-width: 720px) {
+/* Menú hamburguesa con los mismos roles: enlaces en Title ligero, fondo sólido */
+@media (max-width: 960px) {
   body .nav { background: var(--c-bg); border-bottom: 1px solid var(--c-line); padding-inline: var(--edge); }
   body .nav__link {
     font-family: var(--font-sans); font-size: var(--fs-title); font-weight: 300; letter-spacing: -0.03em; text-transform: none;
@@ -70,7 +70,7 @@ body[data-page="home"] .site-footer__inner { max-width: none; padding-inline: va
 .nav__avatar { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; margin-left: -8px; }
 body .nav__link--about::before { display: none; }
 body .nav__link--about[aria-current="page"] .nav__avatar { box-shadow: 0 0 0 1.5px var(--c-accent); }
-@media (max-width: 720px) {
+@media (max-width: 960px) {
   body .nav__link--about { display: flex; align-items: center; }
   .nav__avatar { width: 30px; height: 30px; margin-left: 0; }
 }

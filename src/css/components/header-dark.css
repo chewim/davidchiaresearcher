@@ -56,8 +56,7 @@ body .nav__toggle-icon::after { background: var(--sp-text); }
 
 body .nav__toggle[aria-expanded="true"] .nav__toggle-icon { background: transparent; }
 
-@media (max-width: 720px) {
-  
+@media (max-width: 960px) {
   body .nav__list {
     padding: 0;
     border: none;

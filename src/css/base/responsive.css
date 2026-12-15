@@ -35,7 +35,8 @@
   }
 }
 
-@media (max-width: 720px) {
+/* Menú (hamburguesa) por debajo del corte de la barra: 960px (ver README · breakpoints) */
+@media (max-width: 960px) {
   .nav {
     position: fixed;
     inset: 0 0 auto 0;
@@ -80,9 +81,9 @@
   .nav__toggle {
     display: inline-flex;
   }
+}
 
-  
-
+@media (max-width: 720px) {
   .site-footer__row {
     flex-direction: column;
     align-items: flex-start;

@@ -1,7 +1,8 @@
 /* ---------- 5 · NAVBAR ---------- */
+/* Corte de la barra: menú completo desde 961px, hamburguesa hasta 960px (distinto del corte de maquetación, 720px). */
 #site-header .site-header__inner,
 #site-header.is-scrolled .site-header__inner { padding-block: var(--space-2); }
-@media (min-width: 721px) {
+@media (min-width: 961px) {
   #site-header .site-header__inner,
   #site-header.is-scrolled .site-header__inner { max-width: none; padding: 14px var(--edge); }
   body .nav { gap: 6px; }
@@ -9,7 +10,7 @@
   body .nav__link {
     display: inline-flex; align-items: center; height: 32px; padding: 0 var(--sp-4);
     font-family: var(--font-sans); font-size: var(--fs-small); font-weight: 500; letter-spacing: 0.03em; text-transform: none;
-    border-radius: var(--r-pill); background: var(--c-glass); border: 1px solid var(--c-line); color: var(--c-muted);
+    white-space: nowrap; border-radius: var(--r-pill); background: var(--c-glass); border: 1px solid var(--c-line); color: var(--c-muted);
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   }

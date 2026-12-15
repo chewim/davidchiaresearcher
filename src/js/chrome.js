@@ -143,7 +143,7 @@ export function renderChrome() {
   }
 
   function initMega(mount) {
-    const desk = window.matchMedia("(hover: hover) and (min-width: 721px)");
+    const desk = window.matchMedia("(hover: hover) and (min-width: 961px)");
     const load = (root) => root.querySelectorAll("img[data-src]").forEach((im) => { im.src = im.dataset.src; im.removeAttribute("data-src"); });
     // desktop: hover / focus panels
     let openKey = null, tOpen = 0, tClose = 0;

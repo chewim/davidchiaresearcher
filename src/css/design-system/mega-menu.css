@@ -5,7 +5,7 @@
 .mega__txt b { font-weight: 400; font-size: var(--fs-body); line-height: 1.25; color: var(--c-text); letter-spacing: -0.01em; }
 .mega__txt small { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-faint); }
 
-@media (min-width: 721px) and (hover: hover) {
+@media (min-width: 961px) and (hover: hover) {
   #site-header { overflow: visible; }
   .mega {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 0;
@@ -44,12 +44,12 @@
   body .nav__link.is-mega { color: var(--c-text); border-color: rgba(240, 210, 122, 0.35); }
   body .nav__link.is-mega .nav__ico { color: var(--c-accent); }
 }
-@media (min-width: 721px) and (hover: hover) and (prefers-reduced-motion: reduce) {
+@media (min-width: 961px) and (hover: hover) and (prefers-reduced-motion: reduce) {
   .mega, .mega.is-open, .mega__pic img { transition: opacity .15s ease; transform: none; }
 }
 
-/* Móvil: acordeón con miniaturas */
-@media (max-width: 720px) {
+/* Menú hamburguesa: acordeón con miniaturas */
+@media (max-width: 960px) {
   body .nav { max-height: calc(100svh - 66px); overflow-y: auto; overscroll-behavior: contain; }
   .nav__list > li.has-sub { position: relative; }
   .nav__more {

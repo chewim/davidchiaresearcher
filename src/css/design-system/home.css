@@ -133,6 +133,17 @@ main { --how-tail: clamp(56px, 10svh, 112px); }
   .contact__head { grid-column: 1 / span 7; }
   .contact__body { grid-column: 8 / -1; }
 }
+/* Tablet estrecha (721–960px, el mismo corte que la barra): la card del caso destacado necesita más ancho.
+   En pantallas bajas comparte fila a mitades; con altura de sobra (tablet en vertical) baja bajo el texto, en
+   horizontal, sin tapar la ilustración. */
+@media (min-width: 721px) and (max-width: 960px) {
+  .hero.hero--pano .hero__inner.hero__copy { grid-column: 1 / span 6; }
+  .hero__card { grid-column: 7 / -1; grid-template-columns: minmax(0, 1fr) 40%; }
+}
+@media (min-width: 721px) and (max-width: 960px) and (min-height: 900px) {
+  .hero.hero--pano .hero__inner.hero__copy { grid-column: 1 / -1; }
+  .hero__card { grid-column: 1 / span 8; grid-template-columns: minmax(0, 1fr) 42%; }
+}
 /* ---------- Móvil (≤ 720px) ---------- */
 @media (max-width: 720px) {
   .hero.hero--pano { min-height: 0; padding-top: calc(var(--hdr-h, 58px) + 38svh); padding-bottom: 28px; }

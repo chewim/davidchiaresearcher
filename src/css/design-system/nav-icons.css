@@ -16,13 +16,13 @@ body .nav__link--contacto:is(:hover, :focus-visible) .ico-plane { transform: tra
 /* Sobre mí: el retrato gana un aro oro */
 .nav__avatar { transition: transform .45s var(--ease-out), box-shadow .3s ease; }
 body .nav__link--about:is(:hover, :focus-visible) .nav__avatar { transform: scale(1.1); box-shadow: 0 0 0 1.5px var(--c-accent); }
-@media (min-width: 721px) { body .nav__link { gap: 8px; } }
-@media (max-width: 720px) {
+@media (min-width: 961px) { body .nav__link { gap: 8px; } }
+@media (max-width: 960px) {
   body .nav__link:not(.nav__link--about) { display: flex; align-items: center; gap: 14px; }
   .nav__ico { width: 24px; height: 24px; stroke-width: 1.3; margin-inline: 3px; }
 }
 @media (prefers-reduced-motion: reduce) { .nav__ico *, .nav__avatar { transition: color .2s ease; transform: none !important; } }
-@media (max-width: 720px) { body .nav__link--about { gap: 14px; } }
+@media (max-width: 960px) { body .nav__link--about { gap: 14px; } }
 /* Cómo trabajo (móvil): composición centrada en vertical en cualquier pantalla.
    Las fases se apilan en la misma celda (el bloque mide lo que la más larga), así nada salta al cambiar;
    la ilustración crece con el espacio libre que queda. */
