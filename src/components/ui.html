@@ -18,9 +18,9 @@
 
 {#- Double button: label pill + round arrow.
     href → a real link (optionally new tab); no href → decorative (the whole card is the link). -#}
-{% macro btn_duo(label, href=false, icon_name=false, newtab=false, rel='noopener') -%}
+{% macro btn_duo(label, href=false, icon_name=false, newtab=false, rel='noopener', primary=false) -%}
 {%- if href -%}
-<a class="btn-duo" href="{{ href }}"{% if newtab %} target="_blank" rel="{{ rel }}"{% endif %}><span class="btn-duo__t">{{ icon(icon_name) if icon_name }}{{ label }}</span><span class="btn-duo__i">{{ arrow() }}</span>{% if newtab %}<span class="visually-hidden">{{ newtab }}</span>{% endif %}</a>
+<a class="btn-duo{{ ' btn-duo--primary' if primary }}" href="{{ href }}"{% if newtab %} target="_blank" rel="{{ rel }}"{% endif %}><span class="btn-duo__t">{{ icon(icon_name) if icon_name }}{{ label }}</span><span class="btn-duo__i">{{ arrow() }}</span>{% if newtab %}<span class="visually-hidden">{{ newtab }}</span>{% endif %}</a>
 {%- else -%}
 <span class="btn-duo" aria-hidden="true"><span class="btn-duo__t">{{ label }}</span><span class="btn-duo__i">{{ arrow() }}</span></span>
 {%- endif -%}

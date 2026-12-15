@@ -9,6 +9,9 @@ body h2.t-display { font-size: var(--fs-display); line-height: 1; letter-spacing
   background: var(--c-glass); border: 1px solid var(--c-glass-line); color: var(--c-text); cursor: pointer;
 }
 .copy-btn:hover { background: var(--c-glass-hi); border-color: rgba(240, 210, 122, 0.5); }
+/* variante de texto, para líneas discretas (contacto de la home) */
+.copy-btn--text { height: auto; padding: 0; border: 0; border-bottom: 1px solid var(--c-line); border-radius: 0; background: none; font-weight: 400; color: var(--c-muted); }
+.copy-btn--text:hover { background: none; border-color: var(--c-accent); color: var(--c-text); }
 .lede { font-size: var(--fs-lead); line-height: 1.45; font-weight: 400; }
 h1 strong, h2 strong, h1 .glow-word { font-weight: 400; }
 body[data-page="home"] .site-footer__inner { max-width: none; padding-inline: var(--edge); }
@@ -127,20 +130,14 @@ body .hero.hero--pano .hero__title { font-size: var(--fs-hero); line-height: 1; 
 }
 /* titulares: reparto equilibrado de palabras entre líneas */
 .t-display, .hero__title { text-wrap: balance; }
-/* footer como cierre: más aire arriba y abajo */
-#site-footer { padding-block: clamp(80px, 12vh, 136px) clamp(64px, 10vh, 120px); }
-.site-footer__inner { gap: clamp(28px, 4vh, 44px); }
-@media (max-width: 720px) { #site-footer { padding-block: 72px 112px; } }
 /* contacto + footer = la pantalla final completa en escritorio */
 @media (min-width: 900px) and (min-height: 640px) {
   body[data-page="home"] .contact {
-    min-height: calc(100svh - clamp(80px, 12vh, 136px) - clamp(64px, 10vh, 120px) - 86px);
+    min-height: calc(100svh - var(--foot-h));
     display: flex; flex-direction: column; justify-content: center;
   }
   body[data-page="home"] .contact > .container { width: 100%; }
 }
-/* contacto: agendar + LinkedIn, mismo botón */
-.contact__actions { display: flex; flex-wrap: wrap; gap: 12px 16px; }
 .btn-duo__t svg { flex: none; }
 /* cards de producto: pase rápido de imágenes */
 .pic--slides { position: relative; }

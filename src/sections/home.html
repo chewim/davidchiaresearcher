@@ -103,11 +103,13 @@
         </div>
         <div class="contact__body">
           <p class="t-lead">{{ t.contact.lead }}</p>
-          <div class="contact__mail">
-            <a class="t-title contact__email" href="mailto:{{ site.email }}">{{ site.email }}</a>
-            <button class="btn btn--glass copy-btn" type="button" data-copy="{{ site.email }}">{{ t.contact.copy }}</button>
-          </div>
-          <div class="contact__actions">{{ ui.btn_duo(t.contact.book, site.calendly, 'calendar', t.contact.newtab) }}{{ ui.btn_duo(t.contact.cta, site.linkedin, 'linkedin', t.contact.newtab, rel='noopener noreferrer') }}</div>
+          {{ ui.btn_duo(t.contact.book, site.calendly, 'calendar', t.contact.newtab, primary=true) }}
+          <p class="contact__alt">
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+            <button class="copy-btn copy-btn--text" type="button" data-copy="{{ site.email }}">{{ t.contact.copy }}</button>
+            <span aria-hidden="true">·</span>
+            <a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn ↗<span class="visually-hidden"> {{ t.contact.newtab }}</span></a>
+          </p>
         </div>
       </div>
     </section>

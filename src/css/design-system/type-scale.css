@@ -1,7 +1,6 @@
 /* ---------- Escala tipográfica: ajustes finales para que cada texto caiga en uno de los 7 roles ---------- */
 .nda-veil b { font-family: var(--font-sans); font-weight: 300; }
 .evidence-flow__arrow { font-family: var(--font-sans); font-weight: 400; }
-.contact__email { font-weight: 400; }
 
 /* Cabecera: el nombre gana volumen (peso, no tamaño) y el estado queda como etiqueta (Label · 400, gris) */
 .brand__t b { font-size: var(--fs-body); font-weight: 600; letter-spacing: var(--ls-body); line-height: 1.15; color: var(--c-text); }  /* marca: única excepción de peso (600) */
