@@ -12,11 +12,11 @@ export function initHow() {
   if (!sec) return;
   const track = sec.querySelector(".how__track");
   const steps = Array.from(sec.querySelectorAll(".how__step"));
-  const caps = Array.from(sec.querySelectorAll(".how__cap > span"));
   const bar = sec.querySelector(".how__rail i");
   // background lightening: native scroll-timeline in CSS; this is only the fallback
   const veil = !(window.CSS && CSS.supports("animation-timeline: view()")) && sec.querySelector(".how__sticky");
-  const count = sec.querySelector(".how__count b");
+  const next = sec.querySelector(".how__next");
+  const titles = steps.map((s) => s.querySelector(".how__t").textContent.trim());
   const canvas = sec.querySelector(".how__canvas");
   const ctx = canvas && canvas.getContext("2d");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -165,14 +165,19 @@ export function initHow() {
       phase = ph;
       steps.forEach((s, k) => { s.classList.toggle("is-active", k === ph); s.classList.toggle("is-done", k < ph); });
       if (isStatic()) steps.forEach((s) => s.classList.add("is-active"));
-      caps.forEach((c, k) => c.classList.toggle("is-on", k === ph));
-      if (count) count.textContent = "0" + (ph + 1);
+      if (next) next.setAttribute("aria-label", ph < 3 ? `${next.dataset.next}: ${titles[ph + 1]}` : next.dataset.end);
     }
     if (bar) bar.style.transform = `scaleX(${prog})`;
     if (veil) veil.style.setProperty("--how-p", prog.toFixed(3));
     draw();
   }
   if (!reduce) onScroll(update, sec);
+  // next-phase button: goes to the middle of the next phase (its drawing well under way); from the last, past the section
+  if (next) next.addEventListener("click", () => {
+    const top = track.getBoundingClientRect().top + window.scrollY, total = track.offsetHeight - window.innerHeight;
+    const y = phase < 3 ? top + total * (phase + 1.5) / 4 : sec.getBoundingClientRect().bottom + window.scrollY;
+    if (window.__lenis) window.__lenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
+  });
   window.addEventListener("resize", () => { phase = -1; update(); resize(); });
   resize(); update();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);

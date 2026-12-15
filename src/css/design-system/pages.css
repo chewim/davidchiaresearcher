@@ -13,21 +13,9 @@ body h2.t-display { font-size: var(--fs-display); line-height: 1; letter-spacing
 h1 strong, h2 strong, h1 .glow-word { font-weight: 400; }
 body[data-page="home"] .site-footer__inner { max-width: none; padding-inline: var(--edge); }
 
-/* Indicador de scroll de "Cómo trabajo": una línea corta con contador */
-.how__scroll { position: absolute; z-index: 2; left: var(--edge); display: inline-flex; align-items: center; }
-.how__scroll .t-label { color: var(--c-muted); }   /* AA 4.5:1, también sobre el fondo dorado */
-.how__count b { font-weight: 400; color: var(--c-accent); }
-.how__rail { position: relative; overflow: hidden; }
-.how__rail i { position: absolute; inset: 0; background: var(--c-accent); transform-origin: left; transform: scaleX(0); }
-
-  .how__scroll { bottom: 18px; }
-
 /* Pantallas bajas (móvil en horizontal): sin paneles fijos, todo a la vista */
 @media (max-height: 600px) {
   .split__sticky { position: static; height: auto; padding-block: var(--sp-8) var(--sp-6); gap: var(--sp-5); }
-  .how.is-static .how__grid { align-items: center; }
-  .how.is-static .how__text { padding-top: 0; }
-  .how.is-static .how__visual { height: 70vh; }
 }
 
 /* Menú hamburguesa con los mismos roles: enlaces en Title ligero, fondo sólido */
@@ -105,11 +93,6 @@ body .nav__link--about[aria-current="page"] .nav__avatar { box-shadow: 0 0 0 1.5
 .reveal-title .reveal-line-inner { padding: 0.12em 0 0.24em; margin: -0.12em 0 -0.24em; }
 .reveal-title .reveal-line-mask { overflow: visible; clip-path: inset(-0.3em -0.6em -0.32em -0.6em); }
 .reveal-title.is-revealed .reveal-line-mask { clip-path: none; }
-/* Cómo trabajo: cuatro fases (Entender, Definir, Priorizar, Construir) */
-.how__track { height: 330svh; }
-.how__steps { gap: clamp(6px, 1.4vh, 16px); }
-@media (max-width: 720px) { .how__track { height: 360svh; } .how__visual { } }
-@media (max-width: 360px) { .how__visual { height: 25svh; } }
 /* Tarjeta de vidrio más redondeada, en la línea de los botones píldora (radios concéntricos) */
 :root { --r-l: 24px; }
 .glass-card { border-radius: var(--r-l); padding: 12px; }
@@ -138,10 +121,6 @@ body .hero.hero--pano .hero__title { font-size: var(--fs-hero); line-height: 1; 
 @media (max-width: 720px) { .btn-duo__i svg { width: 22px; height: 22px; } }
 
 @media (max-width: 720px) {
-  /* Cómo trabajo: la leyenda va arriba del dibujo, lejos del título de la sección */
-  .how__cap { top: 0; bottom: auto; }
-  .how__cap > span { top: 0; bottom: auto; }
-  .how__visual { padding-top: 22px; }
   /* Hero: la tarjeta del caso entra con animación al hacer scroll, en vez de verse cortada al cargar */
   .hero.hero--pano .hero__card.reveal:not(.is-visible) { animation: none; opacity: 0; transform: translateY(28px); }
   .hero.hero--pano .hero__card.reveal { transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
@@ -149,47 +128,6 @@ body .hero.hero--pano .hero__title { font-size: var(--fs-hero); line-height: 1; 
 }
 /* titulares: reparto equilibrado de palabras entre líneas */
 .t-display, .hero__title { text-wrap: balance; }
-
-/* Cómo trabajo: números grandes en su propia columna + etiquetas de entregables */
-.how__step { display: grid; grid-template-columns: clamp(64px, 6.4vw, 104px) minmax(0, 1fr); column-gap: var(--sp-3); padding-left: 0; }
-.how__step > .how__t, .how__step > .how__body { grid-column: 2; }
-.how__n {
-  position: static; grid-column: 1; grid-row: 1; align-self: baseline;
-  font-family: var(--font-sans); font-size: var(--fs-display); font-weight: 300; line-height: 1; letter-spacing: var(--ls-display);
-  text-transform: none; color: rgba(220, 215, 200, 0.22); transition: color 0.45s ease;
-}
-.how__step > .how__t { grid-row: 1; align-self: baseline; }
-.how__step.is-done .how__n { color: rgba(240, 210, 122, 0.45); }
-.how__step.is-active .how__n { color: var(--c-accent); }
-.how__d em, .how__lead em { font-style: normal; color: var(--c-text); }
-.how__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--sp-3) 0 var(--sp-1); }
-.how__tags span {
-  font-family: var(--font-label); font-weight: var(--fw-label); font-size: var(--fs-label); letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-muted);
-  padding: 5px 10px; border-radius: var(--r-pill); border: 1px solid var(--c-glass-line); background: var(--c-glass);
-}
-.how.is-static .how__n { color: var(--c-accent); }
-/* Móvil: número y título en la misma línea, al mismo tamaño; el resto del texto ocupa todo el ancho,
-   así arranca en el margen de página igual que en el resto de secciones */
-@media (max-width: 720px) {
-  .how__step { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-3); }
-  .how__step > .how__body { grid-column: 1 / -1; }
-  .how__tags span { font-size: var(--fs-label); padding: 4px 8px; }
-}
-/* Móvil: solo la fase activa a la vista (las cuatro no caben con el texto completo); el contador marca el avance */
-@keyframes how-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@media (max-width: 720px) {
-  .how:not(.is-static) .how__step:not(.is-active) { display: none; }
-  .how:not(.is-static) .how__step.is-active { animation: how-in 0.45s var(--ease-out) both; }
-  .how__visual { height: 24svh; }
-  .how__text { gap: 10px; }
-  .how__scroll { bottom: 14px; }
-}
-@media (max-width: 360px), (max-width: 720px) and (max-height: 680px) {
-  .how__visual { height: 19svh; }
-  .how__lead { font-size: var(--fs-body); }
-}
-.fab.is-hidden-how { opacity: 0; transform: translate(-50%, 24px); pointer-events: none; }
-.floating-actions.is-hidden-how { opacity: 0; pointer-events: none; }
 /* footer como cierre: más aire arriba y abajo */
 #site-footer { padding-block: clamp(80px, 12vh, 136px) clamp(64px, 10vh, 120px); }
 .site-footer__inner { gap: clamp(28px, 4vh, 44px); }
@@ -241,15 +179,6 @@ body .hero.hero--pano .hero__title { font-size: var(--fs-hero); line-height: 1; 
   .entry.is-cue.is-in .entry__desc { opacity: 1; transform: none; transition-delay: .7s; }
   .entry.is-cue .entry__meta b { display: inline-block; transition: color .4s ease .9s; }
 }
-/* Cómo trabajo (móvil): más aire entre la ilustración y el texto */
-
-@media (max-width: 720px) and (max-height: 700px) {
-  .how:not(.is-static) .how__text { margin-top: 18px; }
-}
-@media (max-width: 720px) and (max-height: 660px) {
-  .how:not(.is-static) .how__visual { height: 15svh; }
-  .how:not(.is-static) .how__text { margin-top: 22px; }
-}
 /* About: retrato junto al título (mismo tratamiento que el CV y el avatar del menú) */
 .dc-id { display: flex; align-items: center; gap: clamp(20px, 2.4vw, 32px); }
 .dc-id .page-intro__title { margin: 0; }
@@ -259,13 +188,3 @@ body .hero.hero--pano .hero__title { font-size: var(--fs-hero); line-height: 1; 
   .dc-id__photo { width: 80px; height: 80px; }
 }
 .dc-id__photo { object-position: 50% 50%; }
-/* Cómo trabajo (móvil): la malla no va enmarcada, se funde con el fondo */
-@media (max-width: 720px) {
-  .how:not(.is-static) .how__canvas {
-    position: absolute; left: calc(-1 * var(--edge, 20px)); right: calc(-1 * var(--edge, 20px)); width: auto;
-    top: calc(-1 * (var(--hdr-h, 58px) + 8px)); height: calc(100% + var(--hdr-h, 58px) + 8px + 22svh);
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 52%, rgba(0,0,0,.4) 72%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 52%, rgba(0,0,0,.4) 72%, transparent 100%);
-    pointer-events: none;
-  }
-}

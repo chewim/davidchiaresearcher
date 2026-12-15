@@ -29,58 +29,6 @@
 .hero.hero--pano .reveal:not(.is-visible) { animation: pano-in 0.7s var(--ease-out) 0.45s both; }
 .hero.hero--pano .hero__card.reveal:not(.is-visible) { animation-delay: 0.7s; }
 
-/* 6.2 Cómo trabajo: panel fijo con scroll narrativo */
-.how { position: relative; padding-bottom: var(--how-tail); background: var(--c-bg-alt); }
-.how__track {  position: relative; }
-.how__sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
-.how__grid { width: 100%; display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
-.how__text { position: relative; z-index: 2; grid-column: 1 / span 5; display: flex; flex-direction: column; gap: clamp(18px, 3vh, 32px); padding-top: clamp(24px, 9svh, 96px); }
-.how__eyebrow { margin: 0; }
-.how__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column;  }
-.how__step { position: relative; }
-.how__n { left: 0; top: 0.9em; }
-.how__t { color: rgba(242, 240, 232, 0.2); transition: color 0.45s ease; }
-.how__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease-out); }
-.how__body > div { overflow: hidden; }
-.how__lead { margin-top: var(--sp-3); color: var(--c-text); max-width: 30ch; }
-.how__d { margin: var(--sp-2) 0 var(--sp-1); max-width: 46ch; }
-.how__step.is-done .how__t { color: rgba(242, 240, 232, 0.38); }
-
-.how__step.is-active .how__t { color: var(--c-text); }
-
-.how__step.is-active .how__body { grid-template-rows: 1fr; }
-.how__visual { grid-column: 6 / -1; position: relative; height: min(72svh, 640px); }
-.how__canvas { width: 100%; height: 100%; display: block; }
-/* Avance: el fondo oscuro se va dorando con el progreso real del scroll en la sección (0–100 %).
-   Un velo con el dorado de acento: la luz vive arriba y en el centro y se apaga del todo antes del borde
-   inferior, así el final de la sección vuelve a su oscuro y enlaza con la siguiente sin línea.
-   Por encima del dibujo y por debajo del texto; solo cambia su opacidad. Lo mueve el navegador (scroll-timeline); sin soporte, how.js escribe --how-p. */
-.how__sticky::before {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(ellipse 75% 58% at 68% 38%, rgba(240, 210, 122, 0.17), rgba(240, 210, 122, 0.07) 60%, transparent);
-  opacity: var(--how-p, 0);
-}
-@media (max-width: 720px) { .how__sticky::before { background: radial-gradient(ellipse 110% 62% at 50% 26%, rgba(240, 210, 122, 0.17), rgba(240, 210, 122, 0.07) 60%, transparent); } }
-@supports (animation-timeline: view()) {
-  .how__track { view-timeline: --how-track block; }
-  .how__sticky::before { animation: how-light linear both; animation-timeline: --how-track; animation-range: contain; }
-}
-@keyframes how-light { from { opacity: 0; } to { opacity: 1; } }
-.how.is-static .how__sticky::before { display: none; }   /* estático = movimiento reducido o pantalla baja (how.js) */
-/* Final de Cómo trabajo: la sección se alarga en su oscuro un tramo proporcional a la altura de pantalla (cierre
-   del flujo) y la siguiente arranca desde ese mismo tono con un degradado fijo hasta su fondo. Sin línea de corte. */
-main { --how-tail: clamp(56px, 10svh, 112px); }
-.stage + .section { background: linear-gradient(var(--c-bg-alt), var(--c-bg) clamp(180px, 26svh, 280px)) no-repeat, var(--c-bg); }
-.how__cap { position: absolute; left: 50%; transform: translateX(-50%); font-family: var(--font-label); font-weight: var(--fw-label); font-size: var(--fs-label); white-space: nowrap; }
-.how__cap > span { position: absolute; left: 50%; transform: translate(-50%, 6px); opacity: 0; transition: opacity 0.35s ease, transform 0.35s ease; }
-.how__cap > span.is-on { opacity: 1; transform: translate(-50%, 0); }
-.how__cap > span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c-accent); margin-right: var(--sp-2); vertical-align: 1px; }
-.how.is-static .how__track { height: auto; }
-.how.is-static .how__sticky { position: relative; height: auto; padding: 72px 0; }
-.how.is-static .how__body { grid-template-rows: 1fr; }
-.how.is-static .how__t { color: var(--c-text); }
-.how.is-static .how__scroll { display: none; }
-
 /* 6.3 Split: intro fija + lista de elementos (Investigaciones y Productos) */
 .split { padding-block: 0; background: var(--c-bg); }
 .split + .split, .split--flip { background: var(--c-bg-alt); }
@@ -152,12 +100,6 @@ main { --how-tail: clamp(56px, 10svh, 112px); }
   .hero.hero--pano .hero__inner.hero__copy, .hero__card { grid-column: 1 / -1; }
   .hero__card { grid-template-columns: minmax(0, 1fr); }
   .hero__card-img { order: -1; aspect-ratio: 4 / 3; height: auto; min-height: 0; }
-
-  
-  .how__sticky { justify-content: flex-start; padding-top: calc(var(--hdr-h, 58px) + 8px); }
-  .how__grid { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
-  .how__visual { grid-column: 1; grid-row: 1;  }
-  .how__text { grid-column: 1; grid-row: 2; padding-top: 0; }
 
   .split__intro, .split__list, .split--flip .split__intro, .split--flip .split__list { grid-column: 1; grid-row: auto; padding-left: 0; }
   .split__sticky { position: static; height: auto; padding-block: var(--sp-8) var(--sp-6); gap: 20px; }

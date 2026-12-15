@@ -39,7 +39,6 @@
                 <div class="how__body"><div>
                   <p class="t-lead how__lead">{{ s.lead }}</p>
                   <p class="t-small how__d">{{ s.d }}</p>
-                  <p class="how__tags">{% for tag in s.tags %}<span>{{ tag }}</span>{% endfor %}</p>
                 </div></div>
               </li>
               {%- endfor %}
@@ -47,10 +46,9 @@
             </div>
             <div class="how__visual" aria-hidden="true">
               <canvas class="how__canvas"></canvas>
-              <div class="how__cap">{% for s in t.how.steps %}<span{{ ' class="is-on"' if loop.first }}>{{ s.cap }}</span>{% endfor %}</div>
             </div>
           </div>
-          <div class="how__scroll" aria-hidden="true"><span class="t-label">{{ t.how.scroll }}</span><span class="how__rail"><i></i></span><span class="t-label how__count"><b>01</b> / {{ t.how.steps|length|pad2 }}</span></div>
+          <div class="how__scroll"><span class="how__rail" aria-hidden="true"><i></i></span><button class="how__next" type="button" data-next="{{ t.how.next }}" data-end="{{ t.how.end }}" aria-label="{{ t.how.next }}: {{ t.how.steps[1].t }}">{{ ui.arrow() }}</button></div>
         </div>
       </div>
     </section>

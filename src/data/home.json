@@ -19,53 +19,30 @@
     },
     "how": {
       "eyebrow": "How I work",
-      "scroll": "Scroll",
       "steps": [
         {
           "t": "Understand",
           "lead": "The real starting point.",
-          "d": "I align stakeholders, clients and technical leads to understand the context, business goals and technical constraints. Grounded in my UX Research background: interviews, observation and tests with real users.",
-          "tags": [
-            "Stakeholder kickoff",
-            "Interviews & observation",
-            "Technical constraints"
-          ],
-          "cap": "Signals from real users"
+          "d": "I align stakeholders, clients and technical leads to understand the context, business goals and technical constraints. Grounded in my UX Research background: interviews, observation and tests with real users."
         },
         {
           "t": "Define",
           "lead": "The real problem, and how we'll know it's solved.",
-          "d": "I cross user and business needs and turn them into hypotheses we can put to the test. This is where my UX and Behavioral Design background comes in: flows, prototypes and validation criteria.",
-          "tags": [
-            "Hypotheses",
-            "Flows & prototypes",
-            "Validation criteria"
-          ],
-          "cap": "The problem, framed"
+          "d": "I cross user and business needs and turn them into hypotheses we can put to the test. This is where my UX and Behavioral Design background comes in: flows, prototypes and validation criteria."
         },
         {
           "t": "Prioritize",
           "lead": "What to build first, by user value and business impact.",
-          "d": "Everything goes on the table and becomes a roadmap: the <em>must-haves</em> that validate the hypothesis first, then we scale in phases.",
-          "tags": [
-            "Roadmap",
-            "Must-haves first",
-            "MVP"
-          ],
-          "cap": "What goes first"
+          "d": "Everything goes on the table and becomes a roadmap: the <em>must-haves</em> that validate the hypothesis first, then we scale in phases."
         },
         {
           "t": "Build",
           "lead": "With evidence, not assumptions.",
-          "d": "I build with AI without losing judgment or direction: specs before code (<em>spec-driven</em>), a test <em>harness</em> that scopes and checks what the AI produces, and user validation at every release.",
-          "tags": [
-            "Spec-driven",
-            "Test harness",
-            "User iteration"
-          ],
-          "cap": "What gets built"
+          "d": "I build with AI without losing judgment or direction: specs before code (<em>spec-driven</em>), a test <em>harness</em> that scopes and checks what the AI produces, and user validation at every release."
         }
-      ]
+      ],
+      "next": "Next phase",
+      "end": "Keep scrolling"
     },
     "awards": {
       "title": "Recognition",
@@ -196,53 +173,30 @@
     },
     "how": {
       "eyebrow": "Cómo trabajo",
-      "scroll": "Scroll",
       "steps": [
         {
           "t": "Entender",
           "lead": "El punto de partida real.",
-          "d": "Alineo a stakeholders, clientes y responsables técnicos para entender el contexto, los objetivos de negocio y las limitaciones técnicas. Desde mi base de UX Researcher: entrevistas, observación y tests con usuarios reales.",
-          "tags": [
-            "Kickoff con stakeholders",
-            "Entrevistas y observación",
-            "Restricciones técnicas"
-          ],
-          "cap": "Señales de usuarios reales"
+          "d": "Alineo a stakeholders, clientes y responsables técnicos para entender el contexto, los objetivos de negocio y las limitaciones técnicas. Desde mi base de UX Researcher: entrevistas, observación y tests con usuarios reales."
         },
         {
           "t": "Definir",
           "lead": "El problema real y cómo sabremos que está resuelto.",
-          "d": "Cruzo las necesidades de usuario y de negocio y las convierto en hipótesis que se pueden poner a prueba. Aquí entra mi base de UX y Behavioral Design: flujos, prototipos y criterios para validar.",
-          "tags": [
-            "Hipótesis",
-            "Flujos y prototipos",
-            "Criterios de validación"
-          ],
-          "cap": "El problema, bien planteado"
+          "d": "Cruzo las necesidades de usuario y de negocio y las convierto en hipótesis que se pueden poner a prueba. Aquí entra mi base de UX y Behavioral Design: flujos, prototipos y criterios para validar."
         },
         {
           "t": "Priorizar",
           "lead": "Qué construir primero, por valor para el usuario e impacto en negocio.",
-          "d": "Pongo todo sobre la mesa y lo convierto en un roadmap: primero los <em>must</em> que validan la hipótesis, y desde ahí escalamos por fases.",
-          "tags": [
-            "Roadmap",
-            "Must primero",
-            "MVP"
-          ],
-          "cap": "Lo que va primero"
+          "d": "Pongo todo sobre la mesa y lo convierto en un roadmap: primero los <em>must</em> que validan la hipótesis, y desde ahí escalamos por fases."
         },
         {
           "t": "Construir",
           "lead": "Con evidencia, no con suposiciones.",
-          "d": "Construyo con IA sin perder el criterio ni la dirección: especificaciones antes del código (<em>spec-driven</em>), un <em>harness</em> de pruebas que acota y comprueba lo que genera la IA, y validación con usuarios en cada entrega.",
-          "tags": [
-            "Spec-driven",
-            "Harness de pruebas",
-            "Iteración con usuarios"
-          ],
-          "cap": "Lo que se construye"
+          "d": "Construyo con IA sin perder el criterio ni la dirección: especificaciones antes del código (<em>spec-driven</em>), un <em>harness</em> de pruebas que acota y comprueba lo que genera la IA, y validación con usuarios en cada entrega."
         }
-      ]
+      ],
+      "next": "Siguiente fase",
+      "end": "Seguir bajando"
     },
     "awards": {
       "title": "Reconocimientos",
