@@ -103,7 +103,7 @@
         </div>
         <div class="contact__body">
           <p class="t-lead">{{ t.contact.lead }}</p>
-          {{ ui.btn_duo(t.contact.book, site.calendly, 'calendar', t.contact.newtab, primary=true) }}
+          {{ ui.btn_duo(t.contact.book, site.calendly, 'calendar', t.contact.newtab) }}
           <p class="contact__alt">
             <a href="mailto:{{ site.email }}">{{ site.email }}</a>
             <button class="copy-btn copy-btn--text" type="button" data-copy="{{ site.email }}">{{ t.contact.copy }}</button>

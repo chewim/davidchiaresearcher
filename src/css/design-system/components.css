@@ -54,9 +54,6 @@
 }
 .btn-duo:hover .btn-duo__t, .entry:hover .btn-duo__t { background: var(--c-glass-hi); }
 .btn-duo:hover .btn-duo__i, .entry:hover .btn-duo__i { transform: translateX(4px); background: var(--c-butter-hi); }
-/* principal: la única acción destacada de una zona (todo en oro) */
-.btn-duo--primary .btn-duo__t { background: var(--c-butter); border-color: transparent; color: var(--c-ink); font-weight: 500; }
-.btn-duo--primary:hover .btn-duo__t { background: var(--c-butter-hi); }
 
 /* tarjeta de vidrio */
 .glass-card {
